@@ -5,6 +5,7 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
 import { Selo } from '../../app/Selo';
+import { BarraTitulo } from '../../app/BarraTitulo';
 import { slugPoco } from '../../data/pocos';
 import { DCLogic, s_ } from '../../app/dc';
 import { mesCurto, nf, useOperadora } from '../../data/anp';
@@ -480,15 +481,7 @@ RankingPage.prototype.template = function (v) {
         {" "}
         <div style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7", height: "25px" }}>
-            {" "}
-            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
-              {"Inteligência para campos maduros"}
-            </span>
-            {" "}
-            <div style={{ flex: "1 1 40px" }}></div>
-            {" "}
-          </div>
+          <BarraTitulo />
           {" "}
           <div style={{ flex: "1", minHeight: "0", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
             {" "}

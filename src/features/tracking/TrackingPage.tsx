@@ -4,6 +4,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Selo } from '../../app/Selo';
+import { BarraTitulo } from '../../app/BarraTitulo';
 import CronogramaANP from './CronogramaANP';
 import { DCLogic, s_ } from '../../app/dc';
 import { pocoPorSlug } from '../../data/pocos';
@@ -377,15 +378,7 @@ TrackingPage.prototype.template = function (v) {
         {" "}
         <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "30px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7", height: "18px" }}>
-            {" "}
-            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
-              {"Inteligência para campos maduros"}
-            </span>
-            {" "}
-            <div style={{ flex: "1 1 40px" }}></div>
-            {" "}
-          </div>
+          <BarraTitulo />
           {" "}
           <div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "stretch" }}>
             {" "}

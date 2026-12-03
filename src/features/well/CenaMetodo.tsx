@@ -1,12 +1,13 @@
 /**
  * Cena 3D do simulador do poço, para qualquer método de elevação.
  *
- * Parte das renderizações do cavalo de pau (bloco de solo recortado, poço revestido
- * e reservatório). Nos outros métodos troca só o que está na superfície: tira o
- * cavalo de pau, repinta o topo do bloco e assenta o equipamento do método (BCS, PCP
- * ou árvore de natal) com a cabeça do poço sobre o revestimento. Em todos, um duto
- * leva a produção da cabeça do poço a um tanque de superfície. Na fase "durante",
- * a sonda de intervenção da renderização original passa por cima do duto.
+ * Mantém o terreno das renderizações originais (bloco de solo recortado, poço revestido
+ * e reservatório) e troca todo o maquinário pelos renders da biblioteca 3D
+ * (modelagem/cena.py e o render 'cena' de cada script): tira tudo o que está sobre o
+ * bloco, repinta o topo e assenta a bateria de tanques, o equipamento do método (unidade
+ * de bombeio, BCP, BCS ou árvore de natal) com a cabeça do poço sobre o revestimento e,
+ * na fase "durante", a sonda de intervenção sobre o poço. Um duto leva a produção da
+ * cabeça do poço ao tanque de óleo. Cada peça gera uma máscara para o destaque em vermelho.
  * A composição roda uma vez por método e fase, no navegador, e fica em cache.
  */
 import { useEffect, useState } from 'react';
@@ -23,7 +24,8 @@ const BASE: Record<FaseCena, string> = {
 /** Ícone isométrico de cada método e o ponto (px do ícone) onde a cabeça do poço apoia.
  *  placa: false = render da biblioteca 3D só com o equipamento (modelagem/bcp.py cena), sem placa para tirar;
  *  escala = px da cena por px do ícone (padrão ESCALA, para os ícones 512 com placa). */
-const ICONE: Record<Exclude<MetodoCena, 'bm'>, { src: string; apoio: [number, number]; escala?: number; placa?: boolean }> = {
+const ICONE: Record<MetodoCena, { src: string; apoio: [number, number]; escala?: number; placa?: boolean }> = {
+  bm: { src: '/modelos/unidade-bombeio-cena-1024.webp', apoio: [122.6, 941.7], escala: 0.49, placa: false },
   bcs: { src: '/blob/54f1b407820227fb76b2c5c0ef0f4a02.webp', apoio: [154, 308] },
   pcp: { src: '/modelos/bcp-cena-1024.webp', apoio: [453.2, 876.6], escala: 0.28, placa: false },
   surg: { src: '/blob/73278f13e90bb1038a04d5209e5e723b.webp', apoio: [241, 365] },
@@ -128,14 +130,8 @@ function soEquipamento(img: HTMLImageElement) {
 const E1 = [TOPO.F[0] - TOPO.L[0], TOPO.F[1] - TOPO.L[1]] as const;
 const E2 = [TOPO.B[0] - TOPO.L[0], TOPO.B[1] - TOPO.L[1]] as const;
 const P = (s: number, t: number, h = 0): [number, number] => [TOPO.L[0] + s * E1[0] + t * E2[0], TOPO.L[1] + s * E1[1] + t * E2[1] - h];
-const N1 = Math.hypot(E1[0], E1[1]), N2 = Math.hypot(E2[0], E2[1]);
-const U: [number, number] = [E1[0] / N1, E1[1] / N1];
-/** Tanque deitado com o eixo ao longo de t, à frente do cavalo de pau e atrás do caminhão da sonda. */
-const TQ = { s: 0.8, t0: 0.4, t1: 0.74, r: 42, hc: 60 };
-/** Duto: sai da cabeça do poço a 26 px do chão, corre ao longo de s e depois de t até a tampa do tanque. */
-const DUTO = { s0: 0.25, t: 0.03, h: 26 };
-const VERMELHO = '#C9202D', VERMELHO_ESCURO = '#8E1620';
-const ENTRADA_H = TQ.hc - TQ.r * 0.5;
+/** Duto: sai da cabeça do poço a 26 px do chão, corre ao longo de s, depois de t, até a entrada do tanque de óleo. */
+const DUTO = { s0: 0.25, s1: 0.48, s2: 0.52, t0: 0.03, t1: 0.857, h: 26 };
 
 const linha = (x: CanvasRenderingContext2D, p: [number, number], q: [number, number], w: number, cor: string) => {
   x.beginPath();
@@ -161,103 +157,22 @@ function tubo(x: CanvasRenderingContext2D, rota: [number, number][]) {
 }
 
 function desenharDuto(x: CanvasRenderingContext2D) {
-  const { s0, t, h } = DUTO;
-  for (const [s, tt] of [[0.42, t], [0.62, t], [TQ.s, 0.16], [TQ.s, 0.3]]) {
-    linha(x, P(s, tt), P(s, tt, h - 4), 3, '#9EA1A4');
-    linha(x, P(s - 0.012, tt), P(s + 0.012, tt), 3, '#9EA1A4');
+  const { s0, s1, s2, t0, t1, h } = DUTO;
+  for (const [s, t] of [[0.36, t0], [s1, 0.25], [s1, 0.5], [s1, 0.72]]) {
+    linha(x, P(s, t), P(s, t, h - 4), 3, '#9EA1A4');
+    linha(x, P(s - 0.012, t), P(s + 0.012, t), 3, '#9EA1A4');
   }
-  tubo(x, [P(s0, t, h), P(TQ.s, t, h), P(TQ.s, TQ.t0 - 0.05, h), P(TQ.s, TQ.t0 - 0.05, ENTRADA_H)]);
-  // válvula com volante vermelho
-  const c = P(0.52, t, h);
+  tubo(x, [P(s0, t0, h), P(s1, t0, h), P(s1, t1, h), P(s2, t1, h * 0.55)]);
+  // válvula de bloqueio com volante
+  const c = P(0.42, t0, h);
   x.fillStyle = '#7E8185';
   x.fillRect(c[0] - 6, c[1] - 7, 12, 14);
   linha(x, [c[0], c[1] - 7], [c[0], c[1] - 18], 2, '#6E7175');
   x.beginPath();
   x.ellipse(c[0], c[1] - 19, 9, 4.5, 0.49, 0, Math.PI * 2);
-  x.strokeStyle = VERMELHO;
+  x.strokeStyle = '#6E7175';
   x.lineWidth = 2.6;
   x.stroke();
-}
-
-function desenharTanque(x: CanvasRenderingContext2D) {
-  const { s: TS, t0: T0, t1: T1, r: R, hc: HC } = TQ;
-  // sombra no chão
-  x.save();
-  x.filter = 'blur(12px)';
-  x.fillStyle = 'rgba(0,0,0,0.20)';
-  x.beginPath();
-  [P(TS - 0.12, T0), P(TS + 0.16, T0), P(TS + 0.16, T1 + 0.02), P(TS - 0.12, T1 + 0.02)].forEach(([px, py], k) => (k ? x.lineTo(px + 10, py + 4) : x.moveTo(px + 10, py + 4)));
-  x.closePath();
-  x.fill();
-  x.restore();
-  // selas (berços)
-  const hs = HC - R * 0.55, w = 0.022, a = (-0.9 * R) / N1, b = (0.9 * R) / N1;
-  const poli = (pts: [number, number][], cor: string) => {
-    x.fillStyle = cor;
-    x.beginPath();
-    pts.forEach(([px, py], k) => (k ? x.lineTo(px, py) : x.moveTo(px, py)));
-    x.closePath();
-    x.fill();
-  };
-  for (const t of [T1 - 0.07, T0 + 0.07]) {
-    poli([P(TS + a, t - w), P(TS + b, t - w), P(TS + b, t - w, hs), P(TS + a, t - w, hs)], '#B9BCBF');
-    poli([P(TS + b, t - w), P(TS + b, t + w), P(TS + b, t + w, hs), P(TS + b, t - w, hs)], '#A4A7AA');
-  }
-  // corpo: seções do fundo para a frente, com luz de cima
-  const secao = (t: number) => {
-    const c = P(TS, t, HC);
-    x.beginPath();
-    for (let k = 0; k <= 48; k++) {
-      const th = (k / 48) * Math.PI * 2;
-      const px = c[0] + R * Math.cos(th) * U[0], py = c[1] + R * Math.cos(th) * U[1] - R * Math.sin(th);
-      if (k) x.lineTo(px, py);
-      else x.moveTo(px, py);
-    }
-    x.closePath();
-    return c;
-  };
-  const nrm = [-E2[1] / N2, E2[0] / N2];
-  const passos = Math.ceil((T1 - T0) * N2);
-  for (let k = 0; k <= passos; k++) {
-    const c = secao(T1 - ((T1 - T0) * k) / passos);
-    const g = x.createLinearGradient(c[0] - nrm[0] * R, c[1] - nrm[1] * R, c[0] + nrm[0] * R, c[1] + nrm[1] * R);
-    g.addColorStop(0, '#F4F5F6');
-    g.addColorStop(0.45, '#DCDEE0');
-    g.addColorStop(1, '#A9ACB0');
-    x.fillStyle = g;
-    x.fill();
-  }
-  secao(T0);
-  x.fillStyle = '#E6E7E9';
-  x.fill();
-  x.strokeStyle = '#B5B8BB';
-  x.lineWidth = 1.2;
-  x.stroke();
-  // guarda-corpo vermelho no topo
-  for (const lado of [-0.45, 0.45]) {
-    const off = (lado * R) / N1, hTopo = HC + R * Math.sqrt(1 - lado * lado);
-    const pt = (t: number, h: number) => P(TS + off, t, hTopo + h);
-    const ts = [T0 + 0.04, T0 + 0.13, T0 + 0.22, T0 + 0.31];
-    for (const t of ts) linha(x, pt(t, 0), pt(t, 20), 2.4, VERMELHO);
-    linha(x, pt(ts[0], 20), pt(ts[ts.length - 1], 20), 2.6, VERMELHO);
-    linha(x, pt(ts[0], 10), pt(ts[ts.length - 1], 10), 1.6, VERMELHO);
-  }
-  // escada na lateral da frente
-  const t = T0 + 0.05, ls = TS + (R * 1.02) / N1;
-  const p0 = P(ls, t - 0.018), p1 = P(ls, t - 0.018, HC + R * 0.78), q0 = P(ls, t + 0.018), q1 = P(ls, t + 0.018, HC + R * 0.78);
-  for (let k = 1; k < 10; k++) {
-    const f = k / 10;
-    linha(x, [p0[0] + (p1[0] - p0[0]) * f, p0[1] + (p1[1] - p0[1]) * f], [q0[0] + (q1[0] - q0[0]) * f, q0[1] + (q1[1] - q0[1]) * f], 1.6, VERMELHO_ESCURO);
-  }
-  linha(x, p0, p1, 2.4, VERMELHO);
-  linha(x, q0, q1, 2.4, VERMELHO);
-  // trecho final do duto entrando na tampa, com flange
-  tubo(x, [P(TS, T0 - 0.05, ENTRADA_H), P(TS, T0, ENTRADA_H)]);
-  const f = P(TS, T0 - 0.004, ENTRADA_H);
-  x.beginPath();
-  x.ellipse(f[0], f[1], 4, 9, 0.49, 0, Math.PI * 2);
-  x.fillStyle = '#9A9DA1';
-  x.fill();
 }
 
 const caminhoTopo = (x: CanvasRenderingContext2D, d = 0) => {
@@ -270,29 +185,45 @@ const caminhoTopo = (x: CanvasRenderingContext2D, d = 0) => {
   x.closePath();
 };
 
-type Cena = { cena: string; mascara: string | null };
+/** Peças de maquinário com máscara própria (destaque em vermelho da leitura selecionada). */
+export type PecaCena = 'equipamento' | 'tanque' | 'sonda';
+type Cena = { cena: string; mascaras: Partial<Record<PecaCena, string>> };
 
 const url = async (c: HTMLCanvasElement, tipo: string) => {
   const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, tipo, 0.9));
   return blob ? URL.createObjectURL(blob) : c.toDataURL(tipo);
 };
 
+/** Render da biblioteca 3D: o ponto apoio (px do render) vai em onde (px da cena), com escala px da cena por px do render. */
+type Peca = { src: string; apoio: [number, number]; escala: number; onde: [number, number] };
+const TANQUES: Peca = { src: '/modelos/tanques-cena-1024.webp', apoio: [512, 653.5], escala: 0.34, onde: P(0.76, 0.71) };
+const SONDA: Peca = { src: '/modelos/sonda-cena-1024.webp', apoio: [379.1, 809.1], escala: 0.685, onde: FLANGE };
+
 async function compor(metodo: MetodoCena, fase: FaseCena): Promise<Cena> {
-  const [base, hoje, icone] = await Promise.all([carregar(BASE[fase]), carregar(BASE.hoje), metodo === 'bm' ? null : carregar(ICONE[metodo].src)]);
+  const ic = ICONE[metodo];
+  const [base, icone, tanques, sonda] = await Promise.all([carregar(BASE[fase]), carregar(ic.src), carregar(TANQUES.src), fase === 'durante' ? carregar(SONDA.src) : null]);
   const [c, x] = tela(W, H);
   x.drawImage(base, 0, 0);
-  const eq = metodo !== 'bm' && icone ? trocarEquipamento(x, metodo, icone) : null;
+  limparSuperficie(x);
+  const m: [PecaCena, HTMLCanvasElement][] = [['tanque', assentar(x, tanques, TANQUES)]];
   desenharDuto(x);
-  if (fase === 'durante') sondaPorCima(x, base, hoje);
-  desenharTanque(x);
-  // máscara do equipamento de superfície, para destacar em vermelho quando a leitura é dele
-  return { cena: await url(c, 'image/webp'), mascara: eq ? await url(eq, 'image/png') : null };
+  const eq = ic.placa === false ? icone : soEquipamento(icone);
+  m.push(['equipamento', assentar(x, eq, { src: ic.src, apoio: ic.apoio, escala: ic.escala || ESCALA, onde: FLANGE })]);
+  if (sonda) m.push(['sonda', assentar(x, sonda, SONDA)]);
+  // cada máscara perde o que as peças assentadas depois cobrem
+  for (let i = 0; i < m.length; i++) {
+    const mx = m[i][1].getContext('2d')!;
+    mx.globalCompositeOperation = 'destination-out';
+    for (let j = i + 1; j < m.length; j++) mx.drawImage(m[j][1], 0, 0);
+  }
+  const mascaras: Cena['mascaras'] = {};
+  for (const [k, mc] of m) mascaras[k] = await url(mc, 'image/png');
+  return { cena: await url(c, 'image/webp'), mascaras };
 }
 
-/** Tira o cavalo de pau, repinta o topo do bloco e assenta o equipamento do método sobre o revestimento. */
-function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCena, 'bm'>, icone: HTMLImageElement): HTMLCanvasElement {
+/** Tira todo o maquinário da renderização base e repinta o topo do bloco: fica o terreno, o revestimento e o recorte do canto. */
+function limparSuperficie(x: CanvasRenderingContext2D) {
   const { L, B, R } = TOPO;
-  // tira tudo o que está sobre o bloco, menos o revestimento e o recorte do canto
   x.save();
   x.beginPath();
   x.rect(0, 0, W, H);
@@ -300,7 +231,7 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.clip('evenodd');
   x.globalCompositeOperation = 'destination-out';
   x.beginPath();
-  // corta 3 px abaixo das arestas de trás (onde o cavalo de pau cruzava a aresta) e redesenha o topo até a aresta
+  // corta 3 px abaixo das arestas de trás (onde o maquinário cruzava a aresta) e redesenha o topo até a aresta
   x.moveTo(0, 0); x.lineTo(W, 0); x.lineTo(W, R[1] + 3); x.lineTo(R[0], R[1] + 3); x.lineTo(B[0], B[1] + 3); x.lineTo(L[0], L[1] + 3); x.lineTo(0, L[1] + 3);
   x.closePath();
   x.fill();
@@ -311,17 +242,16 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.closePath();
   x.fill();
   x.restore();
+}
 
-  // equipamento do método, com sombra suave no topo do bloco
-  const ic = ICONE[metodo];
-  const eq = ic.placa === false ? icone : soEquipamento(icone);
-  const lado = ic.placa === false ? icone.naturalWidth : 512;
-  const s = ic.escala || ESCALA, [ax, ay] = ic.apoio;
-  const ox = FLANGE[0] - ax * s, oy = FLANGE[1] - ay * s;
+/** Assenta uma peça com sombra suave no topo do bloco e devolve a máscara dela. */
+function assentar(x: CanvasRenderingContext2D, img: HTMLImageElement | HTMLCanvasElement, p: Peca): HTMLCanvasElement {
+  const lado = img instanceof HTMLImageElement ? img.naturalWidth : img.width;
+  const w = lado * p.escala, ox = p.onde[0] - p.apoio[0] * p.escala, oy = p.onde[1] - p.apoio[1] * p.escala;
   const [sc, sx] = tela(W, H);
   sx.filter = 'blur(10px)';
   sx.globalAlpha = 0.22;
-  sx.drawImage(eq, ox + 14, oy + 6, lado * s, lado * s);
+  sx.drawImage(img, ox + 14, oy + 6, w, w);
   sx.globalCompositeOperation = 'source-in';
   sx.fillStyle = '#000';
   sx.fillRect(0, 0, W, H);
@@ -330,32 +260,10 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.clip();
   x.drawImage(sc, 0, 0);
   x.restore();
-  x.drawImage(eq, ox, oy, lado * s, lado * s);
+  x.drawImage(img, ox, oy, w, w);
   const [mc, mx] = tela(W, H);
-  mx.drawImage(eq, ox, oy, lado * s, lado * s);
+  mx.drawImage(img, ox, oy, w, w);
   return mc;
-}
-
-/** Durante: a sonda (o que muda da cena de hoje) volta por cima. */
-function sondaPorCima(x: CanvasRenderingContext2D, base: HTMLImageElement, hoje: HTMLImageElement) {
-  {
-    const [, hx] = tela(W, H);
-    hx.drawImage(hoje, 0, 0);
-    const [, dx] = tela(W, H);
-    dx.drawImage(base, 0, 0);
-    const a = hx.getImageData(0, 0, W, H).data, b = dx.getImageData(0, 0, W, H).data;
-    const fim = x.getImageData(0, 0, W, H);
-    const o = fim.data;
-    for (let k = 0; k < W * H; k++) {
-      const p = k * 4;
-      if (b[p + 3] < 200) continue;
-      const i = k % W, y = (k / W) | 0;
-      if (i >= POCO.x0 && i < POCO.x1 && y >= POCO.y0) continue;
-      const dif = Math.abs(a[p] - b[p]) + Math.abs(a[p + 1] - b[p + 1]) + Math.abs(a[p + 2] - b[p + 2]) + Math.abs(a[p + 3] - b[p + 3]);
-      if (dif > 24) { o[p] = b[p]; o[p + 1] = b[p + 1]; o[p + 2] = b[p + 2]; o[p + 3] = 255; }
-    }
-    x.putImageData(fim, 0, 0);
-  }
 }
 
 const cache = new Map<string, Promise<Cena>>();
@@ -370,23 +278,24 @@ function prepararCenas(metodo: MetodoCena) {
   for (const f of ['hoje', 'durante', 'depois'] as const) cenaDoMetodo(metodo, f).catch(() => {});
 }
 
-export default function CenaMetodo({ metodo, fase, alt, destacar }: { metodo: MetodoCena; fase: FaseCena; alt: string; destacar?: boolean }) {
+export default function CenaMetodo({ metodo, fase, alt, destacar }: { metodo: MetodoCena; fase: FaseCena; alt: string; destacar?: PecaCena | null }) {
   const [src, setSrc] = useState<string | null>(null);
-  const [mascara, setMascara] = useState<string | null>(null);
+  const [mascaras, setMascaras] = useState<Cena['mascaras']>({});
   useEffect(() => {
     let vivo = true;
-    cenaDoMetodo(metodo, fase).then((u) => { if (vivo) { setSrc(u.cena); setMascara(u.mascara); } }, () => {});
+    cenaDoMetodo(metodo, fase).then((u) => { if (vivo) { setSrc(u.cena); setMascaras(u.mascaras); } }, () => {});
     prepararCenas(metodo);
     return () => { vivo = false; };
   }, [metodo, fase]);
-  // até a composição ficar pronta, mantém a última cena; no bombeio mecânico, a renderização original
-  const img = src || (metodo === 'bm' ? BASE[fase] : null);
+  // até a composição ficar pronta, mantém a última cena
+  const img = src;
+  const mascara = destacar ? mascaras[destacar] : null;
   const m = 'url(' + mascara + ')';
   return img ? (
     <div style={{ position: 'relative' }}>
       <img src={img} alt={alt} draggable="false" style={{ width: '100%', height: 'auto', pointerEvents: 'none', display: 'block' }} />
       {mascara ? (
-        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: '#C9202D', mixBlendMode: 'multiply', opacity: destacar ? 0.85 : 0, transition: 'opacity .2s', WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }} />
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: '#C9202D', mixBlendMode: 'multiply', opacity: 0.85, transition: 'opacity .2s', WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }} />
       ) : null}
     </div>
   ) : (

@@ -349,38 +349,43 @@ class WellPage extends DCLogic {
     // Outros métodos: mesma cena completa do bombeio mecânico, com as leituras do equipamento de cada método.
     // px = posição do marcador na cena (px de 1600×1000); hk = máscara de destaque da renderização base
     // (null: destaca o equipamento de superfície); modelo = render com textura do componente.
+    // Maquinário da cena (renders da biblioteca 3D): px = marcador na cena (px de 1600×1000),
+    // dest = peça destacada em vermelho; hk = máscara da renderização base (poço e bomba de fundo).
+    const AJ = { func: { px: [474, 530], dest: 'equipamento' }, cpm: { px: [687, 157], dest: 'equipamento' }, motor: { px: [810, 334], dest: 'equipamento' },
+      oil: { px: [994, 374], dest: 'tanque' }, fluid: { hk: 'fluid' }, fill: { hk: 'fill' } };
+    SN.forEach((s) => Object.assign(s, AJ[s.k]));
     if (!isBM) {
       const daBM = (k, extra) => ({ ...SN.find((s) => s.k === k), ...extra });
       const SUP = { pcp: { nome: 'Cabeçote de acionamento do BCP', candidatos: ['bcp-acionamento-detalhe', 'bcp-acionamento'] }, surg: { nome: 'Linha e válvulas de superfície', candidatos: ['tubulacoes-valvulas-valvula-detalhe', 'tubulacoes-valvulas-externo'] } }[pw.metodo] || null;
       const PCAB = { pcp: [472, 512], bcs: [473, 454], surg: [470, 470] }[pw.metodo] || [473, 454];
-      const func = daBM('func', { px: PCAB, hk: null, modelo: SUP });
-      const oil = daBM('oil', { hk: 'oil', modelo: MODELO_DA_LEITURA.oil });
+      const func = daBM('func', { px: PCAB, dest: 'equipamento', modelo: SUP });
+      const oil = daBM('oil', { modelo: MODELO_DA_LEITURA.oil });
       const POR = {
         pcp: [func,
-          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [474, 364], hk: null, modelo: SUP, bad: false,
+          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [474, 364], dest: 'equipamento', modelo: SUP, bad: false,
             v: { hoje: ['180 rpm', 'set/26 · antes de fechar', '180 rpm'], durante: ['0 rpm', 'cabeçote desligado', '0 rpm'], depois: ['180 rpm', 'mesma rotação de antes', '180 rpm'] } },
-          { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [472, 427], hk: null, modelo: SUP, bad: true,
+          { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [472, 427], dest: 'equipamento', modelo: SUP, bad: true,
             v: { hoje: ['1.150 N·m · +30%', 'atrito alto ou bomba gasta', '1.150 N·m'], durante: ['0 N·m', 'hastes paradas', '0 N·m'], depois: ['820 N·m', 'dentro do normal', '820 N·m'] } },
-          { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', px: [394, 435], hk: null, modelo: SUP, bad: true,
+          { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', px: [394, 435], dest: 'equipamento', modelo: SUP, bad: true,
             v: { hoje: ['24,6 A · oscila ±18%', 'esforço irregular', '24,6 A'], durante: ['0 A', 'desligado', '0 A'], depois: ['19,8 A · ±4%', 'estável', '19,8 A'] } },
-          oil, daBM('fluid', { hk: 'fluid', modelo: { nome: 'Poço em corte com BCP', candidatos: ['bcp-corte-detalhe', 'bcp-corte'] } })],
+          oil, daBM('fluid', { modelo: { nome: 'Poço em corte com BCP', candidatos: ['bcp-corte-detalhe', 'bcp-corte'] } })],
         bcs: [func,
-          { k: 'hz', short: 'Frequência', label: 'Frequência do variador', src: 'SCADA', px: [591, 470], hk: null, modelo: null, bad: false,
+          { k: 'hz', short: 'Frequência', label: 'Frequência do variador', src: 'SCADA', px: [591, 470], dest: 'equipamento', modelo: null, bad: false,
             v: { hoje: ['52 Hz', 'set/26 · antes de fechar', '52 Hz'], durante: ['0 Hz', 'variador desligado', '0 Hz'], depois: ['55 Hz', 'ajustada à vazão do poço', '55 Hz'] } },
           { k: 'motor', short: 'Motor de fundo', label: 'Corrente do motor de fundo', src: 'SCADA', px: [500, 836], hk: 'fill', modelo: null, bad: true,
             v: { hoje: ['38 A · +15%', 'carga acima do normal', '38 A'], durante: ['0 A', 'conjunto fora do poço', '0 A'], depois: ['31 A · estável', 'carga normal', '31 A'] } },
-          oil, daBM('fluid', { hk: 'fluid', modelo: null })],
+          oil, daBM('fluid', { modelo: null })],
         surg: [func,
-          { k: 'pcab', short: 'Pressão', label: 'Pressão na cabeça do poço', src: 'SCADA', px: [462, 228], hk: null, modelo: SUP, bad: true,
+          { k: 'pcab', short: 'Pressão', label: 'Pressão na cabeça do poço', src: 'SCADA', px: [462, 228], dest: 'equipamento', modelo: SUP, bad: true,
             v: { hoje: ['12 kgf/cm² · −35%', 'a pressão do poço está caindo', '12 kgf/cm²'], durante: ['—', 'poço fechado para a sonda', '—'], depois: ['18 kgf/cm²', 'pressão recuperada', '18 kgf/cm²'] } },
-          { k: 'choke', short: 'Choke', label: 'Abertura do choke', src: 'SCADA', px: [510, 335], hk: null, modelo: SUP, bad: false,
+          { k: 'choke', short: 'Choke', label: 'Abertura do choke', src: 'SCADA', px: [510, 335], dest: 'equipamento', modelo: SUP, bad: false,
             v: { hoje: ['32/64"', 'abertura de produção', '32/64"'], durante: ['fechado', 'poço fechado', 'fechado'], depois: ['24/64"', 'ajustada depois da intervenção', '24/64"'] } },
           oil],
       };
       SN.splice(0, SN.length, ...(POR[pw.metodo] || [func, oil]));
     }
     const nSin = SN.length, nAnp = SN.filter((s) => s.src !== 'SCADA').length;
-    if (isDur) SN.push({ k: 'rig', short: 'Sonda', label: 'Sonda no poço', src: 'Operadora', at: [30, 48, 35], hb: [26, 45, 0, 34, 50.5, 32.5], bad: false,
+    if (isDur) SN.push({ k: 'rig', short: 'Sonda', label: 'Sonda no poço', src: 'Operadora', dest: 'sonda', at: [30, 48, 35], hb: [26, 45, 0, 34, 50.5, 32.5], bad: false,
       v: { durante: [simDays + ' dias', 'custo de ' + fmt(simCost), simDays + ' dias'] } });
     const SCol = (s, locked) => locked ? '#979B9E' : isDep ? '#217A43' : isDur ? (s.k === 'rig' ? '#A15C08' : '#686B6E') : (s.bad ? '#C9202D' : '#686B6E');
     const defK = isDur ? 'rig' : isDep || !scada ? 'oil' : ['fill', 'fluid', 'pcab'].find((k) => SN.some((s) => s.k === k)) || 'oil';
@@ -426,8 +431,8 @@ class WellPage extends DCLogic {
       txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ({ pcp: ' Os sensores mostrariam rotação e torque estáveis e o fluido perto da bomba.', bcs: ' Os sensores mostrariam a corrente do motor estável e o fluido perto da bomba.', surg: ' Os sensores mostrariam a pressão na cabeça de volta ao normal.' }[pw.metodo] || ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.') : '');
     }
     const scn = {
-      hk: isBM ? 'hk-' + phase + '-' + actK : actS && actS.hk ? 'hk-' + phase + '-' + actS.hk : 'hk-none', ph: phase, marks: smarks, tip,
-      destEq: !isBM && !!actS && actS.hk === null,
+      hk: actS && actS.hk ? 'hk-' + phase + '-' + actS.hk : 'hk-none', ph: phase, marks: smarks, tip,
+      dest: actS && actS.dest ? actS.dest : null,
       // Componente da leitura selecionada, com textura (estilo detalhe da biblioteca 3D).
       comp: compSel && escolherModelo(compSel.candidatos) ? compSel : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
       when: isHoje ? 'última leitura: ' + agMes : isDur ? proxM + ' · ' + simDays + ' dias' : 'de ' + proxM + ' em diante · simulado',
@@ -1109,7 +1114,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div className="rv-sim-modelo" style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
-                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} destacar={v.scn.destEq} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
+                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} destacar={v.scn.dest} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>

@@ -1,12 +1,17 @@
 // @ts-nocheck
 /* Gerado a partir do protótipo (canvas "Maple", Poco.dc.html) e ajustado à mão.
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
-import { Fragment } from 'react';
+import { Fragment, useEffect, useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
+import CenaMetodo from './CenaMetodo';
 import { Selo } from '../../app/Selo';
 import { DCLogic, s_, css_ } from '../../app/dc';
 import { METODOS, POCO_DETALHADO, pocoPorSlug } from '../../data/pocos';
+import { mesCurto, nf, somaMeses, useOperadora } from '../../data/anp';
+import { origemANP } from '../../data/anpCache';
+import { useRankingANP } from '../../data/anpRanking';
+import { montarFicha, useFichaANP } from '../../data/anpFicha';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -15,18 +20,23 @@ class WellPage extends DCLogic {
   renderVals() {
     const accent = this.props.accent ?? '#202020';
     const pw = this.props.poco;
+    const real = this.props.real;
     const metodo = METODOS[pw.metodo];
     const isBM = pw.metodo === 'bm';
     const fechado = pw.anp === 'Fechado';
     const st = this.state || {};
     const sel = st.picked != null ? st.picked : 0;
     const price = Number(st.price) || 0;
+    const gReal = real ? Math.max(0.5, Math.round(real.ganhoNum * 10) / 10) : 6.2;
     const base = [
-      { name: 'Troca da bomba', p: 0.84, n: 220, g: 6.2, cost: 45490, days: 4 },
-      { name: 'Controle de areia', p: 0.56, n: 32, g: 4.8, cost: 60242, days: 5 }
+      { name: 'Troca da bomba', p: 0.84, n: 220, g: gReal, cost: 45490, days: 4 },
+      { name: 'Controle de areia', p: 0.56, n: 32, g: Math.round(gReal * 0.77 * 10) / 10, cost: 60242, days: 5 }
     ];
-    const DATA = {"lab": ["jan/23", "fev/23", "mar/23", "abr/23", "mai/23", "jun/23", "jul/23", "ago/23", "set/23", "out/23", "nov/23", "dez/23", "jan/24", "fev/24", "mar/24", "abr/24", "mai/24", "jun/24", "jul/24", "ago/24", "set/24", "out/24", "nov/24", "dez/24", "jan/25", "fev/25", "mar/25", "abr/25", "mai/25", "jun/25", "jul/25", "ago/25", "set/25", "out/25", "nov/25", "dez/25", "jan/26", "fev/26", "mar/26", "abr/26", "mai/26", "jun/26", "jul/26", "ago/26", "set/26", "out/26"], "oil": [14.81, 14.34, 14.36, 14.91, 14.36, 14.65, 13.49, 14.0, 12.82, 13.37, 13.29, 13.04, 12.33, 12.06, 12.39, 12.71, 11.52, 11.22, 11.06, 11.91, 11.54, 10.21, 8.9, 7.09, 5.27, 5.25, 5.91, 5.85, 4.72, 0.0, 0.0, 0.79, 5.22, 5.43, 4.87, 4.78, 5.26, 4.68, 4.61, 4.86, 4.71, 4.42, 4.67, 4.79, 1.13, 0.0], "wat": [13.8, 13.7, 13.97, 14.72, 16.39, 16.44, 15.36, 15.55, 12.85, 14.13, 15.31, 14.85, 13.07, 11.52, 14.88, 13.62, 11.61, 10.39, 11.54, 13.02, 11.88, 10.81, 9.95, 7.7, 5.31, 5.46, 6.6, 6.03, 4.86, 0.0, 0.0, 1.06, 6.83, 7.66, 6.11, 5.82, 6.25, 6.13, 5.41, 5.54, 6.51, 5.54, 4.85, 5.81, 1.52, 0.0], "h": [744, 672, 744, 720, 744, 720, 744, 744, 720, 744, 720, 744, 744, 696, 744, 720, 744, 720, 744, 744, 720, 744, 696, 672, 552, 552, 648, 624, 528, 0, 0, 96, 624, 648, 624, 648, 648, 576, 648, 624, 648, 624, 648, 648, 168, 0], "arps": [15.48, 15.21, 14.93, 14.66, 14.4, 14.14, 13.89, 13.64, 13.39, 13.15, 12.92, 12.69, 12.46, 12.23, 12.01, 11.8, 11.59, 11.38, 11.17, 10.97, 10.78, 10.58, 10.39, 10.21, 10.02, 9.84, 9.67, 9.49, 9.32, 9.16, 8.99, 8.83, 8.67, 8.52, 8.36, 8.21, 8.06, 7.92, 7.78, 7.64, 7.5, 7.37, 7.23, 7.1, 6.98, 6.85], "b25": [14.55, 14.5, 14.13, 14.14, 13.82, 13.62, 13.47, 13.24, 13.1, 12.9, 12.68, 12.49, 12.19, 12.06, 11.99, 11.81, 11.48, 11.42, 11.19, 10.75, 10.67, 10.54, 10.25, 10.11, 9.9, 9.5, 9.76, 9.67, 9.49, 9.1, 8.9, 8.29, 7.9, 7.75, 7.87, 7.45, 7.32, 7.49, 7.01, 6.81, 6.5, 6.47, 6.47, 6.08, 5.36, 5.62], "b75": [15.24, 15.35, 14.91, 14.81, 14.61, 14.35, 14.2, 13.92, 13.81, 13.7, 13.49, 13.26, 12.94, 12.95, 12.86, 12.65, 12.45, 12.37, 12.23, 11.91, 11.79, 11.62, 11.59, 11.6, 11.22, 11.18, 11.12, 10.88, 10.76, 10.77, 10.43, 10.31, 10.17, 10.12, 10.08, 9.77, 9.76, 9.67, 9.72, 9.38, 9.32, 9.29, 9.03, 9.03, 8.77, 8.53], "iv": [{"i": 24, "s": 24.871, "e": 25.036, "tipo": "Controle de areia", "label": "Controle de areia", "ini": "28/01/25", "fim": "01/02/25", "data": "jan/25", "dias": 5, "custo": "56.145", "ganho": "−1,4", "causa": "produção de areia", "trecho": "poço com queda de produção e paradas por areia na bomba.", "resultado": "Não resolveu"}, {"i": 31, "s": 31.548, "e": 31.645, "tipo": "Troca da bomba", "label": "Troca da bomba", "ini": "18/08/25", "fim": "20/08/25", "data": "ago/25", "dias": 3, "custo": "33.343", "ganho": "+5,2", "causa": "desgaste da bomba", "trecho": "falha constatada: desgaste da bomba (vazamento no pistão).", "resultado": "Resolveu"}], "prob": 44, "last": 45};
+    const DATA = real ? real.DATA : {"lab": ["jan/23", "fev/23", "mar/23", "abr/23", "mai/23", "jun/23", "jul/23", "ago/23", "set/23", "out/23", "nov/23", "dez/23", "jan/24", "fev/24", "mar/24", "abr/24", "mai/24", "jun/24", "jul/24", "ago/24", "set/24", "out/24", "nov/24", "dez/24", "jan/25", "fev/25", "mar/25", "abr/25", "mai/25", "jun/25", "jul/25", "ago/25", "set/25", "out/25", "nov/25", "dez/25", "jan/26", "fev/26", "mar/26", "abr/26", "mai/26", "jun/26", "jul/26", "ago/26", "set/26", "out/26"], "oil": [14.81, 14.34, 14.36, 14.91, 14.36, 14.65, 13.49, 14.0, 12.82, 13.37, 13.29, 13.04, 12.33, 12.06, 12.39, 12.71, 11.52, 11.22, 11.06, 11.91, 11.54, 10.21, 8.9, 7.09, 5.27, 5.25, 5.91, 5.85, 4.72, 0.0, 0.0, 0.79, 5.22, 5.43, 4.87, 4.78, 5.26, 4.68, 4.61, 4.86, 4.71, 4.42, 4.67, 4.79, 1.13, 0.0], "wat": [13.8, 13.7, 13.97, 14.72, 16.39, 16.44, 15.36, 15.55, 12.85, 14.13, 15.31, 14.85, 13.07, 11.52, 14.88, 13.62, 11.61, 10.39, 11.54, 13.02, 11.88, 10.81, 9.95, 7.7, 5.31, 5.46, 6.6, 6.03, 4.86, 0.0, 0.0, 1.06, 6.83, 7.66, 6.11, 5.82, 6.25, 6.13, 5.41, 5.54, 6.51, 5.54, 4.85, 5.81, 1.52, 0.0], "h": [744, 672, 744, 720, 744, 720, 744, 744, 720, 744, 720, 744, 744, 696, 744, 720, 744, 720, 744, 744, 720, 744, 696, 672, 552, 552, 648, 624, 528, 0, 0, 96, 624, 648, 624, 648, 648, 576, 648, 624, 648, 624, 648, 648, 168, 0], "arps": [15.48, 15.21, 14.93, 14.66, 14.4, 14.14, 13.89, 13.64, 13.39, 13.15, 12.92, 12.69, 12.46, 12.23, 12.01, 11.8, 11.59, 11.38, 11.17, 10.97, 10.78, 10.58, 10.39, 10.21, 10.02, 9.84, 9.67, 9.49, 9.32, 9.16, 8.99, 8.83, 8.67, 8.52, 8.36, 8.21, 8.06, 7.92, 7.78, 7.64, 7.5, 7.37, 7.23, 7.1, 6.98, 6.85], "b25": [14.55, 14.5, 14.13, 14.14, 13.82, 13.62, 13.47, 13.24, 13.1, 12.9, 12.68, 12.49, 12.19, 12.06, 11.99, 11.81, 11.48, 11.42, 11.19, 10.75, 10.67, 10.54, 10.25, 10.11, 9.9, 9.5, 9.76, 9.67, 9.49, 9.1, 8.9, 8.29, 7.9, 7.75, 7.87, 7.45, 7.32, 7.49, 7.01, 6.81, 6.5, 6.47, 6.47, 6.08, 5.36, 5.62], "b75": [15.24, 15.35, 14.91, 14.81, 14.61, 14.35, 14.2, 13.92, 13.81, 13.7, 13.49, 13.26, 12.94, 12.95, 12.86, 12.65, 12.45, 12.37, 12.23, 11.91, 11.79, 11.62, 11.59, 11.6, 11.22, 11.18, 11.12, 10.88, 10.76, 10.77, 10.43, 10.31, 10.17, 10.12, 10.08, 9.77, 9.76, 9.67, 9.72, 9.38, 9.32, 9.29, 9.03, 9.03, 8.77, 8.53], "iv": [{"i": 24, "s": 24.871, "e": 25.036, "tipo": "Controle de areia", "label": "Controle de areia", "ini": "28/01/25", "fim": "01/02/25", "data": "jan/25", "dias": 5, "custo": "56.145", "ganho": "−1,4", "causa": "produção de areia", "trecho": "poço com queda de produção e paradas por areia na bomba.", "resultado": "Não resolveu"}, {"i": 31, "s": 31.548, "e": 31.645, "tipo": "Troca da bomba", "label": "Troca da bomba", "ini": "18/08/25", "fim": "20/08/25", "data": "ago/25", "dias": 3, "custo": "33.343", "ganho": "+5,2", "causa": "desgaste da bomba", "trecho": "falha constatada: desgaste da bomba (vazamento no pistão).", "resultado": "Resolveu"}], "prob": 44, "last": 45};
     const N = DATA.lab.length;
+    // meses da simulação: do mês seguinte ao último publicado pela ANP até 12 meses depois
+    const ultM = real ? real.ultimoMes : '2026-10';
+    const proxM = mesCurto(somaMeses(ultM, 1)), fimSimM = mesCurto(somaMeses(ultM, 12));
     const view = st.view || 'arps', range = st.range || '3a';
     let lo, hi;
     if (range === 'custom') { lo = Math.max(0, Math.min(Number(st.from ?? N - 12), N - 2)); hi = Math.max(lo + 1, Math.min(Number(st.to ?? N - 1), N - 1)); }
@@ -47,17 +57,17 @@ class WellPage extends DCLogic {
     const simQ = (t, mult) => t < s0 ? 0 : so.g * mult * Math.exp(-DEC * (t - s0));
     const X = (i) => 44 + 584 * (i - lo) / nT;
     const vals = [];
-    for (let i = lo; i <= hi; i++) { vals.push(DATA.arps[i]); if (DATA.oil[i] != null) vals.push(DATA.oil[i]); if (DATA.b75[i] != null) vals.push(DATA.b75[i]); }
+    for (let i = lo; i <= hi; i++) { if (DATA.arps[i] != null) vals.push(DATA.arps[i]); if (DATA.oil[i] != null) vals.push(DATA.oil[i]); if (DATA.b75[i] != null) vals.push(DATA.b75[i]); }
     if (F) vals.push(so.g * 1.15);
     const top = Math.max(1, Math.ceil(Math.max(...vals) * 1.15));
     const Y = (v) => 190 - 166 * v / top;
-    const f1 = (v) => v.toLocaleString('pt-BR', { maximumFractionDigits: 1 });
+    const f1 = (v) => (v == null ? '—' : v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }));
     let realPath = '', arpsPath = '', up = '', dn = [];
     for (let i = lo; i <= hi; i++) {
-      arpsPath += (i === lo ? 'M' : 'L') + X(i).toFixed(1) + ' ' + Y(DATA.arps[i]).toFixed(1);
+      if (DATA.arps[i] != null) arpsPath += (arpsPath ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(DATA.arps[i]).toFixed(1);
       if (DATA.b75[i] != null) { up += (up ? 'L' : 'M') + X(i).toFixed(1) + ' ' + Y(DATA.b75[i]).toFixed(1); dn.unshift('L' + X(i).toFixed(1) + ' ' + Y(DATA.b25[i]).toFixed(1)); }
     }
-    if (F) for (let f = 1; f <= F; f++) arpsPath += 'L' + X(N - 1 + f).toFixed(1) + ' ' + Y(DATA.arps[N - 1] * Math.exp(-DEC * f)).toFixed(1);
+    if (F) for (let f = 1; f <= F; f++) arpsPath += 'L' + X(N - 1 + f).toFixed(1) + ' ' + Y(DATA.proj ? DATA.proj[f - 1] : DATA.arps[N - 1] * Math.exp(-DEC * f)).toFixed(1);
     let simZone = '', simRig = '', simHigh = '', simLine = '', simExp = '', simX0 = 0;
     if (F) {
       const xA = X(N - 1), xB = X(N - 1 + F);
@@ -85,7 +95,7 @@ class WellPage extends DCLogic {
     const isArps = view === 'arps';
     const pct = (x) => (x / 640 * 100).toFixed(2) + '%';
     const yt = isArps ? [0, 1, 2].map((k) => ({ top: ((190 - 83 * k) / 200 * 100).toFixed(2) + '%', t: f1(top * k / 2) })) : [0, 50, 100].map((p) => ({ top: ((190 - 1.66 * p) / 200 * 100).toFixed(2) + '%', t: p + '%' }));
-    const mstep = n <= 12 ? 1 : (n <= 24 ? 2 : 3);
+    const mstep = nT <= 12 ? 1 : (nT <= 24 ? 2 : 3); // conta também os 12 meses de projeção
     const mon = (i) => DATA.lab[i].split('/')[0], yr = (i) => '20' + DATA.lab[i].split('/')[1];
     const MI = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
     const xt = [], years = [];
@@ -97,7 +107,8 @@ class WellPage extends DCLogic {
       if (i === hi || mon(i + 1) === 'jan') { years.push({ left: pct((X(ys) + X(i)) / 2), t: yr(i) }); ys = i + 1; }
     }
     const MN = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-    if (F) for (let f = 1; f <= F; f++) { const m = (9 + f) % 12, y = 26 + Math.floor((9 + f) / 12); if (m % mstep === 0) xt.push({ left: pct(X(N - 1 + f)), t: MN[m] + ' ' + y }); }
+    const LM = MI[mon(N - 1)], LY = Number(DATA.lab[N - 1].split('/')[1]);
+    if (F) for (let f = 1; f <= F; f++) { const m = (LM + f) % 12, y = LY + Math.floor((LM + f) / 12); if (m % mstep === 0) xt.push({ left: pct(X(N - 1 + f)), t: MN[m] + ' ' + y }); }
     let wPath = '', oPath = '', sPath = '';
     if (!isArps) {
       const prodOk = (i) => DATA.oil[i] + DATA.wat[i] > 0;
@@ -134,12 +145,12 @@ class WellPage extends DCLogic {
     const mOn = isArps && hm != null && hm >= lo && hm <= hi && st.tip == null;
     let crossPath = '', hDot = '', hDot2 = '', hPos = null, mt = {};
     if (mOn) {
-      const x = X(hm), yo = Y(DATA.oil[hm]), ya = Y(DATA.arps[hm]);
+      const x = X(hm), yo = Y(DATA.oil[hm]), ya = DATA.arps[hm] != null ? Y(DATA.arps[hm]) : yo;
       crossPath = 'M' + x.toFixed(1) + ' 24V190'; hDot = dot(x, yo, 5); hDot2 = dot(x, ya, 3.5);
       hPos = { x: (x / 6.4).toFixed(2) + '%', yo: (yo / 2).toFixed(2) + '%', ya: (ya / 2).toFixed(2) + '%' };
-      const o = DATA.oil[hm], w = DATA.wat[hm], d = Math.round((o / DATA.arps[hm] - 1) * 100);
+      const o = DATA.oil[hm], w = DATA.wat[hm], d = DATA.arps[hm] ? Math.round((o / DATA.arps[hm] - 1) * 100) : null;
       const [mm, yy] = DATA.lab[hm].split('/');
-      mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d <= -20 ? '#C9202D' : '#202020',
+      mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: d == null ? 'sem curva' : (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d != null && d <= -20 ? '#C9202D' : '#202020',
         wc: o + w > 0 ? Math.round(100 * w / (o + w)) + '%' : 'sem produção', h: DATA.h[hm] + ' h',
         viz: DATA.b25[hm] != null ? f1(DATA.b25[hm]) + ' a ' + f1(DATA.b75[hm]) + ' bbl/dia' : '—', flag: hm >= DATA.prob ? 'Abaixo do esperado desde ' + DATA.lab[DATA.prob] : '',
         pos: x > 420 ? 'left:' + pct(x) + ';transform:translateX(calc(-100% - 14px))' : 'left:' + pct(x) + ';transform:translateX(14px)' };
@@ -161,12 +172,12 @@ class WellPage extends DCLogic {
         tip: { ...v, pos: r1 > 420 ? 'left:' + pct(Math.min(r0, mid - 11)) + ';transform:translateX(calc(-100% - 10px))' : 'left:' + pct(Math.max(r1, mid + 11)) + ';transform:translateX(10px)' } };
     });
     const cur = marks.find((m) => m.tip.i === tipI);
-    const headD = Math.round((DATA.oil[hi] / DATA.arps[hi] - 1) * 100);
-    const headDiff = (headD > 0 ? '+' : headD < 0 ? '−' : '') + Math.abs(headD) + '%';
+    const headD = DATA.arps[hi] ? Math.round((DATA.oil[hi] / DATA.arps[hi] - 1) * 100) : null;
+    const headDiff = headD == null ? '—' : (headD > 0 ? '+' : headD < 0 ? '−' : '') + Math.abs(headD) + '%';
     let lastProd = hi; while (lastProd > lo && DATA.oil[lastProd] + DATA.wat[lastProd] <= 0) lastProd--;
     const lw = DATA.oil[lastProd] + DATA.wat[lastProd];
     const headWc = lw > 0 ? Math.round(100 * DATA.wat[lastProd] / lw) + '%' : '—';
-    let lblRealY = Y(DATA.oil[hi]) - 6, lblArpsY = Y(DATA.arps[hi]) - 6;
+    let lblRealY = Y(DATA.oil[hi]) - 6, lblArpsY = Y(DATA.arps[hi] ?? 0) - 6;
     if (Math.abs(lblRealY - lblArpsY) < 12) { if (lblRealY > lblArpsY) lblRealY = lblArpsY + 12; else lblArpsY = lblRealY + 12; }
     lblRealY = Math.max(34, Math.min(186, lblRealY)); lblArpsY = Math.max(34, Math.min(186, lblArpsY));
     const RL = [['6m', '6 meses'], ['1a', '1 ano'], ['3a', '3 anos'], ['custom', 'Personalizado']];
@@ -181,7 +192,7 @@ class WellPage extends DCLogic {
       setFrom: (e) => this.setState({ from: Number(e.target.value) }), setTo: (e) => this.setState({ to: Number(e.target.value) }),
       isArps, isWater: !isArps,
       title: isArps ? 'Produção de óleo' : 'Água × petróleo',
-      info: isArps ? 'bbl/dia · curva de Arps com declínio de 19,5% ao ano · faixa cinza: metade central dos vizinhos' : 'Proporção de água e de petróleo no líquido produzido; cinza: mês parado',
+      info: isArps ? (real ? 'bbl/dia · produção ANP · curva de Arps do backend' + (real.curva ? ' (' + real.curva.modelo + ', declínio de ' + nf(real.declinioAno) + '% ao ano, ajuste ' + mesCurto(real.curva.inicio) + '–' + mesCurto(real.curva.fim) + ')' : ': sem curva para este poço') : 'bbl/dia · curva de Arps com declínio de 19,5% ao ano · faixa cinza: metade central dos vizinhos') : 'Proporção de água e de petróleo no líquido produzido; cinza: mês parado',
       headVal: isArps ? headDiff : headWc, headSub: isArps ? 'vs. curva de Arps · ' + DATA.lab[hi] : 'de água · ' + DATA.lab[lastProd],
       headCor: isArps && headD <= -20 ? '#C9202D' : '#202020',
       viewV: view, rangeV: range,
@@ -199,7 +210,7 @@ class WellPage extends DCLogic {
     };
     const fmtK = (x) => (x / 1000).toLocaleString('pt-BR', { maximumFractionDigits: 1 });
     const fmt = (x) => (x < 0 ? '−' : '') + 'US$ ' + Math.round(Math.abs(x)).toLocaleString('pt-BR');
-    // Caixa mês a mês nos 12 meses seguintes (nov/26 a out/27)
+    // Caixa mês a mês nos 12 meses seguintes ao último mês publicado
     const months = []; let cumOk = -simCost, cumExp = -simCost, bblOk = 0, payM = null;
     for (let m = 1; m <= 12; m++) {
       let q = 0; for (let k = 0; k < 4; k++) q += simQ(N - 1 + m - 1 + (k + 0.5) / 4, 1) / 4;
@@ -232,11 +243,13 @@ class WellPage extends DCLogic {
     const cost = selI === simI ? simCost : (st.cost != null && st.cost !== '' ? Number(st.cost) : allOpts[selI].cost);
     const s = allOpts[selI];
     // Simulador do poço (esquema isométrico): hoje / durante a sonda / depois; só ANP ou com operadora + SCADA
-    const phase = st.phase || 'hoje', scada = st.scada !== false;
+    const phase = st.phase || 'hoje', scada = real ? st.scada === true : st.scada !== false;
+    const ag = real ? real.agora : { oleo: 1.13, agua: 1.52, horas: 168, mes: '2026-09' };
+    const agMes = mesCurto(ag.mes), agBsw = ag.oleo + ag.agua > 0 ? Math.round(100 * ag.agua / (ag.oleo + ag.agua)) + '%' : '—';
     const isHoje = phase === 'hoje', isDur = phase === 'durante', isDep = phase === 'depois';
     const f1d = (x) => x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
     const CH = { ANP: ['rgba(10,100,214,0.10)', '#202020'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'], Simulado: ['rgba(88,86,214,0.12)', '#3634A3'], off: ['#EDEFF1', '#686B6E'] };
-    const oilNow = isHoje ? 1.13 : isDur ? 0 : so.g, watNow = isHoje ? 1.52 : isDur ? 0 : so.g * 1.33;
+    const oilNow = isHoje ? ag.oleo : isDur ? 0 : so.g, watNow = isHoje ? ag.agua : isDur ? 0 : so.g * 1.33;
     const fillP = Math.round(Math.min(92, 62 + 24 * Math.min(1, so.g / 6.2)));
     const aboveM = isHoje ? 380 : isDur ? 520 : 40;
     const fluidY = 276 - aboveM * 0.1378;
@@ -305,13 +318,13 @@ class WellPage extends DCLogic {
     // Sensores: marcador no equipamento + caixa de destaque + balão escuro (como no mapa)
     const SN = [
       { k: 'func', short: 'Horas', label: 'Funcionamento', src: 'ANP', at: [30, 48.5, 5], hb: [28.4, 46.9, 0, 31.6, 50, 4.2], bad: true,
-        v: { hoje: ['168 h no mês', 'set/26 · 23% do tempo', '168 h'], durante: ['0 h', 'poço parado para a sonda', '0 h'], depois: ['~700 h/mês', 'sem paradas', '~700 h'] } },
+        v: { hoje: [Math.round(ag.horas) + ' h no mês', agMes + ' · ' + Math.round(ag.horas / 7.3) + '% do tempo', Math.round(ag.horas) + ' h'], durante: ['0 h', 'poço parado para a sonda', '0 h'], depois: ['~700 h/mês', 'sem paradas', '~700 h'] } },
       { k: 'cpm', short: 'CPM', label: 'Ciclos por minuto', src: 'SCADA', at: [42.5, 48.5, 17.5], hb: [28, 46.5, 1.2, 55, 50, 16.5], bad: false,
         v: { hoje: ['7,2 CPM', 'set/26 · antes de fechar', '7,2'], durante: ['0 CPM', 'unidade desligada', '0'], depois: ['7,2 CPM', 'mesmo ritmo de antes', '7,2'] } },
       { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', at: [57.2, 48.4, 5.6], hb: [55, 46.6, 1.2, 59.5, 50, 4.5], bad: true,
         v: { hoje: ['18,4 A · oscila ±22%', 'esforço irregular', '18,4 A'], durante: ['0 A', 'desligado', '0 A'], depois: ['14,1 A · ±5%', 'estável', '14,1 A'] } },
       { k: 'oil', short: 'Óleo · água', label: 'Óleo × água por dia', src: 'ANP', at: [80, 22, 16], hb: [73.5, 5.5, 0, 106.5, 29.5, 14.5], bad: true,
-        v: { hoje: ['óleo ' + f1d(oilNow) + ' · água ' + f1d(watNow), 'bbl/dia · set/26 · BSW 57%', f1d(oilNow) + ' · ' + f1d(watNow)], durante: ['óleo 0,0 · água 0,0', 'sem produção durante a sonda', '0 · 0'], depois: ['óleo ' + f1d(oilNow) + ' · água ' + f1d(watNow), 'bbl/dia · se der certo · BSW 57%', f1d(oilNow) + ' · ' + f1d(watNow)] } },
+        v: { hoje: ['óleo ' + f1d(oilNow) + ' · água ' + f1d(watNow), 'bbl/dia · ' + agMes + ' · BSW ' + agBsw, f1d(oilNow) + ' · ' + f1d(watNow)], durante: ['óleo 0,0 · água 0,0', 'sem produção durante a sonda', '0 · 0'], depois: ['óleo ' + f1d(oilNow) + ' · água ' + f1d(watNow), 'bbl/dia · se der certo · BSW 57%', f1d(oilNow) + ' · ' + f1d(watNow)] } },
       { k: 'fluid', short: 'Nível do fluido', label: 'Nível do fluido', src: 'SCADA', at: [34, 50, fz], hb: [28.6, 50, -26.9, 31.4, 50.4, fz], bad: true,
         v: { hoje: ['380 m acima da bomba', 'fluido sobrando no poço', '380 m'], durante: ['~520 m acima da bomba', 'sobe com o poço parado', '~520 m'], depois: ['~40 m acima da bomba', 'a bomba puxa o que o poço dá', '~40 m'] } },
       { k: 'fill', short: 'Enchimento', label: 'Enchimento da bomba', src: 'SCADA', at: [34, 50, -25], hb: [28.6, 50, -26.6, 31.4, 50.4, -23.4], bad: true,
@@ -349,7 +362,7 @@ class WellPage extends DCLogic {
     let head, txt;
     if (isHoje) {
       head = scada ? 'Diagnóstico com sensores.' : 'Diagnóstico só com ANP.';
-      txt = scada ? 'Em set/26 havia fluido sobrando, 380 m acima da bomba, e a bomba enchia só 42%: ela não dava conta do que o poço oferecia. Isso aponta para bomba gasta e reforça a troca da bomba.'
+      txt = real ? (scada ? 'Prévia: com o SCADA da operadora, a ficha mostraria nível do fluido e enchimento da bomba para confirmar a causa da ' + (pw.anp === 'Fechado' ? 'parada.' : 'queda.') : 'Pela ANP: ' + f1d(ag.oleo) + ' bbl/dia e ' + Math.round(ag.horas) + ' h produzindo em ' + agMes + '. A causa continua hipótese até a operadora integrar os dados de campo.') : scada ? 'Em set/26 havia fluido sobrando, 380 m acima da bomba, e a bomba enchia só 42%: ela não dava conta do que o poço oferecia. Isso aponta para bomba gasta e reforça a troca da bomba.'
         : 'Dá para ver o efeito: 1,1 bbl/dia e só 168 h produzindo em set/26, e o poço fechado em out/26. A causa continua hipótese até a operadora integrar os dados de campo.';
     } else if (isDur) {
       head = so.name + ': ' + simDays + ' dias de sonda.';
@@ -359,8 +372,8 @@ class WellPage extends DCLogic {
       txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.' : '');
     }
     const scn = {
-      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, dH: isBM && isHoje ? 'block' : 'none', dD: isBM && isDur ? 'block' : 'none', dP: isBM && isDep ? 'block' : 'none', marks: isBM ? smarks : [], tip, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
-      when: isHoje ? 'última leitura: set/26' : isDur ? 'nov/26 · ' + simDays + ' dias' : 'de nov/26 em diante · simulado',
+      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, marks: isBM ? smarks : [], tip, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
+      when: isHoje ? 'última leitura: ' + agMes : isDur ? proxM + ' · ' + simDays + ' dias' : 'de ' + proxM + ' em diante · simulado',
       cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
       fluidY: fluidY.toFixed(1), fluidH: (291 - fluidY).toFixed(1), fluidOp: scada ? 0.85 : 0.3, fluidQ: scada ? '' : '?', fluidTy: (fluidY + 4).toFixed(1),
@@ -377,14 +390,14 @@ class WellPage extends DCLogic {
     const tl = { sW: tlS.toFixed(1) + '%', pW: tlP.toFixed(1) + '%', lW: Math.max(0, 100 - tlS - tlP).toFixed(1) + '%', payL: tlPay.toFixed(1) + '%',
       payTxt: payM != null ? 'se paga em ' + kPay : 'não se paga em 12 meses', payT: tlPay < 15 ? 'none' : tlPay > 80 ? 'translateX(-100%)' : 'translateX(-50%)' };
     const EVC = { ok: '#3B6D11', fail: '#A32D2D', drop: '#D85A30', stop: '#5F5E5A', flat: '#C7C9CB' };
-    const events = [
+    const events = (real ? real.eventos : [
       { i: 24.9, d: 'jan/2025', k: 'fail', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#C9202D', src: 'Operadora', iv: 24 },
       { i: 29.5, d: 'jun/2025', k: 'stop', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#202020', src: 'ANP' },
       { i: 31.6, d: 'ago/2025', k: 'ok', t: 'Troca da bomba (18 a 20/08): falha por desgaste do pistão.', note: 'Resolveu: +5,2 bbl/dia', noteFg: '#1E6B30', src: 'Operadora', iv: 31 },
       { i: 41, d: 'jun/2026', k: 'flat', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#202020', src: 'ANP' },
       { i: 44, d: 'set/2026', k: 'drop', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#202020', src: 'ANP' },
       { i: 45, d: 'out/2026', k: 'stop', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#202020', src: 'ANP' }
-    ].map((e, k) => ({ ...e, n: k }));
+    ]).map((e, k) => ({ ...e, n: k }));
     const evVis = events.filter((e) => e.i >= lo && e.i <= hi);
     const evSel = (st.ev != null && evVis.some((e) => e.n === st.ev)) ? st.ev : (evVis.length ? evVis[evVis.length - 1].n : null);
     const evMarks = evVis.map((e) => ({
@@ -395,20 +408,20 @@ class WellPage extends DCLogic {
     const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], bg: e.n === evSel ? '#F7F7F7' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
     const ev = evSel != null ? { ...events[evSel], c: EVC[events[evSel].k] } : { d: '', t: 'Nenhum evento neste período.', note: '', noteFg: '#202020', src: '—', c: '#C7C9CB' };
     const SRC = { ANP: ['rgba(10,100,214,0.10)', '#202020'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'] };
-    const hist = [
+    const hist = (real ? real.eventos.map(({ d, t, note, noteFg, src, iv }) => ({ d, t, note, noteFg, src, iv })) : [
       { d: 'jan/2025', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#C9202D', src: 'Operadora', iv: 24 },
       { d: 'jun/2025', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#202020', src: 'ANP' },
       { d: 'ago/2025', t: 'Troca da bomba (18 a 20/08): falha por desgaste do pistão.', note: 'Resolveu: +5,2 bbl/dia', noteFg: '#1E6B30', src: 'Operadora', iv: 31 },
       { d: 'jun/2026', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#202020', src: 'ANP' },
       { d: 'set/2026', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#202020', src: 'ANP' },
       { d: 'out/2026', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#202020', src: 'ANP' }
-    ].reverse().map((h, k) => ({ ...h, tagBg: SRC[h.src][0], tagFg: SRC[h.src][1], line: k === 0 ? '0' : '1px solid #EDEFF1',
+    ]).reverse().map((h, k) => ({ ...h, tagBg: SRC[h.src][0], tagFg: SRC[h.src][1], line: k === 0 ? '0' : '1px solid #EDEFF1',
       bg: h.iv != null && st.tip === h.iv ? '#FFF6EC' : '#FFFFFF',
       hov: () => this.setState({ tip: h.iv != null ? h.iv : null }) }));
     const pocoV = {
-      pNome: pw.nome, pCampo: pw.campo, pFila: pw.posicao + 'º na fila', pGanho: '+' + pw.ganho + ' bbl/dia', pFaixa: 'Faixa provável ' + pw.faixa[0] + '–' + pw.faixa[1] + ' bbl/dia',
+      pNome: pw.nome, pCampo: pw.campo, pFila: pw.posicao ? pw.posicao + 'º na fila' : 'Fora da fila', pGanho: '+' + pw.ganho + ' bbl/dia', pFaixa: 'Faixa provável ' + pw.faixa[0] + '–' + pw.faixa[1] + ' bbl/dia',
       pAnp: pw.anp, pAnpBg: fechado ? '#FDECEA' : '#E6F4EA', pAnpFg: fechado ? '#C9202D' : '#1E6B30',
-      pMetodo: metodo.nome, pIcone: metodo.icone, pIconeD: isBM ? 'none' : 'block', pExemplo: pw.slug !== POCO_DETALHADO
+      pMetodo: (real && real.metodoTxt) || metodo.nome, pMetodoK: pw.metodo, pIcone: metodo.icone, pIconeD: isBM ? 'none' : 'block', pExemplo: !real && pw.slug !== POCO_DETALHADO, origem: this.props.origem || null, situacao: real ? real.situacao : '', simJanela: proxM + ' → ' + fimSimM
     };
     return {
       ...pocoV,
@@ -420,7 +433,7 @@ class WellPage extends DCLogic {
       kCost: fmt(simCost), kDays: simDays,
       scn, g, phases, srcModes, tl,
       chatOpen: !!st.chat, openChat: () => this.setState({ chat: true }), closeChat: () => this.setState({ chat: false }),
-      tabHist: st.tab === 'hist', tabSim: (st.tab || 'sim') === 'sim',
+      tabHist: (st.tab || 'sim') === 'hist', tabSim: (st.tab || 'sim') === 'sim',
       resLetter: String.fromCharCode(65 + simI), resName: so.name,
       howOpen: !!st.how, openHow: () => this.setState({ how: true }), closeHow: () => this.setState({ how: false }), stopHow: (e) => e.stopPropagation(),
       // Cabe na largura livre (fora do painel) e na altura da cena; o zoom multiplica os dois.
@@ -583,7 +596,7 @@ WellPage.prototype.template = function (v) {
                       <b style={{ fontWeight: "700", color: "#1E8E3E" }}>
                         {v.pGanho}
                       </b>
-                    </span><Selo id="iaPosicao" />
+                    </span><Selo id={v.origem ? "calcGanho" : "iaPosicao"} />
                     {" "}
                   </div>
                   {" "}
@@ -595,6 +608,12 @@ WellPage.prototype.template = function (v) {
                       </svg>
                       {v.pMetodo}
                     </span>
+                    {v.origem ? (
+                      <span title={v.origem.dica} style={{ height: "20px", display: "inline-flex", alignItems: "center", gap: "5px", padding: "0 8px", borderRadius: "999px", background: "#EDEFF1", color: "#202020", fontSize: "11px", fontWeight: "600" }}>
+                        <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: v.origem.cor }}></span>
+                        {v.origem.txt + (v.situacao ? " · " + v.situacao : "")}
+                      </span>
+                    ) : null}
                     {v.pExemplo ? (
                       <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
                         {"Leituras, histórico e intervenções de exemplo (POÇO-B-036)"}<Selo id="simExemplo" />
@@ -1107,13 +1126,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
-                              <img src="/blob/50c5f38870b7904d277234e3d7f3c62e.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dH, width: "100%", height: "auto", pointerEvents: "none" }} />
-                              {" "}
-                              <img src="/blob/f537dbb1f0f249a5e7dab2b4aa1760e8.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dD, width: "100%", height: "auto", pointerEvents: "none" }} />
-                              {" "}
-                              <img src="/blob/784636f19854989fd2b7d87355b519e8.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dP, width: "100%", height: "auto", pointerEvents: "none" }} />
-                              {" "}
-                              <img src={v.pIcone} alt={"Ilustração: " + v.pMetodo} draggable="false" style={{ display: v.pIconeD, position: "absolute", left: "26%", top: "4%", width: "52%", height: "auto", pointerEvents: "none" }} />
+                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>
@@ -1597,7 +1610,7 @@ WellPage.prototype.template = function (v) {
                                   {"lucro"}
                                 </span>
                                 <span style={{ marginLeft: "auto" }}>
-                                  {"nov/26 → out/27"}
+                                  {v.simJanela}
                                 </span>
                               </div>
                               {" "}
@@ -1719,9 +1732,48 @@ WellPage.prototype.template = function (v) {
   );
 };
 
+const CHAVE_POCO = 'rv-ultimo-poco';
+const lerUltimo = () => { try { return localStorage.getItem(CHAVE_POCO) || ''; } catch { return ''; } };
+
+function Aviso({ children, cor = '#686B6E' }) {
+  return (
+    <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif', fontSize: '13px', color: cor }}>
+      {children}
+    </div>
+  );
+}
+
+function FichaReal({ nome, rk }) {
+  const f = useFichaANP(nome);
+  const linha = rk.linhas.find((l) => l.name === nome);
+  const pos = linha ? rk.linhas.indexOf(linha) + 1 : null;
+  const serie = f.serie.data;
+  const real = useMemo(() => (serie ? montarFicha(nome, serie, linha, pos) : null), [nome, serie, linha, pos]);
+  // Guarda só poços que existem na ANP, para o atalho "Ficha do poço" não cair num nome inválido.
+  useEffect(() => { if (real) try { localStorage.setItem(CHAVE_POCO, nome); } catch { /* sem armazenamento */ } }, [nome, real]);
+  if (!real) {
+    if (f.erro) return <Aviso cor="#C9202D">{'Não foi possível consultar a ANP agora. Recarregue a página em instantes.'}</Aviso>;
+    if (f.carregando) return <Aviso>{'Buscando ' + nome + ' na ANP…'}</Aviso>;
+    return (
+      <Aviso>
+        {'Sem produção registrada na ANP para ' + nome + '.'}
+        <Link to="/ranking" style={{ color: '#C9202D', marginLeft: '8px' }}>{'Voltar ao ranking'}</Link>
+      </Aviso>
+    );
+  }
+  const origem = origemANP({ temDado: true, atualizadoEm: f.atualizadoEm, atualizando: f.atualizando, falhou: f.falhou });
+  return <WellPage key={nome} poco={real.poco} real={real} origem={origem} />;
+}
+
+/** Ficha real da ANP. Endereços dos poços de exemplo levam ao último poço real aberto ou ao 1º da fila. */
 export default function WellRoute() {
   const { id } = useParams();
-  const poco = pocoPorSlug(id);
-  if (!poco) return <Navigate to={'/pocos/' + POCO_DETALHADO} replace />;
-  return <WellPage key={poco.slug} poco={poco} />;
+  const op = useOperadora();
+  const rk = useRankingANP(op);
+  if (pocoPorSlug(id)) {
+    const alvo = lerUltimo() || (rk.linhas[0] && rk.linhas[0].name);
+    if (!alvo) return <Aviso>{'Montando a fila de ' + op + ' com a produção da ANP…'}</Aviso>;
+    return <Navigate to={'/pocos/' + encodeURIComponent(alvo)} replace />;
+  }
+  return <FichaReal nome={id} rk={rk} />;
 }

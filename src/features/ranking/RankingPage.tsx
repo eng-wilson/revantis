@@ -103,7 +103,10 @@ class RankingPage extends DCLogic {
       return { ...r, idx: i, rank: i + 1, anp, stopped, anpDot: anpDot(anp), stage, stIcon: stIcons[stage], stColor: stColors[stage], dotFill: anpDot(anp), dotNum: '#FFFFFF' };
     });
     const campo = st.campo || 'todos';
-    const visible = all.filter((r) => (status === 'todos' || r.anp === status) && (campo === 'todos' || r.field === campo));
+    // Busca por nome: ignora acento, caixa e hífen ("b036", "B-036" e "036" acham o POÇO-B-036).
+    const norm = (t) => String(t).normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+    const q = norm(st.q || '').replace(/^poco/, '');
+    const visible = all.filter((r) => (status === 'todos' || r.anp === status) && (campo === 'todos' || r.field === campo) && (!q || norm(r.name).includes(q)));
     const selIdx = visible.some((r) => r.idx === sel) ? sel : (visible.length ? visible[0].idx : sel);
     const hoverWell = st.hoverWell;
     const enterWell = (i) => () => this.setState({ hoverWell: i });
@@ -412,6 +415,8 @@ class RankingPage extends DCLogic {
       lgSt: { on: st.hideSt ? 'false' : 'true', op: st.hideSt ? 0.45 : 1, pick: () => this.setState({ hideSt: !this.state.hideSt }) },
       empty: rows.length === 0,
       onStatus: (e) => { this.setState({ status: e.target.value }); setTimeout(() => this.measureList(), 0); },
+      q: st.q || '',
+      onQ: (e) => { this.setState({ q: e.target.value }); setTimeout(() => this.measureList(), 0); },
       selStage: s.stage,
       selReason: s.reason,
       onStage: (e) => this.setState({ stages: { ...overrides, [s.name]: e.target.value } }),
@@ -471,10 +476,6 @@ RankingPage.prototype.template = function (v) {
             </span>
             {" "}
             <div style={{ flex: "1 1 40px" }}></div>
-            {" "}
-            <button style={{ border: "1px solid #D9D9DE", background: "#FFFFFF", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#1D1D1F" }}>
-              {"Exportar"}
-            </button>
             {" "}
           </div>
           {" "}
@@ -584,7 +585,7 @@ RankingPage.prototype.template = function (v) {
                     <path d="M10.5 10.5L14 14"></path>
                   </svg>
                   {" "}
-                  <input aria-label="Buscar poço" placeholder="Buscar poço" style={{ border: "0", outline: "none", fontFamily: "inherit", fontSize: "12px", width: "100%", background: "transparent" }} />
+                  <input aria-label="Buscar poço" placeholder="Buscar poço" value={v.q} onChange={v.onQ} style={{ border: "0", outline: "none", fontFamily: "inherit", fontSize: "12px", width: "100%", background: "transparent" }} />
                   {" "}
                 </label>
                 {" "}
@@ -1067,10 +1068,6 @@ RankingPage.prototype.template = function (v) {
                           <path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"></path>
                         </svg>
                         {"Perguntar à IA"}
-                      </button>
-                      {" "}
-                      <button type="button" style={{ flex: "0 0 auto", height: "32px", padding: "0 12px", border: "0", background: "transparent", borderRadius: "8px", fontSize: "13px", fontFamily: "inherit", color: "#8E8E93", cursor: "pointer" }}>
-                        {"Dispensar"}
                       </button>
                       {" "}
                     </div>

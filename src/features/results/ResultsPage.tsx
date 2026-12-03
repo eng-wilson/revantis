@@ -83,21 +83,6 @@ ResultsPage.prototype.template = function (v) {
             {" "}
             <div style={{ flex: "1 1 40px" }}></div>
             {" "}
-            <label style={{ display: "flex", alignItems: "center", gap: "6px", border: "1px solid #D9D9DE", borderRadius: "7px", padding: "4px 10px", background: "#FFFFFF", width: "300px", maxWidth: "100%", boxSizing: "border-box" }}>
-              {" "}
-              <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="#6E6E73" strokeWidth="1.6" aria-hidden="true">
-                <circle cx="7" cy="7" r="4.5"></circle>
-                <path d="M10.5 10.5L14 14"></path>
-              </svg>
-              {" "}
-              <input aria-label="Pergunte à Maple" placeholder="Pergunte à Maple sobre um poço ou caso" style={{ border: "0", outline: "none", fontSize: "12px", flex: "1", minWidth: "0", background: "transparent" }} />
-              {" "}
-            </label>
-            {" "}
-            <button style={{ border: "1px solid #D9D9DE", background: "#FFFFFF", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#1D1D1F" }}>
-              {"Exportar relatório"}
-            </button>
-            {" "}
           </div>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
@@ -176,24 +161,6 @@ ResultsPage.prototype.template = function (v) {
               <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "14px 8px 4px" }}>
                 {"Carteira"}
               </div>
-              {" "}
-              <a href="#" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M2 5.5l6-3 6 3-6 3-6-3zM2 10.5l6 3 6-3"></path>
-                </svg>
-                <span>
-                  {"Campos"}
-                </span>
-              </a>
-              {" "}
-              <a href="#" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 4h10M3 8h10M3 12h10"></path>
-                </svg>
-                <span>
-                  {"Premissas"}
-                </span>
-              </a>
               {" "}
               <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">

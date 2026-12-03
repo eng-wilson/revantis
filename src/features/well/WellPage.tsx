@@ -547,24 +547,6 @@ WellPage.prototype.template = function (v) {
                 {"Carteira"}
               </div>
               {" "}
-              <a href="#" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M2 5.5l6-3 6 3-6 3-6-3zM2 10.5l6 3 6-3"></path>
-                </svg>
-                <span>
-                  {"Campos"}
-                </span>
-              </a>
-              {" "}
-              <a href="#" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }}>
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 4h10M3 8h10M3 12h10"></path>
-                </svg>
-                <span>
-                  {"Premissas"}
-                </span>
-              </a>
-              {" "}
               <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M3 3h4v10H3zM9 3h4v10H9z"></path>
@@ -606,7 +588,7 @@ WellPage.prototype.template = function (v) {
                     </span>
                     {" "}
                     <span style={{ display: "inline-flex", alignItems: "center", height: "22px", padding: "0 9px", borderRadius: "999px", background: "#F2F2F5", color: "#3C3C43", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
-                      {"8º na fila"}
+                      {"6º na fila"}
                     </span>
                     <span title="Faixa provável 5,2–6,9 bbl/dia" style={{ display: "inline-flex", alignItems: "baseline", gap: "5px", height: "24px", boxSizing: "border-box", padding: "4px 10px", borderRadius: "999px", background: "#E6F4EA", fontSize: "12px", color: "#1E6B30", whiteSpace: "nowrap" }}>
                       {"Ganho "}
@@ -1633,12 +1615,12 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", gap: "10px", alignItems: "normal", width: "318px", height: "33px", justifyContent: "center" }}>
-                            <button style={{ border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", backgroundColor: "#a1261b", width: "82px" }}>
+                            <Link title="Voltar à fila sem abrir intervenção" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#a1261b", width: "82px", textDecoration: "none" }} to="/ranking">
                               {"Dispensar"}
-                            </button>
-                            <button style={{ border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", backgroundColor: "#1e8e3e", width: "81px" }}>
+                            </Link>
+                            <Link title="Enviar para aprovação no Acompanhamento" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#1e8e3e", width: "81px", textDecoration: "none" }} to="/acompanhamento">
                               {"Aceitar"}
-                            </button>
+                            </Link>
                           </div>
                           {" "}
                         </div>

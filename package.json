@@ -8,7 +8,8 @@
     "build": "tsc -b && vite build",
     "lint": "oxlint",
     "preview": "vite preview",
-    "api:types": "pnpm --package=openapi-typescript@7 --package=typescript@5 dlx openapi-typescript ${VITE_API_URL:-https://revantis-backend-production.up.railway.app}/openapi.json -o src/api/schema.gen.ts"
+    "api:types": "pnpm --package=openapi-typescript@7 --package=typescript@5 dlx openapi-typescript ${VITE_API_URL:-https://revantis-backend-production.up.railway.app}/openapi.json -o src/api/schema.gen.ts",
+    "anp:copia": "vite build --ssr scripts/copia-anp.ts --outDir node_modules/.cache/copia-anp --emptyOutDir --logLevel warn && node node_modules/.cache/copia-anp/copia-anp.js"
   },
   "dependencies": {
     "@tanstack/react-query": "^5.108.4",

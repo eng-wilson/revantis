@@ -1,5 +1,6 @@
 import { QueryClient } from '@tanstack/react-query';
 import { ApiError } from '../api/client';
+import { iniciarCacheANP } from '../data/anpCache';
 
 export const queryClient = new QueryClient({
   defaultOptions: {
@@ -12,3 +13,6 @@ export const queryClient = new QueryClient({
     },
   },
 });
+
+// Cópia embutida e cache do navegador para os dados da ANP: a demo não depende do backend responder.
+iniciarCacheANP(queryClient);

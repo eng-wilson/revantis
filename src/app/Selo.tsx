@@ -83,8 +83,13 @@ const SELOS = {
   },
   calcSucesso: {
     tipo: 'calc', titulo: 'Como calculamos a taxa de sucesso',
-    texto: 'Uma intervenção conta como resolvida se, 3 meses depois, o óleo voltou a pelo menos 90% da curva de antes do problema. Em serviços de água, se o corte de água caiu 5 pontos. Só entram intervenções com pelo menos 3 meses de produção depois.',
-    formulas: ['taxa = resolvidas ÷ avaliadas'],
+    texto: 'Tudo sai da produção mensal da ANP. Uma restauração conta como resolvida se a média de óleo nos 3 meses depois da sonda chega a pelo menos 90% da curva de antes do problema (média dos meses com produção entre 4 e 12 meses antes). Ganho é a média depois menos a média dos 3 meses antes. Volta à sonda é outra restauração no mesmo poço em até 12 meses. Só entram serviços com pelo menos 2 meses de produção depois.',
+    formulas: ['resolveu = óleo depois ≥ 90% da curva', 'ganho = óleo depois − óleo antes', 'taxa = resolvidas ÷ avaliadas'],
+  },
+  calcCusto: {
+    tipo: 'calc', titulo: 'Como calculamos o custo recuperado',
+    texto: 'A ANP registra os dias de sonda, mas não o custo. Usamos uma premissa de US$ 11 mil por dia de sonda e US$ 70 por barril. A receita soma, mês a mês depois do serviço, o óleo acima do nível de antes da sonda. Se pagou quando a receita passa do custo; se não pagou em 12 meses, conta como não pagou.',
+    formulas: ['custo = dias de sonda × US$ 11 mil', 'receita = Σ (óleo − óleo antes) × 30,4 dias × US$ 70', 'recuperado = receita ÷ custo'],
   },
 
   // Simulação

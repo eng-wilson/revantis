@@ -1,6 +1,8 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Selo } from '../../app/Selo';
+import { useQueryClient } from '@tanstack/react-query';
+import { origemANP } from '../../data/anpCache';
+import { OPERADORAS_SUGERIDAS, definirOperadora, preCarregarANP, mesCurto, useBuscaOperadoras, useOperadora, useResumoOperadora } from '../../data/anp';
 
 /* Paleta Revantis: Red #C9202D, Carbon #202020, Steel #686B6E, Concrete #C7C9CB, Clay #EDEFF1, Mineral White #F7F7F7 */
 const RED = '#C9202D', CARBON = '#202020', STEEL = '#686B6E', CONCRETE = '#C7C9CB', CLAY = '#EDEFF1', MINERAL = '#F7F7F7';
@@ -40,11 +42,28 @@ export function Marca({ size = 24 }: { size?: number }) {
   );
 }
 
-const OPERADORAS = [
-  { id: 'demo', nome: 'Operadora Demo S.A.', bacia: 'Bacia Sergipe-Alagoas · terra · 3 campos', pocos: 112, campos: 3, anos: 11, interv: 214 },
-  { id: 'energia', nome: 'Operadora Demo Energia Ltda.', bacia: 'Bacia Potiguar · terra · 2 campos', pocos: 64, campos: 2, anos: 9, interv: 131 },
-  { id: 'oleo', nome: 'Demo Óleo e Gás', bacia: 'Bacia do Recôncavo · terra · 5 campos', pocos: 231, campos: 5, anos: 14, interv: 402 },
-];
+function LinhaOperadora({ nome, on, pick }: { nome: string; on: boolean; pick: () => void }) {
+  const r = useResumoOperadora(nome, false);
+  return (
+    <button type="button" role="radio" aria-checked={on} className="ob-op" onClick={pick} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '10px 12px', border: 0, borderRadius: '10px', background: 'transparent', textAlign: 'left', cursor: 'pointer', color: CARBON }}>
+      <span aria-hidden="true" style={{ flex: '0 0 18px', width: '18px', height: '18px', borderRadius: '50%', border: on ? '5px solid ' + RED : '1.5px solid ' + CONCRETE, background: '#FFFFFF' }}></span>
+      <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
+        <b style={{ fontSize: '14px', fontWeight: 600 }}>
+          {nome}
+        </b>
+        <span style={{ fontSize: '12px', color: STEEL }}>
+          {r.data ? (r.data.bacia ? 'Bacia ' + r.data.bacia + ' · ' + r.data.estado : r.data.estado || '—') : r.isError ? 'sem resposta da ANP' : 'consultando a ANP…'}
+        </span>
+      </span>
+      <span style={{ fontSize: '12px', color: STEEL, whiteSpace: 'nowrap' }}>
+        <b style={{ fontSize: '14px', fontWeight: 600, color: CARBON }}>
+          {r.data ? r.data.pocos.toLocaleString('pt-BR') : '…'}
+        </b>
+        {' poços'}
+      </span>
+    </button>
+  );
+}
 
 const NIVEIS = [
   { n: 1, tag: 'disponível agora', t: 'Explorar meus ativos', d: 'Usar só a base pública da ANP. Nenhum arquivo, nenhuma conexão.', ganho: 'mapa, ranking histórico e assistente sobre a base pública', on: true },
@@ -56,14 +75,25 @@ const rotulo = { fontSize: '11px', fontWeight: 600, letterSpacing: '0.6px', text
 
 export default function OnboardingPage() {
   const nav = useNavigate();
-  const [q, setQ] = useState('Operadora Demo');
-  const [op, setOp] = useState('demo');
-  const lista = useMemo(() => {
-    const t = q.trim().toLowerCase();
-    return t ? OPERADORAS.filter((o) => o.nome.toLowerCase().includes(t) || t.split(' ').some((w) => w.length > 2 && o.nome.toLowerCase().includes(w))) : OPERADORAS;
-  }, [q]);
-  const sel = OPERADORAS.find((o) => o.id === op) || OPERADORAS[0];
-  const abrir = () => nav('/abrindo', { state: { op: sel.id } });
+  const [q, setQ] = useState('');
+  const op = useOperadora();
+  const busca = useBuscaOperadoras(q);
+  const termo = q.trim();
+  const sugeridas = OPERADORAS_SUGERIDAS.slice(0, 3);
+  const lista = (termo.length >= 2 ? busca.data || [] : sugeridas.includes(op) ? sugeridas : [op, ...sugeridas.slice(0, 2)]).slice(0, 3);
+  const resumo = useResumoOperadora(op, true);
+  const r = resumo.data;
+  const mesR = r?.ultimoMes ? mesCurto(r.ultimoMes) : '…';
+  const qc = useQueryClient();
+  const origem = origemANP({ temDado: !!r, atualizadoEm: resumo.dataUpdatedAt, atualizando: resumo.isFetching, falhou: resumo.isError });
+  // Começa a buscar cronograma e casos da operadora já nesta tela, sem esperar o clique.
+  useEffect(() => {
+    preCarregarANP(qc, op);
+  }, [qc, op]);
+  const abrir = () => {
+    preCarregarANP(qc, op);
+    nav('/abrindo', { state: { op } });
+  };
 
   return (
     <div className="ob" style={{ minHeight: '100vh', background: MINERAL, color: CARBON, fontFamily: FONT, display: 'flex', flexDirection: 'column' }}>
@@ -100,35 +130,26 @@ export default function OnboardingPage() {
                   <circle cx="7" cy="7" r="4.5"></circle>
                   <path d="M10.5 10.5 14 14"></path>
                 </svg>
-                <input className="ob-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Nome ou CNPJ" style={{ width: '100%', height: '40px', padding: '0 12px 0 34px', border: '1px solid ' + CONCRETE, borderRadius: '10px', fontSize: '14px', color: CARBON, background: MINERAL, fontFamily: 'inherit' }} />
+                <input className="ob-q" value={q} onChange={(e) => setQ(e.target.value)} placeholder="Ex.: 3R, Origem, Seacrest, Petrobras" style={{ width: '100%', height: '40px', padding: '0 12px 0 34px', border: '1px solid ' + CONCRETE, borderRadius: '10px', fontSize: '14px', color: CARBON, background: MINERAL, fontFamily: 'inherit' }} />
               </span>
             </label>
             <div role="radiogroup" aria-label="Operadoras encontradas" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
-              {lista.map((o) => {
-                const on = o.id === op;
-                return (
-                  <button key={o.id} type="button" role="radio" aria-checked={on} className="ob-op" onClick={() => setOp(o.id)} style={{ display: 'flex', alignItems: 'center', gap: '12px', padding: '11px 12px', border: 0, borderRadius: '10px', background: 'transparent', textAlign: 'left', cursor: 'pointer', color: CARBON }}>
-                    <span aria-hidden="true" style={{ flex: '0 0 18px', width: '18px', height: '18px', borderRadius: '50%', border: on ? '5px solid ' + RED : '1.5px solid ' + CONCRETE, background: '#FFFFFF' }}></span>
-                    <span style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                      <b style={{ fontSize: '14px', fontWeight: 600 }}>
-                        {o.nome}
-                      </b>
-                      <span style={{ fontSize: '12px', color: STEEL }}>
-                        {o.bacia}
-                      </span>
-                    </span>
-                    <span style={{ fontSize: '12px', color: STEEL, whiteSpace: 'nowrap' }}>
-                      <b style={{ fontSize: '14px', fontWeight: 600, color: CARBON }}>
-                        {o.pocos}
-                      </b>
-                      {' poços'}
-                    </span>
-                  </button>
-                );
-              })}
-              {lista.length === 0 ? (
+              {termo.length >= 2 && busca.isLoading ? (
                 <span style={{ padding: '14px 12px', fontSize: '13px', color: STEEL }}>
-                  {'Nenhuma operadora encontrada. Tente "Demo".'}
+                  {'Buscando na base de operadores da ANP…'}
+                </span>
+              ) : null}
+              {lista.map((nome) => (
+                <LinhaOperadora key={nome} nome={nome} on={nome === op} pick={() => definirOperadora(nome)} />
+              ))}
+              {termo.length >= 2 && busca.isSuccess && lista.length === 0 ? (
+                <span style={{ padding: '14px 12px', fontSize: '13px', color: STEEL }}>
+                  {'Nenhuma operadora encontrada na ANP.'}
+                </span>
+              ) : null}
+              {busca.isError ? (
+                <span style={{ padding: '14px 12px', fontSize: '13px', color: RED }}>
+                  {'Não foi possível consultar a ANP agora.'}
                 </span>
               ) : null}
             </div>
@@ -143,16 +164,21 @@ export default function OnboardingPage() {
                 {'O que já sabemos sem integração'}
               </h2>
               <span style={{ display: 'inline-flex', alignItems: 'center' }}>
-                <span style={{ height: '22px', display: 'inline-flex', alignItems: 'center', padding: '0 9px', borderRadius: '999px', background: CLAY, color: CARBON, fontSize: '11.5px', fontWeight: 600 }}>
-                  {'ANP · pública'}
+                <span title={origem.dica} style={{ height: '22px', display: 'inline-flex', alignItems: 'center', gap: '6px', padding: '0 9px', borderRadius: '999px', background: CLAY, color: CARBON, fontSize: '11.5px', fontWeight: 600 }}>
+                  <span aria-hidden="true" style={{ width: '6px', height: '6px', borderRadius: '50%', background: origem.cor }}></span>
+                  {origem.txt}
                 </span>
-                <Selo id="simOperadora" />
               </span>
             </div>
-            <div key={sel.id} className="ob-fade" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: CLAY, borderRadius: '12px', overflow: 'hidden' }}>
-              {[[sel.campos, 'campos em terra'], [sel.pocos, 'poços com prontuário pronto'], [sel.anos, 'anos de produção mensal'], [sel.interv, 'intervenções registradas']].map(([n, l]) => (
+            <div key={op} className="ob-fade" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: CLAY, borderRadius: '12px', overflow: 'hidden' }}>
+              {[
+                [r ? r.campos + (r.camposMais ? '+' : '') : '…', 'campos produzindo em ' + mesR],
+                [r ? r.produzindo.toLocaleString('pt-BR') : '…', 'poços com produção em ' + mesR],
+                [r ? r.pocos.toLocaleString('pt-BR') : '…', 'poços com prontuário na ANP'],
+                [r ? r.intervencoes.toLocaleString('pt-BR') : '…', 'intervenções registradas'],
+              ].map(([n, l]) => (
                 <div key={l} style={{ background: '#FFFFFF', padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
-                  <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.6px', lineHeight: 1.1 }}>
+                  <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.6px', lineHeight: 1.1, color: r ? CARBON : CONCRETE }}>
                     {n}
                   </span>
                   <span style={{ fontSize: '12px', color: STEEL }}>
@@ -161,10 +187,15 @@ export default function OnboardingPage() {
                 </div>
               ))}
             </div>
+            {resumo.isError && !r ? (
+              <span style={{ fontSize: '12.5px', color: RED }}>
+                {'Não foi possível consultar a ANP agora. Tente de novo em instantes.'}
+              </span>
+            ) : null}
             <p style={{ margin: 0, fontSize: '12.5px', color: STEEL, lineHeight: 1.55 }}>
               {'Último mês publicado: '}
               <b style={{ color: CARBON }}>
-                {'set/2026'}
+                {r?.ultimoMes ? mesCurto(r.ultimoMes).replace('/', '/20') : '…'}
               </b>
               {'. A base é mensal e chega com defasagem: serve para dizer '}
               <i>
@@ -242,6 +273,7 @@ const PASSO_MS = 620;
 
 export function AbrindoPage() {
   const nav = useNavigate();
+  const op = useOperadora();
   const [i, setI] = useState(0);
   useEffect(() => {
     if (i >= PASSOS.length) {
@@ -277,7 +309,7 @@ export function AbrindoPage() {
                   <span aria-hidden="true" style={{ flex: '0 0 16px', width: '16px', height: '16px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: feito ? CARBON : 'transparent', border: feito ? 0 : agora ? '2px solid ' + RED : '1.5px solid ' + CONCRETE, borderTopColor: agora ? 'transparent' : undefined, animation: agora ? 'obSpin .8s linear infinite' : 'none', color: '#FFFFFF', fontSize: '10px', fontWeight: 700 }}>
                     {feito ? '✓' : ''}
                   </span>
-                  {p}
+                  {k === 0 ? p + ' · ' + op : p}
                 </li>
               );
             })}

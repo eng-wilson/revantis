@@ -1,6 +1,7 @@
 import type { ValidationError } from './types';
 
-const BASE_URL = (import.meta.env.VITE_API_URL ?? '').replace(/\/+$/, '');
+// Sem VITE_API_URL (ex.: projeto no Vercel sem a variável), usa o backend publicado.
+const BASE_URL = (import.meta.env.VITE_API_URL || 'https://revantis-backend-production.up.railway.app').replace(/\/+$/, '');
 const TIMEOUT_MS = 20_000;
 
 /** Erro de uma resposta HTTP fora da faixa 2xx. */

@@ -31,7 +31,7 @@ from mathutils import Matrix, Vector  # noqa: E402
 
 ARGS = sys.argv[sys.argv.index('--') + 1:] if '--' in sys.argv else []
 RAPIDO = 'rapido' in ARGS
-QUAIS = [a for a in ARGS if a in ('bcp', 'bomba')] or ['bcp', 'bomba']
+QUAIS = [a for a in ARGS if a in ('bcp', 'bomba', 'cena')] or ['bcp', 'bomba']
 RENDER = dict(tamanhos=(512,), amostras=24) if RAPIDO else {}
 
 W = Vector((1, 1, 0)).normalized()        # direita da tela (câmera em azimute 45°)
@@ -541,6 +541,41 @@ def render_bomba():
     }, **RENDER)
 
 
+# ---------------------------------------------------------------- equipamento para a cena do simulador
+
+def render_cena():
+    """Só o que fica acima do chão (cabeça do poço, cabeçote, motor), sem solo nem seta: é o que a cena do
+    simulador da ficha (src/features/well/CenaMetodo.tsx) assenta sobre o revestimento da renderização base.
+    A câmera segue a elevação daquela renderização (~31°). Imprime o ponto de apoio (boca do poço) em px."""
+    from bpy_extras.object_utils import world_to_camera_view
+    montar_bcp()
+
+    def prep():
+        estado()
+        cena = bpy.context.scene
+        for o in list(bpy.data.objects):
+            if o.type != 'MESH' or o.hide_render:
+                continue
+            if o.get('grupo') == 'solo' or o.name.startswith('seta-rotacao'):
+                o.hide_render = o.hide_viewport = True
+                continue
+            if min((o.matrix_world @ Vector(c)).z for c in o.bound_box) < -0.001:
+                corte([o], normal=(0, 0, -1), ponto=(0, 0, 0))
+        cam = cena.camera
+        el, az = math.radians(31.0), math.radians(45.0)
+        d = (cam.location - Vector((0, 0, 0))).length
+        cam.location = Vector((math.cos(el) * math.sin(az) * d, -math.cos(el) * math.cos(az) * d, math.sin(el) * d))
+        cam.rotation_euler = (math.radians(90) - el, 0, az)
+        bpy.context.view_layer.update()
+
+    renderizar('bcp-cena', variantes={'': prep}, tamanhos=(1024,), sombra=False, amostras=48, detalhe=[])
+    cena = bpy.context.scene
+    co = world_to_camera_view(cena, cena.camera, Vector((0, 0, 0)))
+    print('APOIO', round(co.x * 1024, 1), round((1 - co.y) * 1024, 1), 'M_POR_PX', round(cena.camera.data.ortho_scale / 1024, 5))
+
+
+if 'cena' in QUAIS:
+    render_cena()
 if 'bcp' in QUAIS:
     render_bcp()
 if 'bomba' in QUAIS:

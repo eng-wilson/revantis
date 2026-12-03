@@ -20,10 +20,12 @@ const BASE: Record<FaseCena, string> = {
   durante: '/blob/f537dbb1f0f249a5e7dab2b4aa1760e8.webp',
   depois: '/blob/784636f19854989fd2b7d87355b519e8.webp',
 };
-/** Ícone isométrico de cada método e o ponto (px do ícone 512×512) onde a cabeça do poço apoia. */
-const ICONE: Record<Exclude<MetodoCena, 'bm'>, { src: string; apoio: [number, number] }> = {
+/** Ícone isométrico de cada método e o ponto (px do ícone) onde a cabeça do poço apoia.
+ *  placa: false = render da biblioteca 3D só com o equipamento (modelagem/bcp.py cena), sem placa para tirar;
+ *  escala = px da cena por px do ícone (padrão ESCALA, para os ícones 512 com placa). */
+const ICONE: Record<Exclude<MetodoCena, 'bm'>, { src: string; apoio: [number, number]; escala?: number; placa?: boolean }> = {
   bcs: { src: '/blob/54f1b407820227fb76b2c5c0ef0f4a02.webp', apoio: [154, 308] },
-  pcp: { src: '/blob/56f7d6ae51c49b017f872b0ef107bad9.webp', apoio: [190, 360] },
+  pcp: { src: '/modelos/bcp-cena-1024.webp', apoio: [453.2, 876.6], escala: 0.28, placa: false },
   surg: { src: '/blob/73278f13e90bb1038a04d5209e5e723b.webp', apoio: [241, 365] },
 };
 // Geometria da renderização base (px de 1600×1000).
@@ -311,13 +313,15 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.restore();
 
   // equipamento do método, com sombra suave no topo do bloco
-  const eq = soEquipamento(icone);
-  const s = ESCALA, [ax, ay] = ICONE[metodo].apoio;
+  const ic = ICONE[metodo];
+  const eq = ic.placa === false ? icone : soEquipamento(icone);
+  const lado = ic.placa === false ? icone.naturalWidth : 512;
+  const s = ic.escala || ESCALA, [ax, ay] = ic.apoio;
   const ox = FLANGE[0] - ax * s, oy = FLANGE[1] - ay * s;
   const [sc, sx] = tela(W, H);
   sx.filter = 'blur(10px)';
   sx.globalAlpha = 0.22;
-  sx.drawImage(eq, ox + 14, oy + 6, 512 * s, 512 * s);
+  sx.drawImage(eq, ox + 14, oy + 6, lado * s, lado * s);
   sx.globalCompositeOperation = 'source-in';
   sx.fillStyle = '#000';
   sx.fillRect(0, 0, W, H);
@@ -326,9 +330,9 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.clip();
   x.drawImage(sc, 0, 0);
   x.restore();
-  x.drawImage(eq, ox, oy, 512 * s, 512 * s);
+  x.drawImage(eq, ox, oy, lado * s, lado * s);
   const [mc, mx] = tela(W, H);
-  mx.drawImage(eq, ox, oy, 512 * s, 512 * s);
+  mx.drawImage(eq, ox, oy, lado * s, lado * s);
   return mc;
 }
 

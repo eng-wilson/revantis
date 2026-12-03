@@ -352,16 +352,16 @@ class WellPage extends DCLogic {
     if (!isBM) {
       const daBM = (k, extra) => ({ ...SN.find((s) => s.k === k), ...extra });
       const SUP = { pcp: { nome: 'Cabeçote de acionamento do BCP', candidatos: ['bcp-acionamento-detalhe', 'bcp-acionamento'] }, surg: { nome: 'Linha e válvulas de superfície', candidatos: ['tubulacoes-valvulas-valvula-detalhe', 'tubulacoes-valvulas-externo'] } }[pw.metodo] || null;
-      const PCAB = { pcp: [473, 454], bcs: [473, 454], surg: [470, 470] }[pw.metodo] || [473, 454];
+      const PCAB = { pcp: [472, 512], bcs: [473, 454], surg: [470, 470] }[pw.metodo] || [473, 454];
       const func = daBM('func', { px: PCAB, hk: null, modelo: SUP });
       const oil = daBM('oil', { hk: 'oil', modelo: MODELO_DA_LEITURA.oil });
       const POR = {
         pcp: [func,
-          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [455, 228], hk: null, modelo: SUP, bad: false,
+          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [474, 364], hk: null, modelo: SUP, bad: false,
             v: { hoje: ['180 rpm', 'set/26 · antes de fechar', '180 rpm'], durante: ['0 rpm', 'cabeçote desligado', '0 rpm'], depois: ['180 rpm', 'mesma rotação de antes', '180 rpm'] } },
-          { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [459, 344], hk: null, modelo: SUP, bad: true,
+          { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [472, 427], hk: null, modelo: SUP, bad: true,
             v: { hoje: ['1.150 N·m · +30%', 'atrito alto ou bomba gasta', '1.150 N·m'], durante: ['0 N·m', 'hastes paradas', '0 N·m'], depois: ['820 N·m', 'dentro do normal', '820 N·m'] } },
-          { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', px: [636, 317], hk: null, modelo: SUP, bad: true,
+          { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', px: [394, 435], hk: null, modelo: SUP, bad: true,
             v: { hoje: ['24,6 A · oscila ±18%', 'esforço irregular', '24,6 A'], durante: ['0 A', 'desligado', '0 A'], depois: ['19,8 A · ±4%', 'estável', '19,8 A'] } },
           oil, daBM('fluid', { hk: 'fluid', modelo: { nome: 'Poço em corte com BCP', candidatos: ['bcp-corte-detalhe', 'bcp-corte'] } })],
         bcs: [func,

@@ -6,6 +6,7 @@ import { Link } from 'react-router-dom';
 import { Selo } from '../../app/Selo';
 import { BarraTitulo } from '../../app/BarraTitulo';
 import CronogramaANP from './CronogramaANP';
+import { Modelo3D, modeloDoServico } from '../../app/Modelo3D';
 import { DCLogic, s_ } from '../../app/dc';
 import { pocoPorSlug } from '../../data/pocos';
 
@@ -195,7 +196,7 @@ class TrackingPage extends DCLogic {
     const list = rows.map((w) => {
       const sg = STG[w.st], cur = w.id === selW.id;
       return { att: !!w.att, id: w.id, campo: w.campo, iv: w.iv, when: w.when, prazo: w.prazo, pend: w.pend,
-        miniUrl: MINI[w.mini][0], gainTxt: fmt(w.gain), stBg: sg.bg, stFg: sg.fg, stShort: sg.label,
+        miniUrl: MINI[w.mini][0], modelo: modeloDoServico(w.mini, w.met), miniAlt: MINI[w.mini][1], gainTxt: fmt(w.gain), stBg: sg.bg, stFg: sg.fg, stShort: sg.label,
         next: w.next,
         nextC: w.att ? '#C9202D' : '#3A3D40', nextW: w.att ? 600 : 400, nextDot: w.att ? '#C9202D' : '#C7C9CB',
         attDot: w.att ? '#C9202D' : 'transparent', st: w.st,
@@ -270,7 +271,7 @@ class TrackingPage extends DCLogic {
     const plan = w.plan || ['A definir', 'A definir', 'definida após a proposta'];
 
     const s = {
-      id: w.id, campo: w.campo, met: w.met, miniUrl: MINI[w.mini][0], miniAlt: 'Maquete: ' + MINI[w.mini][1],
+      id: w.id, campo: w.campo, met: w.met, miniUrl: MINI[w.mini][0], miniAlt: 'Maquete: ' + MINI[w.mini][1], modelo: modeloDoServico(w.mini, w.met),
       stLabel: sg.label, stBg: sg.bg, stFg: sg.fg, attD: w.att ? 'inline-flex' : 'none',
       ivPrefix: w.st === 'inv' ? 'Investigação em curso' : w.st === 'apr' ? 'Intervenção proposta' : 'Intervenção',
       ivLower: w.iv.charAt(0).toLowerCase() + w.iv.slice(1), ivLong: w.ivLong, ivLongLower: w.ivLong.charAt(0).toLowerCase() + w.ivLong.slice(1),
@@ -481,7 +482,9 @@ TrackingPage.prototype.template = function (v) {
                         </span>
                       </div>
                       {items.map((w: any) => (
-                        <button key={w.id} type="button" className="wi" aria-pressed={w.cur} onClick={w.pick} style={{ background: w.bg, boxShadow: w.sh, flexDirection: "column", gap: "2px" }}>
+                        <button key={w.id} type="button" className="wi" aria-pressed={w.cur} onClick={w.pick} style={{ background: w.bg, boxShadow: w.sh, flexDirection: "row", alignItems: "center", gap: "10px" }}>
+                          <Modelo3D reservar candidatos={w.modelo} alt={w.miniAlt} style={{ width: "44px", height: "44px", flex: "0 0 44px", borderRadius: "8px", background: "#FFFFFF" }} />
+                          <span style={{ display: "flex", flexDirection: "column", gap: "2px", minWidth: "0", flex: "1" }}>
                           <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px", width: "100%" }}>
                             <span style={{ display: "flex", alignItems: "center", gap: "7px", fontWeight: "600", fontSize: "13px" }}>
                               <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: w.dot, flex: "0 0 7px" }}></span>
@@ -494,6 +497,7 @@ TrackingPage.prototype.template = function (v) {
                           <span style={{ fontSize: "12px", color: "#5E6164", paddingLeft: "14px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>
                             {w.next}
                           </span>
+                          </span>
                         </button>
                       ))}
                     </Fragment>
@@ -501,6 +505,8 @@ TrackingPage.prototype.template = function (v) {
                 </section>
                 <section aria-label="Intervenção do poço selecionado" className="fade" key={v.s.id} style={{ flex: "1", minWidth: "0", minHeight: "0", overflowY: "auto", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "22px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
                   <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
+                    <div style={{ display: "flex", alignItems: "center", gap: "16px", minWidth: "0" }}>
+                    <Modelo3D candidatos={v.s.modelo} alt={v.s.miniAlt} style={{ width: "104px", height: "104px", flex: "0 0 104px", borderRadius: "12px", background: "#F7F7F7" }} />
                     <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
                       <div style={{ fontSize: "12px", color: "#5E6164" }}>
                         {v.s.campo}{" · "}{v.s.met}
@@ -519,6 +525,7 @@ TrackingPage.prototype.template = function (v) {
                           {v.s.ivLongLower}
                         </b>
                       </div>
+                    </div>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
                       <span style={{ display: "inline-flex", alignItems: "center", fontSize: "12px", color: "#5E6164" }}>

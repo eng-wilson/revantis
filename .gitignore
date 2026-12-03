@@ -25,3 +25,6 @@ dist-ssr
 .env
 
 /handoff
+# Modelagem 3D: fontes .blend e cache do Python (regeráveis pelos scripts)
+modelagem/blend/
+modelagem/__pycache__/

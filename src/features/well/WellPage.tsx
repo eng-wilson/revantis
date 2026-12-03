@@ -5,6 +5,7 @@ import { Fragment, useEffect, useMemo } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
 import CenaMetodo from './CenaMetodo';
+import { MODELO_DA_LEITURA, Modelo3D, escolherModelo, modeloDoServico, tipoDoEvento } from '../../app/Modelo3D';
 import { Selo } from '../../app/Selo';
 import { BarraTitulo } from '../../app/BarraTitulo';
 import { DCLogic, s_, css_ } from '../../app/dc';
@@ -378,7 +379,9 @@ class WellPage extends DCLogic {
       txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.' : '');
     }
     const scn = {
-      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, marks: isBM ? smarks : [], tip, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
+      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, marks: isBM ? smarks : [], tip,
+      // Componente da leitura selecionada, com textura (estilo detalhe da biblioteca 3D).
+      comp: isBM && MODELO_DA_LEITURA[actK] && escolherModelo(MODELO_DA_LEITURA[actK].candidatos) ? MODELO_DA_LEITURA[actK] : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
       when: isHoje ? 'última leitura: ' + agMes : isDur ? proxM + ' · ' + simDays + ' dias' : 'de ' + proxM + ' em diante · simulado',
       cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
@@ -411,7 +414,9 @@ class WellPage extends DCLogic {
       aria: e.d + ': ' + e.t + ' ' + e.note + ' Fonte: ' + e.src,
       hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null })
     }));
-    const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], bg: e.n === evSel ? '#F7F7F7' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
+    // Intervenções do histórico ganham a miniatura clay do serviço (mesma da carteira de intervenções).
+    const tipoEv = (e) => (e.iv != null || e.src === 'Operadora' || e.k === 'ok' || e.k === 'fail') ? tipoDoEvento(e.t) : null;
+    const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], modelo: tipoEv(e) ? modeloDoServico(tipoEv(e), (real && real.metodoTxt) || metodo.nome) : null, bg: e.n === evSel ? '#F7F7F7' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
     const ev = evSel != null ? { ...events[evSel], c: EVC[events[evSel].k] } : { d: '', t: 'Nenhum evento neste período.', note: '', noteFg: '#202020', src: '—', c: '#C7C9CB' };
     const SRC = { ANP: ['rgba(10,100,214,0.10)', '#202020'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'] };
     const hist = (real ? real.eventos.map(({ d, t, note, noteFg, src, iv }) => ({ d, t, note, noteFg, src, iv })) : [
@@ -1010,6 +1015,7 @@ WellPage.prototype.template = function (v) {
                                   {e.note}
                                 </b>
                               </span>
+                              {e.modelo ? <Modelo3D candidatos={e.modelo} alt={"Serviço: " + e.t} style={{ width: "40px", height: "40px", flex: "0 0 40px", alignSelf: "center", borderRadius: "8px", background: "#FFFFFF" }} /> : null}
                             </button>
                           ))}
                         </div>
@@ -1285,6 +1291,14 @@ WellPage.prototype.template = function (v) {
                           {" "}
                           <div style={{ position: "absolute", left: "14px", bottom: "14px", zIndex: "5", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px", maxWidth: "calc(100% - 380px)", pointerEvents: "none" }}>
                             {" "}
+                            {v.scn.comp ? (
+                              <figure className="fade" key={v.scn.comp.nome + v.scn.tip.label} aria-label={"Componente: " + v.scn.comp.nome} style={{ margin: "0", width: "clamp(220px, 24vw, 340px)", padding: "10px 10px 8px", boxSizing: "border-box", borderRadius: "12px", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", display: "flex", flexDirection: "column", gap: "4px" }}>
+                                <Modelo3D candidatos={v.scn.comp.candidatos} alt={"Componente em detalhe: " + v.scn.comp.nome} style={{ width: "100%", height: "auto", aspectRatio: "1", borderRadius: "8px", background: "#F7F7F7" }} />
+                                <figcaption style={{ fontSize: "11px", color: "#686B6E", lineHeight: "1.3" }}>
+                                  <b style={{ color: "#202020", fontWeight: "600" }}>{v.scn.comp.nome}</b>{" · em vermelho, onde a leitura é medida"}
+                                </figcaption>
+                              </figure>
+                            ) : null}
                             <div role="status" style={{ background: "#202020", color: "#FFFFFF", borderRadius: "9px", padding: "7px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.22)", display: "flex", flexDirection: "column", gap: "2px", minWidth: "150px", maxWidth: "230px" }}>
                               {" "}
                               <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "#C7C9CB" }}>

@@ -23,8 +23,7 @@ body{margin:0;font-family:${FONT};-webkit-font-smoothing:antialiased;background:
 @keyframes obBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes obSpin{to{transform:rotate(360deg)}}
 @keyframes obMsg{0%{opacity:0;transform:translateY(4px)}12%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
-@keyframes obVai{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
-@media (prefers-reduced-motion:reduce){.ob-fade{animation:none}.ob-msg{animation:none!important}.ob-vai{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.ob-fade{animation:none}.ob-msg{animation:none!important}}
 `;
 
 export function Marca({ size = 24 }: { size?: number }) {
@@ -96,9 +95,6 @@ function CarregandoResumo({ op }: { op: string }) {
       <span aria-hidden="true" style={{ width: '22px', height: '22px', borderRadius: '50%', border: '2.5px solid ' + CLAY, borderTopColor: RED, animation: 'obSpin .8s linear infinite' }}></span>
       <span key={k} className="ob-msg" style={{ fontSize: '13.5px', fontWeight: 600, color: CARBON, textAlign: 'center', animation: 'obMsg ' + MSG_MS + 'ms ease-in-out both' }}>
         {msg}
-      </span>
-      <span aria-hidden="true" style={{ position: 'relative', width: '160px', height: '3px', borderRadius: '2px', background: CLAY, overflow: 'hidden' }}>
-        <span className="ob-vai" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: '2px', background: RED, animation: 'obVai 1.2s ease-in-out infinite' }}></span>
       </span>
       <span style={{ fontSize: '12px', color: STEEL, textAlign: 'center' }}>
         {'A primeira consulta leva alguns segundos; depois fica guardada.'}

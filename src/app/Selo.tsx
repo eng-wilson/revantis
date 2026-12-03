@@ -149,6 +149,11 @@ const SELOS = {
     demo: 'frota e programação de exemplo.',
     real: 'programação de sondas da operadora.',
   },
+  simExemplo: {
+    tipo: 'sim', titulo: 'Dados de exemplo',
+    demo: 'leituras, histórico e intervenções vêm do POÇO-B-036, o único poço com ficha completa na demonstração. A ilustração mostra o método de elevação do poço.',
+    real: 'cada poço traz a própria série da ANP, as leituras SCADA e o histórico de intervenções da operadora.',
+  },
   simBase: {
     tipo: 'sim', titulo: 'Base histórica',
     demo: 'as intervenções e os resultados desta tela são fictícios.',

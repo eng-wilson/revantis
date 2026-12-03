@@ -2,10 +2,11 @@
 /* Gerado a partir do protótipo (canvas "Maple", Poco.dc.html) e ajustado à mão.
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
 import { Fragment } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, Navigate, useParams } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
 import { Selo } from '../../app/Selo';
 import { DCLogic, s_, css_ } from '../../app/dc';
+import { METODOS, POCO_DETALHADO, pocoPorSlug } from '../../data/pocos';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -13,6 +14,10 @@ class WellPage extends DCLogic {
   constructor(props) { super(props); this.state = { picked: 0, price: 70, cost: null }; }
   renderVals() {
     const accent = this.props.accent ?? '#202020';
+    const pw = this.props.poco;
+    const metodo = METODOS[pw.metodo];
+    const isBM = pw.metodo === 'bm';
+    const fechado = pw.anp === 'Fechado';
     const st = this.state || {};
     const sel = st.picked != null ? st.picked : 0;
     const price = Number(st.price) || 0;
@@ -127,10 +132,11 @@ class WellPage extends DCLogic {
         hov: () => this.setState({ hm: i }) });
     }
     const mOn = isArps && hm != null && hm >= lo && hm <= hi && st.tip == null;
-    let crossPath = '', hDot = '', hDot2 = '', mt = {};
+    let crossPath = '', hDot = '', hDot2 = '', hPos = null, mt = {};
     if (mOn) {
       const x = X(hm), yo = Y(DATA.oil[hm]), ya = Y(DATA.arps[hm]);
       crossPath = 'M' + x.toFixed(1) + ' 24V190'; hDot = dot(x, yo, 5); hDot2 = dot(x, ya, 3.5);
+      hPos = { x: (x / 6.4).toFixed(2) + '%', yo: (yo / 2).toFixed(2) + '%', ya: (ya / 2).toFixed(2) + '%' };
       const o = DATA.oil[hm], w = DATA.wat[hm], d = Math.round((o / DATA.arps[hm] - 1) * 100);
       const [mm, yy] = DATA.lab[hm].split('/');
       mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d <= -20 ? '#A1261B' : '#1D1D1F',
@@ -184,7 +190,7 @@ class WellPage extends DCLogic {
       lblX: F ? (X(N - 1) - 4).toFixed(1) : 624, lblReal: isArps ? 'Real' : '', lblArps: isArps ? 'Arps' : '', lblRealY: lblRealY.toFixed(1), lblArpsY: lblArpsY.toFixed(1),
       lblWat: isArps ? '' : 'Água', lblOil: isArps ? '' : 'Petróleo',
       aria: isArps ? 'Produção real de óleo contra a curva de Arps e a faixa dos vizinhos, de ' + DATA.lab[lo] + ' a ' + DATA.lab[hi] : 'Proporção mensal de água e petróleo, de ' + DATA.lab[lo] + ' a ' + DATA.lab[hi],
-      realPath: isArps ? realPath : '', realDots: isArps ? realDots : '', vgrid, hcols, mOn, mt, crossPath, hDot, hDot2, unhoverM: () => this.setState({ hm: null }), period: DATA.lab[lo] + ' a ' + DATA.lab[hi], arpsPath: isArps ? arpsPath : '', band: isArps ? band : '', yt, xt, years, tickPath, wPath, oPath, sPath, rigPath, rigPathOn, marks,
+      realPath: isArps ? realPath : '', realDots: isArps ? realDots : '', vgrid, hcols, mOn, mt, crossPath, hDot, hDot2, hPos, unhoverM: () => this.setState({ hm: null }), period: DATA.lab[lo] + ' a ' + DATA.lab[hi], arpsPath: isArps ? arpsPath : '', band: isArps ? band : '', yt, xt, years, tickPath, wPath, oPath, sPath, rigPath, rigPathOn, marks,
       midLine: isArps ? '' : 'M44 107H628',
       probX: X(pr).toFixed(1), probW: probOn ? Math.max(0, X(pe) - X(pr)).toFixed(1) : 0, probTX: (X(pr) + 6).toFixed(1), probLbl: '',
       noIv: marks.length ? '' : ': nenhuma neste período',
@@ -353,7 +359,7 @@ class WellPage extends DCLogic {
       txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.' : '');
     }
     const scn = {
-      hk: 'hk-' + phase + '-' + actK, ph: phase, dH: isHoje ? 'block' : 'none', dD: isDur ? 'block' : 'none', dP: isDep ? 'block' : 'none', marks: smarks, tip, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
+      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, dH: isBM && isHoje ? 'block' : 'none', dD: isBM && isDur ? 'block' : 'none', dP: isBM && isDep ? 'block' : 'none', marks: isBM ? smarks : [], tip, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
       when: isHoje ? 'última leitura: set/26' : isDur ? 'nov/26 · ' + simDays + ' dias' : 'de nov/26 em diante · simulado',
       cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
@@ -386,6 +392,7 @@ class WellPage extends DCLogic {
       aria: e.d + ': ' + e.t + ' ' + e.note + ' Fonte: ' + e.src,
       hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null })
     }));
+    const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], bg: e.n === evSel ? '#F2F2F5' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
     const ev = evSel != null ? { ...events[evSel], c: EVC[events[evSel].k] } : { d: '', t: 'Nenhum evento neste período.', note: '', noteFg: '#1D1D1F', src: '—', c: '#C7C7CC' };
     const SRC = { ANP: ['rgba(10,100,214,0.10)', '#0A4FA8'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'] };
     const hist = [
@@ -398,8 +405,14 @@ class WellPage extends DCLogic {
     ].reverse().map((h, k) => ({ ...h, tagBg: SRC[h.src][0], tagFg: SRC[h.src][1], line: k === 0 ? '0' : '1px solid #EFEFF2',
       bg: h.iv != null && st.tip === h.iv ? '#FFF6EC' : '#FFFFFF',
       hov: () => this.setState({ tip: h.iv != null ? h.iv : null }) }));
+    const pocoV = {
+      pNome: pw.nome, pCampo: pw.campo, pFila: pw.posicao + 'º na fila', pGanho: '+' + pw.ganho + ' bbl/dia', pFaixa: 'Faixa provável ' + pw.faixa[0] + '–' + pw.faixa[1] + ' bbl/dia',
+      pAnp: pw.anp, pAnpBg: fechado ? '#FDECEA' : '#E6F4EA', pAnpFg: fechado ? '#A1261B' : '#1E6B30',
+      pMetodo: metodo.nome, pIcone: metodo.icone, pIconeD: isBM ? 'none' : 'block', pExemplo: pw.slug !== POCO_DETALHADO
+    };
     return {
-      accent, options, price, cost, days: st.days != null && st.days !== '' ? st.days : s.days, ...chart, hist, evMarks, ev,
+      ...pocoV,
+      accent, options, price, cost, days: st.days != null && st.days !== '' ? st.days : s.days, ...chart, hist, evMarks, evList, ev,
       simName: so.name, simIsPreview: simI !== selI,
       kBbl: Math.round(bblOk * so.p).toLocaleString('pt-BR'), kBblOk: Math.round(bblOk).toLocaleString('pt-BR'),
       kValue: fmt(cumExp), kValueCor: cumExp >= 0 ? '#1E6B30' : '#A1261B',
@@ -410,7 +423,8 @@ class WellPage extends DCLogic {
       tabHist: st.tab === 'hist', tabSim: (st.tab || 'sim') === 'sim',
       resLetter: String.fromCharCode(65 + simI), resName: so.name,
       howOpen: !!st.how, openHow: () => this.setState({ how: true }), closeHow: () => this.setState({ how: false }), stopHow: (e) => e.stopPropagation(),
-      simW: 'calc((100cqw - 340px) * ' + (1.25 * (st.simZ || 1)).toFixed(3) + ')',
+      // Cabe na largura livre (fora do painel) e na altura da cena; o zoom multiplica os dois.
+      simW: 'min(calc((100cqw - 340px) * ' + (st.simZ || 1).toFixed(3) + '), calc(100cqh * ' + (1.49 * (st.simZ || 1)).toFixed(3) + '))',
       simTf: 'translate(calc(-50% + ' + (st.simX || 0) + 'px), calc(-50% + ' + (st.simY || 0) + 'px))',
       simCursor: st.simDrag ? 'grabbing' : 'grab',
       simDown: (e) => { if (e.button !== 0) return; const s0 = this.state || {}; this._sd = { x: e.clientX, y: e.clientY, px: s0.simX || 0, py: s0.simY || 0 }; if (e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); this.setState({ simDrag: true }); },
@@ -445,7 +459,7 @@ WellPage.prototype.template = function (v) {
       {" "}
       <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", height: "100vh", minHeight: "854px" }}>
+        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", height: "100vh", minHeight: "640px", display: "flex", flexDirection: "column" }}>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "20px" }}>
             {" "}
@@ -457,7 +471,7 @@ WellPage.prototype.template = function (v) {
             {" "}
           </div>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+          <div style={{ flex: "1", minHeight: "0", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
             {" "}
             <nav aria-label="Navegação" style={{ flex: "0 0 220px", background: "#F7F7F7", borderRight: "1px solid #EDEFF1", padding: "14px 10px 12px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2px" }}>
               {" "}
@@ -532,7 +546,7 @@ WellPage.prototype.template = function (v) {
               {" "}
             </nav>
             {" "}
-            <main style={{ flex: "999 1 560px", minWidth: "0", padding: "24px 28px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <main style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", height: "100%", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
               {" "}
               <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 40px" }}>
                 {" "}
@@ -546,28 +560,28 @@ WellPage.prototype.template = function (v) {
                       <path d="M2.5 1.5L5.5 4l-3 2.5"></path>
                     </svg>
                     <span>
-                      {"Campo Sul"}
+                      {v.pCampo}
                     </span>
                   </nav>
                   {" "}
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px", width: "100%" }}>
                     {" "}
                     <h1 style={{ margin: "0", fontSize: "26px", fontWeight: "700", letterSpacing: "-0.4px", lineHeight: "1.1" }}>
-                      {"POÇO-B-036"}
+                      {v.pNome}
                     </h1>
                     {" "}
-                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px 0 7px", borderRadius: "999px", background: "#FDECEA", color: "#A1261B", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px 0 7px", borderRadius: "999px", background: v.pAnpBg, color: v.pAnpFg, fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
                       <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "currentColor" }}></span>
-                      {"Fechado"}
+                      {v.pAnp}
                     </span>
                     {" "}
                     <span style={{ display: "inline-flex", alignItems: "center", height: "22px", padding: "0 9px", borderRadius: "999px", background: "#F2F2F5", color: "#3C3C43", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
-                      {"6º na fila"}
+                      {v.pFila}
                     </span>
-                    <span title="Faixa provável 5,2–6,9 bbl/dia" style={{ display: "inline-flex", alignItems: "baseline", gap: "5px", height: "24px", boxSizing: "border-box", padding: "4px 10px", borderRadius: "999px", background: "#E6F4EA", fontSize: "12px", color: "#1E6B30", whiteSpace: "nowrap" }}>
+                    <span title={v.pFaixa} style={{ display: "inline-flex", alignItems: "baseline", gap: "5px", height: "24px", boxSizing: "border-box", padding: "4px 10px", borderRadius: "999px", background: "#E6F4EA", fontSize: "12px", color: "#1E6B30", whiteSpace: "nowrap" }}>
                       {"Ganho "}
                       <b style={{ fontWeight: "700", color: "#1E8E3E" }}>
-                        {"+6,2 bbl/dia"}
+                        {v.pGanho}
                       </b>
                     </span><Selo id="iaPosicao" />
                     {" "}
@@ -575,12 +589,17 @@ WellPage.prototype.template = function (v) {
                   {" "}
                   <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px 12px", fontSize: "12px", color: "#6E6E73" }}>
                     {" "}
-                    <span style={{ display: "none", alignItems: "center", gap: "5px" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
                       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "none" }}>
                         <path d="M2 14h12M5 14V9l3-2 3 2v5M8 7V2M5.5 4.5L8 2l2.5 2.5"></path>
                       </svg>
-                      {"Bombeio mecânico"}
+                      {v.pMetodo}
                     </span>
+                    {v.pExemplo ? (
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "4px" }}>
+                        {"Leituras, histórico e intervenções de exemplo (POÇO-B-036)"}<Selo id="simExemplo" />
+                      </span>
+                    ) : null}
                     {" "}
                   </div>
                   {" "}
@@ -603,15 +622,15 @@ WellPage.prototype.template = function (v) {
               {v.tabHist ? (
                 <>
                   {" "}
-                  <section aria-label="Histórico e projeção" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <section aria-label="Histórico e projeção" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                     {" "}
                     <div style={{ fontSize: "12px", color: "#6E6E73" }}>
                       {"Produção real contra a curva esperada, eventos do poço e, à direita, a intervenção simulada ("}{v.simName}{")."}
                     </div>
                     {" "}
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "stretch" }}>
+                    <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px", alignItems: "stretch" }}>
                       {" "}
-                      <div style={{ flex: "999 1 520px", minWidth: "0", border: "1px solid #E3E3E8", borderRadius: "10px", padding: "16px", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div style={{ flex: "999 1 520px", minWidth: "0", minHeight: "0", border: "1px solid #E3E3E8", borderRadius: "14px", padding: "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
                         {" "}
                         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
                           {" "}
@@ -706,15 +725,15 @@ WellPage.prototype.template = function (v) {
                           </>
                         ) : null}
                         {" "}
-                        <div style={{ position: "relative", maxWidth: "960px", margin: "0 auto" }}>
+                        <div style={{ position: "relative", flex: "1", minHeight: "0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                           {" "}
-                          <div style={{ position: "relative" }}>
+                          <div style={{ position: "relative", flex: "1 1 auto", minHeight: "200px", maxHeight: "420px" }}>
                             {" "}
-                            <svg width="100%" viewBox="0 0 640 200" role="img" aria-label={v.aria} style={{ display: "block" }}>
+                            <svg width="100%" height="100%" viewBox="0 0 640 200" preserveAspectRatio="none" role="img" aria-label={v.aria} style={{ display: "block", position: "absolute", inset: "0" }}>
                               {" "}
-                              <path d="M44 24H628M44 107H628" stroke="#EDEDF0" strokeDasharray="3 4"></path>
+                              <path d="M44 24H628M44 107H628" stroke="#EDEDF0" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d="M44 190H628" stroke="#D1D1D6"></path>
+                              <path d="M44 190H628" stroke="#D1D1D6" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                               <path d={v.band} fill="#F2F2F4"></path>
                               {" "}
@@ -726,11 +745,11 @@ WellPage.prototype.template = function (v) {
                               {" "}
                               <path d={v.sPath} fill="#E5E5EA"></path>
                               {" "}
-                              <path d={v.midLine} stroke="#FFFFFF" strokeOpacity="0.6" strokeDasharray="3 3"></path>
+                              <path d={v.midLine} stroke="#FFFFFF" strokeOpacity="0.6" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.arpsPath} fill="none" stroke="#8E8E93" strokeWidth="2" strokeDasharray="6 5" strokeLinecap="round"></path>
+                              <path d={v.arpsPath} fill="none" stroke="#8E8E93" strokeWidth="2" strokeDasharray="6 5" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.realPath} fill="none" stroke={v.accent} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round"></path>
+                              <path d={v.realPath} fill="none" stroke={v.accent} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                               <path d={v.rigPath} fill="#FF9500" opacity="0.35"></path>
                               {" "}
@@ -742,37 +761,34 @@ WellPage.prototype.template = function (v) {
                               {" "}
                               <path d={v.simRig} fill="#FF9500" opacity="0.55"></path>
                               {" "}
-                              <path d={v.simExp} fill="none" stroke="#248A3D" strokeWidth="1.8" strokeDasharray="5 4" strokeLinecap="round"></path>
+                              <path d={v.simExp} fill="none" stroke="#248A3D" strokeWidth="1.8" strokeDasharray="5 4" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.simLine} fill="none" stroke="#248A3D" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round"></path>
+                              <path d={v.simLine} fill="none" stroke="#248A3D" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <text x={v.simTx} y="38" fontSize="11" fontWeight="600" fill="#48484D">
-                                {v.simTag}
-                              </text>
+                                                            <path d={v.crossPath} stroke="#48484D" strokeWidth="1" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.crossPath} stroke="#48484D" strokeWidth="1"></path>
-                              {" "}
-                              <path d={v.hDot2} fill="#8E8E93" stroke="#FFFFFF" strokeWidth="1.5"></path>
-                              {" "}
-                              <path d={v.hDot} fill={v.accent} stroke="#FFFFFF" strokeWidth="2"></path>
-                              {" "}
-                              <text x={v.lblX} y={v.lblRealY} fontSize="11" fontWeight="600" fill={v.accent} textAnchor="end">
-                                {v.lblReal}
-                              </text>
-                              {" "}
-                              <text x={v.lblX} y={v.lblArpsY} fontSize="11" fill="#8E8E93" textAnchor="end">
-                                {v.lblArps}
-                              </text>
-                              {" "}
-                              <text x="52" y="40" fontSize="11" fill="#1D1D1F">
-                                {v.lblWat}
-                              </text>
-                              {" "}
-                              <text x="52" y="184" fontSize="11" fill="#FFFFFF">
-                                {v.lblOil}
-                              </text>
-                              {" "}
-                            </svg>
+                                                                                                                                                    </svg>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.simTx) / 6.4).toFixed(2)}%`, top: `${(+(38) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: "#48484D" }}>
+                              {v.simTag}
+                            </span>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblRealY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: v.accent }}>
+                              {v.lblReal}
+                            </span>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblArpsY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#8E8E93" }}>
+                              {v.lblArps}
+                            </span>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(52) / 6.4).toFixed(2)}%`, top: `${(+(40) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#1D1D1F" }}>
+                              {v.lblWat}
+                            </span>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(52) / 6.4).toFixed(2)}%`, top: `${(+(184) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#FFFFFF" }}>
+                              {v.lblOil}
+                            </span>
+                            {v.hPos ? (
+                              <>
+                                <span aria-hidden="true" style={{ position: "absolute", left: v.hPos.x, top: v.hPos.ya, width: "7px", height: "7px", transform: "translate(-50%,-50%)", borderRadius: "50%", background: "#8E8E93", border: "1.5px solid #FFFFFF", pointerEvents: "none" }}></span>
+                                <span aria-hidden="true" style={{ position: "absolute", left: v.hPos.x, top: v.hPos.yo, width: "10px", height: "10px", transform: "translate(-50%,-50%)", borderRadius: "50%", background: v.accent, border: "2px solid #FFFFFF", pointerEvents: "none" }}></span>
+                              </>
+                            ) : null}
                             {" "}
                             {(v.yt || []).map((t: any, $index: number) => (
                               <Fragment key={$index}>
@@ -825,90 +841,6 @@ WellPage.prototype.template = function (v) {
                             ))}
                             {" "}
                           </div>
-                          {" "}
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "4px 8px", minHeight: "24px", fontSize: "12px", color: "#1D1D1F", paddingTop: "4px" }}>
-                            {" "}
-                            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.ev.c, flex: "0 0 8px" }}></span>
-                            {" "}
-                            <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums" }}>
-                              {v.ev.d}
-                            </span>
-                            {" "}
-                            <span style={{ flex: "1", minWidth: "0" }}>
-                              {v.ev.t}{" "}
-                              <b style={{ fontWeight: "600", color: v.ev.noteFg }}>
-                                {v.ev.note}
-                              </b>
-                            </span>
-                            {" "}
-                            <span style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap" }}>
-                              {"Fonte: "}{v.ev.src}
-                            </span>
-                            {" "}
-                          </div>
-                          {" "}
-                          <div aria-hidden="true" style={{ display: "none", flexWrap: "wrap", gap: "4px 12px", fontSize: "11px", color: "#6E6E73", paddingTop: "2px" }}>
-                            {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#3B6D11", display: "block" }}></span>
-                              {"intervenção que resolveu"}
-                            </span>
-                            {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#A32D2D", display: "block" }}></span>
-                              {"não resolveu"}
-                            </span>
-                            {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#D85A30", display: "block" }}></span>
-                              {"queda"}
-                            </span>
-                            {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#5F5E5A", display: "block" }}></span>
-                              {"parada"}
-                            </span>
-                            {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#AEAEB2", display: "block" }}></span>
-                              {"estável"}
-                            </span>
-                            {" "}
-                          </div>
-                          {" "}
-                          {v.simOn ? (
-                            <>
-                              {" "}
-                              <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", fontSize: "11px", color: "#6E6E73", paddingTop: "2px" }}>
-                                {" "}
-                                <span style={{ fontWeight: "600", color: "#48484D" }}>
-                                  {"Simulação:"}<Selo id="simCenario" />
-                                </span>
-                                {" "}
-                                <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                  <span style={{ width: "14px", height: "2px", background: "#248A3D", display: "block" }}></span>
-                                  {"se der certo"}
-                                </span>
-                                {" "}
-                                <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                  <span style={{ width: "14px", borderTop: "2px dashed #248A3D", display: "block" }}></span>
-                                  {"esperado (× chance de sucesso)"}
-                                </span>
-                                {" "}
-                                <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                  <span style={{ width: "10px", height: "8px", background: "rgba(52,199,89,0.3)", display: "block" }}></span>
-                                  {"faixa pessimista a otimista"}
-                                </span>
-                                {" "}
-                                <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                  <span style={{ width: "6px", height: "8px", background: "#FF9500", opacity: "0.6", display: "block" }}></span>
-                                  {"sonda no poço"}
-                                </span>
-                                {" "}
-                              </div>
-                              {" "}
-                            </>
-                          ) : null}
                           {" "}
                           {v.tipOn ? (
                             <>
@@ -1015,6 +947,86 @@ WellPage.prototype.template = function (v) {
                         {" "}
                       </div>
                       {" "}
+                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 300px", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E3E8", borderRadius: "14px", background: "#FBFBFC", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
+                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#6E6E73" }}>
+                          {"Evento selecionado"}
+                        </div>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 8px", fontSize: "12px", color: "#1D1D1F", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
+                            {" "}
+                            <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.ev.c, flex: "0 0 8px" }}></span>
+                            {" "}
+                            <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums" }}>
+                              {v.ev.d}
+                            </span>
+                            {" "}
+                            <span style={{ flex: "1", minWidth: "0" }}>
+                              {v.ev.t}{" "}
+                              <b style={{ fontWeight: "600", color: v.ev.noteFg }}>
+                                {v.ev.note}
+                              </b>
+                            </span>
+                            {" "}
+                            <span style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap" }}>
+                              {"Fonte: "}{v.ev.src}
+                            </span>
+                            {" "}
+                          </div>
+                          {" "}
+                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#6E6E73", marginTop: "4px" }}>
+                          {"Eventos do período"}
+                        </div>
+                        <div role="list" style={{ display: "flex", flexDirection: "column", gap: "2px", flex: "1", minHeight: "0", overflowY: "auto" }}>
+                          {(v.evList || []).map((e: any, $index: number) => (
+                            <button key={$index} role="listitem" onMouseEnter={e.hov} onFocus={e.hov} onClick={e.hov} onMouseLeave={v.unhover} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#1D1D1F", cursor: "pointer" }}>
+                              <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: e.c, flex: "0 0 8px", transform: "translateY(-1px)" }}></span>
+                              <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums", flex: "0 0 64px" }}>
+                                {e.d}
+                              </span>
+                              <span style={{ flex: "1", minWidth: "0" }}>
+                                {e.t}{" "}
+                                <b style={{ fontWeight: "600", color: e.noteFg }}>
+                                  {e.note}
+                                </b>
+                              </span>
+                            </button>
+                          ))}
+                        </div>
+                        {v.simOn ? (
+                          <>
+                            {" "}
+                            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "11.5px", color: "#6E6E73", paddingTop: "12px", borderTop: "1px solid #EFEFF2" }}>
+                              {" "}
+                              <span style={{ fontWeight: "600", color: "#48484D" }}>
+                                {"Simulação:"}<Selo id="simCenario" />
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                                <span style={{ width: "14px", height: "2px", background: "#248A3D", display: "block" }}></span>
+                                {"se der certo"}
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                                <span style={{ width: "14px", borderTop: "2px dashed #248A3D", display: "block" }}></span>
+                                {"esperado (× chance de sucesso)"}
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                                <span style={{ width: "10px", height: "8px", background: "rgba(52,199,89,0.3)", display: "block" }}></span>
+                                {"faixa pessimista a otimista"}
+                              </span>
+                              {" "}
+                              <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
+                                <span style={{ width: "6px", height: "8px", background: "#FF9500", opacity: "0.6", display: "block" }}></span>
+                                {"sonda no poço"}
+                              </span>
+                              {" "}
+                            </div>
+                            {" "}
+                          </>
+                        ) : null}
+                        {" "}
+                      </aside>
+                      {" "}
                     </div>
                     {" "}
                   </section>
@@ -1025,13 +1037,13 @@ WellPage.prototype.template = function (v) {
               {v.tabSim ? (
                 <>
                   {" "}
-                  <div style={{ display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <div style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "20px" }}>
                     {" "}
-                    <section aria-label="Simulador de intervenções" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <section aria-label="Simulador de intervenções" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                       {" "}
-                      <div style={{ position: "relative", height: "657px" }}>
+                      <div style={{ position: "relative", flex: "1", minHeight: "560px" }}>
                         {" "}
-                        <div style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "631px", minHeight: "440px", border: "1px solid #E9EAEE", width: "100%" }}>
+                        <div style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "100%", border: "1px solid #E9EAEE", width: "100%", boxSizing: "border-box" }}>
                           {" "}
                           <div style={{ position: "absolute", top: "14px", left: "14px", zIndex: "5", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "8px", width: "calc(100% - 355px)", justifyContent: "space-between" }}>
                             {" "}
@@ -1055,7 +1067,15 @@ WellPage.prototype.template = function (v) {
                               {" "}
                             </div>
                             {" "}
-                            <div role="group" aria-label="Zoom da simulação" style={{ position: "absolute", top: "-31px", zIndex: "5", display: "flex", flexDirection: "column", width: "32px", borderRadius: "9px", overflow: "hidden", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", left: "671px", transform: "rotate(-90deg)" }}>
+                          </div>
+                          {" "}
+                          <div style={{ position: "absolute", zIndex: "6", top: "14px", right: "348px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+                            <button onClick={v.simReset} aria-label="Centralizar a cena" title="Centralizar" style={{ width: "32px", height: "32px", borderRadius: "50%", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                                  <path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"></path>
+                                </svg>
+                              </button>
+                            <div role="group" aria-label="Zoom da simulação" style={{ display: "flex", flexDirection: "column", width: "32px", borderRadius: "9px", overflow: "hidden", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)" }}>
                               {" "}
                               <button onClick={v.simIn} aria-label="Aproximar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
                                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
@@ -1071,13 +1091,6 @@ WellPage.prototype.template = function (v) {
                                 </svg>
                               </button>
                               {" "}
-                              <span aria-hidden="true" style={{ display: "block", height: "1px", margin: "0 7px", background: "rgba(60,60,67,0.18)" }}></span>
-                              {" "}
-                              <button onClick={v.simReset} aria-label="Centralizar a cena" title="Centralizar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
-                                <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                  <path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"></path>
-                                </svg>
-                              </button>
                               {" "}
                             </div>
                           </div>
@@ -1089,16 +1102,18 @@ WellPage.prototype.template = function (v) {
                             {" "}{v.scn.txt}
                           </div>
                           {" "}
-                          <ChatIA ctx={"poco"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={"POÇO-B-036"} style={"font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", sans-serif; font-weight: 400; font-style: normal; line-height: normal; letter-spacing: normal; color: rgb(0, 0, 0); text-align: start; text-transform: none; white-space: normal"} />
-                          <div onPointerDown={v.simDown} onPointerMove={v.simMove} onPointerUp={v.simUp} onPointerLeave={v.simUp} onWheel={v.simWheel} onDoubleClick={v.simReset} title="Arraste para mover · role para aproximar · dois cliques para centralizar" style={{ position: "absolute", inset: "0", containerType: "size", overflow: "hidden", cursor: v.simCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none", height: "632px" }}>
+                          <ChatIA ctx={"poco"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={v.pNome} style={"font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", sans-serif; font-weight: 400; font-style: normal; line-height: normal; letter-spacing: normal; color: rgb(0, 0, 0); text-align: start; text-transform: none; white-space: normal"} />
+                          <div onPointerDown={v.simDown} onPointerMove={v.simMove} onPointerUp={v.simUp} onPointerLeave={v.simUp} onWheel={v.simWheel} onDoubleClick={v.simReset} title="Arraste para mover · role para aproximar · dois cliques para centralizar" style={{ position: "absolute", inset: "0", containerType: "size", overflow: "hidden", cursor: v.simCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}>
                             {" "}
-                            <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "310px", width: "1103px", aspectRatio: "1.6", transform: v.simTf, height: "690px" }}>
+                            <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
                               <img src="/blob/50c5f38870b7904d277234e3d7f3c62e.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dH, width: "100%", height: "auto", pointerEvents: "none" }} />
                               {" "}
                               <img src="/blob/f537dbb1f0f249a5e7dab2b4aa1760e8.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dD, width: "100%", height: "auto", pointerEvents: "none" }} />
                               {" "}
                               <img src="/blob/784636f19854989fd2b7d87355b519e8.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dP, width: "100%", height: "auto", pointerEvents: "none" }} />
+                              {" "}
+                              <img src={v.pIcone} alt={"Ilustração: " + v.pMetodo} draggable="false" style={{ display: v.pIconeD, position: "absolute", left: "26%", top: "4%", width: "52%", height: "auto", pointerEvents: "none" }} />
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>
@@ -1339,7 +1354,7 @@ WellPage.prototype.template = function (v) {
                           {" "}
                         </div>
                         {" "}
-                        <div style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", overflowX: "hidden", height: "562px" }}>
+                        <div style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", overflowX: "hidden" }}>
                           {" "}
                           <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", boxSizing: "border-box", padding: "3px 3px 3px 12px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)" }}>
                             {" "}
@@ -1704,4 +1719,9 @@ WellPage.prototype.template = function (v) {
   );
 };
 
-export default WellPage;
+export default function WellRoute() {
+  const { id } = useParams();
+  const poco = pocoPorSlug(id);
+  if (!poco) return <Navigate to={'/pocos/' + POCO_DETALHADO} replace />;
+  return <WellPage key={poco.slug} poco={poco} />;
+}

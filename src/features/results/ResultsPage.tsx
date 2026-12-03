@@ -1,9 +1,8 @@
 // @ts-nocheck
 /* Gerado a partir do protótipo (canvas "Maple", Resultado.dc.html) e ajustado à mão.
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
-import { Link } from 'react-router-dom';
 import { Selo } from '../../app/Selo';
-import { BarraTitulo } from '../../app/BarraTitulo';
+import { Estrutura } from '../../app/Estrutura';
 import { DCLogic } from '../../app/dc';
 import { mesCurto, useCasosANP, useOperadora } from '../../data/anp';
 import PainelCasosANP from './CasosANP';
@@ -73,88 +72,13 @@ ResultsPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ height: "100vh", minHeight: "600px", background: "#FFFFFF", boxSizing: "border-box" }}>
+      <div className="rv-pagina" style={{ height: "100vh", minHeight: "600px", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
+        <div className="rv-janela" style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <BarraTitulo />
-          {" "}
-          <div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "stretch" }}>
+          <Estrutura ativo="resultados">
             {" "}
-            <nav aria-label="Navegação" style={{ flex: "0 0 220px", background: "#F7F7F7", borderRight: "1px solid #EDEFF1", padding: "14px 10px 12px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2px" }}>
-              {" "}
-              <Link aria-label="Revantis, início" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "4px 8px 16px", textDecoration: "none", color: "#202020" }} to="/ranking">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 3h5v18h-5z" fill="#202020"></path>
-                  <path d="M11 13.2h4.6L21 21h-5.4z" fill="#202020"></path>
-                  <path d="M8.5 3h5a5.1 5.1 0 0 1 0 10.2h-5v-3.7h4.6a1.4 1.4 0 0 0 0-2.8H8.5z" fill="#C9202D"></path>
-                </svg>
-                <span style={{ fontSize: "20px", fontWeight: "800", letterSpacing: "-0.8px", lineHeight: "1" }}>
-                  {"revantis"}
-                  <span style={{ color: "#C9202D" }}>
-                    {"."}
-                  </span>
-                </span>
-              </Link>
-              {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
-                {"Fluxo"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/ranking">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 4h10M3 8h7M3 12h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ranking de poços"}
-                </span>
-                <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                  {"12"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/pocos/POCO-B-036">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M8 2v12M5 14h6M6 5h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ficha do poço"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
-                  <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Acompanhamento"}
-                </span>
-                <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                  {"3"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", background: "#C9202D", color: "#FFFFFF", boxShadow: "0 2px 8px rgba(201,32,45,0.28)" }} aria-current="page" to="/resultados">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Resultados"}
-                </span>
-              </Link>
-              {" "}
-            </nav>
-            {" "}
-            <main style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", background: "#FFFFFF" }}>
+            <main className="rv-main" style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", background: "#FFFFFF" }}>
               {" "}
               <header style={{ display: "flex", alignItems: "baseline", gap: "10px", flex: "0 0 auto" }}>
                 <h1 style={{ margin: "0", lineHeight: "1.1" }}>
@@ -381,7 +305,7 @@ ResultsPage.prototype.template = function (v) {
               {" "}
             </main>
             {" "}
-          </div>
+          </Estrutura>
           {" "}
         </div>
         {" "}

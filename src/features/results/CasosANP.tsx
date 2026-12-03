@@ -1,3 +1,5 @@
+import { useLargura, useLarguraDe } from '../../app/largura';
+import { geometriaGrafico } from './grafico';
 import { useState, type ReactNode } from 'react';
 import { Selo } from '../../app/Selo';
 import { PREMISSAS, mesCurto, nf, type CasoANP } from '../../data/anp';
@@ -117,7 +119,7 @@ function Resumo({ c }: { c: CasoANP }) {
           {c.rep ? '✗ Voltou à sonda em 12 meses' : '✓ Não repetiu' + (c.ateAgora ? ' até agora' : '')}
         </Chip>
       </div>
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '10px' }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(185px, 1fr))', gap: '10px' }}>
         <Card title="Óleo vs. curva">
           <div style={{ display: 'grid', gridTemplateColumns: '44px minmax(0,1fr) 40px', alignItems: 'center', gap: '8px', fontSize: '12px', color: STEEL }}>
             <span>{'depois'}</span>
@@ -199,9 +201,11 @@ function Legenda() {
 }
 
 function Grafico({ c }: { c: CasoANP }) {
+  const [medir, largura] = useLarguraDe<HTMLDivElement>();
+  const { W, X0, X1, curto } = geometriaGrafico(largura);
   const s = c.serie;
   const L = s.length;
-  const X0 = 40, X1 = 600, Y0 = 112, H = 96;
+  const Y0 = 112, H = 96;
   const x = (i: number) => X0 + (L > 1 ? (i * (X1 - X0)) / (L - 1) : 0);
   const yMax = Math.max(...s.map((p) => p.oleo), c.referencia, c.antes, 0.5) * 1.12;
   const y = (v: number) => Y0 - (v / yMax) * H;
@@ -216,10 +220,15 @@ function Grafico({ c }: { c: CasoANP }) {
   const meta = PREMISSAS.meta * c.referencia;
   const yReal = y(s[L - 1].oleo), yCf = y(c.antes);
   const junto = Math.abs(yReal - yCf) < 13;
-  const marcas = [0, iIni, L - 1].filter((i, k, a) => a.indexOf(i) === k && (k === 0 || i === L - 1 || (x(i) - x(0) > 50 && x(L - 1) - x(i) > 50)));
+  // rótulos do eixo: no desenho do design, as pontas ficam e o da sonda sai se encostar nelas;
+  // no estreito (~75 px por rótulo) o da sonda é o que importa: ficam só as pontas que não encostam nele
+  const marcas = curto
+    ? [0, iIni, L - 1].filter((i, k, a) => a.indexOf(i) === k && (i === iIni || Math.abs(x(i) - x(iIni)) > 72))
+    : [0, iIni, L - 1].filter((i, k, a) => a.indexOf(i) === k && (k === 0 || i === L - 1 || (x(i) - x(0) > 50 && x(L - 1) - x(i) > 50)));
   const fy = (v: number) => Math.min(Y0 - 2, Math.max(12, v));
   return (
-    <svg width="100%" viewBox="0 0 760 132" role="img" style={{ display: 'block', maxWidth: '860px' }} aria-label={'Óleo do ' + c.poco + ' em bbl por dia, de ' + mesCurto(s[0].ym) + ' a ' + mesCurto(s[L - 1].ym) + ': ganho de ' + sinal(c.ganho) + ' bbl por dia 3 meses depois da sonda'}>
+    <div ref={medir}>
+    <svg width="100%" viewBox={'0 0 ' + W + ' 132'} role="img" style={{ display: 'block', maxWidth: '860px' }} aria-label={'Óleo do ' + c.poco + ' em bbl por dia, de ' + mesCurto(s[0].ym) + ' a ' + mesCurto(s[L - 1].ym) + ': ganho de ' + sinal(c.ganho) + ' bbl por dia 3 meses depois da sonda'}>
       <path d={'M' + X0 + ' ' + (Y0 - H) + 'H' + X1 + 'M' + X0 + ' ' + (Y0 - H / 2) + 'H' + X1 + 'M' + X0 + ' ' + Y0 + 'H' + X1} stroke={CLAY}></path>
       <text x={X0 - 6} y={Y0 - H + 4} fontSize="11" fill={STEEL} textAnchor="end">{nf(yMax, 0)}</text>
       <text x={X0 - 6} y={Y0 + 4} fontSize="11" fill={STEEL} textAnchor="end">{'0'}</text>
@@ -236,19 +245,20 @@ function Grafico({ c }: { c: CasoANP }) {
       {s.map((p, i) => (i >= iFim ? <circle key={p.ym} cx={x(i)} cy={y(p.oleo)} r="2.4" fill={CARBON}></circle> : null))}
       <rect x={x(iIni) - 4} y={Y0} width={Math.max(8, x(iFim) - x(iIni) + 8)} height="4" fill={STEEL}></rect>
       {junto ? (
-        <text x={X1 + 6} y={fy(yReal + 4)} fontSize="12" fill={CARBON}>{'real ≈ se nada fosse feito'}</text>
+        <text x={X1 + 6} y={fy(yReal + 4)} fontSize="12" fill={CARBON}>{curto ? 'real ≈ sem sonda' : 'real ≈ se nada fosse feito'}</text>
       ) : (
         <>
           <text x={X1 + 6} y={fy(yReal + 4)} fontSize="12" fill={CARBON} fontWeight="600">{'real ' + nf(s[L - 1].oleo)}</text>
-          <text x={X1 + 6} y={fy(yCf + 4)} fontSize="12" fill={STEEL}>{'sem a sonda ' + nf(c.antes)}</text>
+          <text x={X1 + 6} y={fy(yCf + 4)} fontSize="12" fill={STEEL}>{(curto ? 'sem sonda ' : 'sem a sonda ') + nf(c.antes)}</text>
         </>
       )}
       {marcas.map((i) => (
-        <text key={i} x={x(i)} y="129" fontSize="12" fill={i === iIni ? CARBON : STEEL} fontWeight={i === iIni ? 600 : 400} textAnchor="middle">
+        <text key={i} x={x(i)} y="129" fontSize="12" fill={i === iIni ? CARBON : STEEL} fontWeight={i === iIni ? 600 : 400} textAnchor={i === 0 && i !== iIni ? 'start' : 'middle'}>
           {i === iIni ? 'sonda ' + mesCurto(s[i].ym) : mesCurto(s[i].ym)}
         </text>
       ))}
     </svg>
+    </div>
   );
 }
 
@@ -292,6 +302,11 @@ function Estado({ children, cor = STEEL }: { children: ReactNode; cor?: string }
 
 export default function PainelCasosANP({ anp, op }: { anp: DadosANP; op: string }) {
   const [sel, setSel] = useState(0);
+  // no celular a lista e o detalhe ocupam a tela, um de cada vez
+  const celular = useLargura() === 'celular';
+  const [verDetalhe, setVerDetalhe] = useState(false);
+  const soLista = celular && !verDetalhe;
+  const soDetalhe = celular && verDetalhe;
   const casos = anp.casos;
   if (anp.carregando && !casos.length) {
     return (
@@ -308,11 +323,19 @@ export default function PainelCasosANP({ anp, op }: { anp: DadosANP; op: string 
   const i = Math.min(sel, casos.length - 1);
   const c = casos[i];
   return (
-    <div style={{ flex: '1', minHeight: '0', display: 'flex', alignItems: 'stretch', border: '1px solid ' + CLAY, borderRadius: '14px', padding: '14px 16px', boxSizing: 'border-box' }}>
-      <div className="cl" style={{ flex: '0 0 330px', minHeight: '0', overflowY: 'auto', paddingRight: '20px', boxSizing: 'border-box' }}>
-        <Lista casos={casos} sel={i} pick={setSel} ultimoMes={anp.ultimoMes} />
-      </div>
-      <div className="fade" key={c.id} style={{ flex: '1', minWidth: '0', minHeight: '0', overflowY: 'auto', borderLeft: '1px solid ' + CLAY, paddingLeft: '24px', boxSizing: 'border-box' }}>
+    <div className="rv-casos" style={{ flex: '1', minHeight: '0', display: 'flex', alignItems: 'stretch', border: '1px solid ' + CLAY, borderRadius: '14px', padding: '14px 16px', boxSizing: 'border-box' }}>
+      {soDetalhe ? null : (
+        <div className="cl rv-casos-lista" style={{ flex: '0 0 330px', minHeight: '0', overflowY: 'auto', paddingRight: '20px', boxSizing: 'border-box' }}>
+          <Lista casos={casos} sel={i} pick={(k) => { setSel(k); setVerDetalhe(true); }} ultimoMes={anp.ultimoMes} />
+        </div>
+      )}
+      {soLista ? null : (
+      <div className="fade rv-casos-detalhe" key={c.id} style={{ flex: '1', minWidth: '0', minHeight: '0', overflowY: 'auto', borderLeft: '1px solid ' + CLAY, paddingLeft: '24px', boxSizing: 'border-box' }}>
+        {soDetalhe ? (
+          <button type="button" className="rv-voltar" onClick={() => setVerDetalhe(false)}>
+            {'← Casos'}
+          </button>
+        ) : null}
         <section aria-label={'Caso ' + c.poco} style={{ display: 'flex', flexDirection: 'column', gap: '10px' }}>
           <Resumo c={c} />
           <div>
@@ -322,6 +345,7 @@ export default function PainelCasosANP({ anp, op }: { anp: DadosANP; op: string 
           <Leitura c={c} />
         </section>
       </div>
+      )}
     </div>
   );
 }

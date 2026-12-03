@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><style>body{margin:0;font:13px sans-serif}</style></head>
+<body>
+  <div style="max-width:100%;overflow-wrap:anywhere">Esta linha quebra e cabe na janela de 400 px sem rolar</div>
+  <div style="width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Texto comprido com reticências</div>
+  <div style="overflow-x:auto;width:200px"><div style="width:600px;white-space:nowrap">Tabela larga dentro de um contêiner que rola</div></div>
+  <div style="display:flex;gap:8px"><span>Primeiro rótulo</span><span>Segundo rótulo</span></div>
+  <div style="position:relative;height:40px" data-camada="sobreposta">
+    <span style="position:absolute;left:0;top:0">Pino A</span><span style="position:absolute;left:5px;top:2px">Pino B</span>
+  </div>
+  <svg viewBox="0 0 200 60" width="200" height="60"><text x="0" y="30" font-size="12">legível</text></svg>
+  <!-- camada fixa (gaveta) por cima do texto da página: intencional -->
+  <nav style="position:fixed;left:0;top:0;width:150px;background:#fff">Gaveta aberta</nav>
+  <!-- rótulo absoluto que chegaria à borda da janela, cortado com reticências antes dela -->
+  <div style="position:relative;height:20px"><span style="position:absolute;left:300px;max-width:90px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Simulação · Troca da bomba</span></div>
+  <!-- botão fixo dentro de caixa que corta: o fixo escapa do corte (o lançador do chat) -->
+  <div style="position:relative;overflow:hidden;width:40px;height:16px"><button style="position:fixed;right:8px;bottom:8px">Perguntar</button></div>
+  <p style="width:160px">Um texto que diz <i>onde investigar</i> e o <b>mês de out/2026</b> em linhas.</p>
+</body></html>

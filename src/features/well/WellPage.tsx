@@ -7,7 +7,7 @@ import ChatIA from '../../assistant/ChatIA';
 import CenaMetodo from './CenaMetodo';
 import { MODELO_DA_LEITURA, Modelo3D, escolherModelo, modeloDoServico, tipoDoEvento } from '../../app/Modelo3D';
 import { Selo } from '../../app/Selo';
-import { BarraTitulo } from '../../app/BarraTitulo';
+import { Estrutura } from '../../app/Estrutura';
 import { DCLogic, s_, css_ } from '../../app/dc';
 import { METODOS, POCO_DETALHADO, pocoPorSlug } from '../../data/pocos';
 import { mesCurto, nf, somaMeses, useOperadora } from '../../data/anp';
@@ -15,6 +15,9 @@ import { origemANP } from '../../data/anpCache';
 import { useRankingANP } from '../../data/anpRanking';
 import { montarFicha, useFichaANP } from '../../data/anpFicha';
 import { producaoSimulada } from './simulacao';
+import { afastarIguais } from './eventos';
+import { ladoDica, passoMeses } from './eixo';
+import { useLargura, useLarguraDe } from '../../app/largura';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -102,7 +105,9 @@ class WellPage extends DCLogic {
     const isArps = view === 'arps';
     const pct = (x) => (x / 640 * 100).toFixed(2) + '%';
     const yt = isArps ? [0, 1, 2].map((k) => ({ top: ((190 - 83 * k) / 200 * 100).toFixed(2) + '%', t: f1(top * k / 2) })) : [0, 50, 100].map((p) => ({ top: ((190 - 1.66 * p) / 200 * 100).toFixed(2) + '%', t: p + '%' }));
-    const mstep = nT <= 12 ? 1 : (nT <= 24 ? 2 : 3); // conta também os 12 meses de projeção
+    // conta também os 12 meses de projeção; o eixo ocupa 584 das 640 unidades do viewBox
+    const lgG = this.props.larguraGrafico;
+    const mstep = passoMeses(nT, lgG ? lgG * 584 / 640 : null);
     const mon = (i) => DATA.lab[i].split('/')[0], yr = (i) => '20' + DATA.lab[i].split('/')[1];
     const MI = { jan: 0, fev: 1, mar: 2, abr: 3, mai: 4, jun: 5, jul: 6, ago: 7, set: 8, out: 9, nov: 10, dez: 11 };
     const xt = [], years = [];
@@ -147,7 +152,9 @@ class WellPage extends DCLogic {
     if (isArps) for (let i = lo; i <= hi; i++) {
       const x0 = Math.max(44, X(i) - colW / 2), x1 = Math.min(628, X(i) + colW / 2);
       hcols.push({ left: pct(x0), width: pct(x1 - x0), aria: DATA.lab[i] + ': óleo ' + f1(DATA.oil[i]) + ' bbl/dia, curva de Arps ' + f1(DATA.arps[i]),
-        hov: () => this.setState({ hm: i }) });
+        hov: () => this.setState({ hm: i }),
+        toque: (e) => { this._toque = e.pointerType === 'mouse' ? undefined : 'm' + (this.state || {}).hm; },
+        tog: () => { const fecha = this._toque === 'm' + i; this._toque = undefined; this.setState({ hm: fecha ? null : i }); } });
     }
     const mOn = isArps && hm != null && hm >= lo && hm <= hi && st.tip == null;
     let crossPath = '', hDot = '', hDot2 = '', hPos = null, mt = {};
@@ -160,7 +167,7 @@ class WellPage extends DCLogic {
       mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: d == null ? 'sem curva' : (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d != null && d <= -20 ? '#C9202D' : '#202020',
         wc: o + w > 0 ? Math.round(100 * w / (o + w)) + '%' : 'sem produção', h: DATA.h[hm] + ' h',
         viz: DATA.b25[hm] != null ? f1(DATA.b25[hm]) + ' a ' + f1(DATA.b75[hm]) + ' bbl/dia' : '—', flag: hm >= DATA.prob ? 'Abaixo do esperado desde ' + DATA.lab[DATA.prob] : '',
-        pos: x > 420 ? 'left:' + pct(x) + ';transform:translateX(calc(-100% - 14px))' : 'left:' + pct(x) + ';transform:translateX(14px)' };
+        pos: { esquerda: 'left:' + pct(x) + ';transform:translateX(calc(-100% - 14px))', direita: 'left:' + pct(x) + ';transform:translateX(14px)', centro: 'left:50%;transform:translateX(-50%)' }[ladoDica(x, lgG)] };
     }
     const pr = Math.max(lo, DATA.prob), pe = Math.min(hi, DATA.last);
     const probOn = isArps && DATA.prob <= hi && pr <= pe;
@@ -176,7 +183,9 @@ class WellPage extends DCLogic {
         hl: 'transparent',
         aria: v.tipo + '. Sonda no poço de ' + v.ini + ' a ' + v.fim + ', ' + v.dias + ' dias. Custo US$ ' + v.custo,
         hov: () => this.setState({ tip: v.i }),
-        tip: { ...v, pos: r1 > 420 ? 'left:' + pct(Math.min(r0, mid - 11)) + ';transform:translateX(calc(-100% - 10px))' : 'left:' + pct(Math.max(r1, mid + 11)) + ';transform:translateX(10px)' } };
+        toque: (e) => { this._toque = e.pointerType === 'mouse' ? undefined : 't' + (this.state || {}).tip; },
+        tog: () => { const fecha = this._toque === 't' + v.i; this._toque = undefined; this.setState({ tip: fecha ? null : v.i }); },
+        tip: { ...v, pos: { esquerda: 'left:' + pct(Math.min(r0, mid - 11)) + ';transform:translateX(calc(-100% - 10px))', direita: 'left:' + pct(Math.max(r1, mid + 11)) + ';transform:translateX(10px)', centro: 'left:50%;transform:translateX(-50%)' }[ladoDica(r1, lgG, 200)] } };
     });
     const cur = marks.find((m) => m.tip.i === tipI);
     const headD = DATA.arps[hi] ? Math.round((DATA.oil[hi] / DATA.arps[hi] - 1) * 100) : null;
@@ -383,8 +392,9 @@ class WellPage extends DCLogic {
       const locked = !scada && s.src === 'SCADA';
       const vv = s.v[phase] || ['—', '', '—'];
       const c = SCol(s, locked), on = s.k === actK;
-      // posições na renderização 3D (metros) → pixels da imagem 1600×1000
-      const AT2 = { func: [-3, -8.9, 2.3], cpm: [-3, -4.7, 7.6], motor: [-3.05, 1.05, 2.0], oil: [-1.45, -8.9, 0.8], fluid: [-2.35, -8.9, isHoje ? -2.3 : isDur ? -1.4 : -4.4], fill: [-2.35, -8.9, -4.7], rig: [-2.85, -8.8, 10.4] };
+      // posições na renderização 3D (metros) → pixels da imagem 1600×1000. Em "Depois" o fluido
+      // fica a 40 m da bomba (z -4,4): o pino sobe até -3,1 para não cobrir o do enchimento (-4,7)
+      const AT2 = { func: [-3, -8.9, 2.3], cpm: [-3, -4.7, 7.6], motor: [-3.05, 1.05, 2.0], oil: [-1.45, -8.9, 0.8], fluid: [-2.35, -8.9, isHoje ? -2.3 : isDur ? -1.4 : -3.1], fill: [-2.35, -8.9, -4.7], rig: [-2.85, -8.8, 10.4] };
       const a2 = AT2[s.k] || [0, 0, 0];
       const [mx, my] = s.px || [40.312 * a2[0] + 40.312 * a2[1] + 953.1854, 20.7622 * a2[0] - 20.7622 * a2[1] - 48.8669 * a2[2] + 444.0427];
       if (on) {
@@ -447,8 +457,9 @@ class WellPage extends DCLogic {
     ]).map((e, k) => ({ ...e, n: k }));
     const evVis = events.filter((e) => e.i >= lo && e.i <= hi);
     const evSel = (st.ev != null && evVis.some((e) => e.n === st.ev)) ? st.ev : (evVis.length ? evVis[evVis.length - 1].n : null);
-    const evMarks = evVis.map((e) => ({
-      left: pct(X(e.i)), c: EVC[e.k], sz: e.n === evSel ? 12 : 8, ring: e.n === evSel ? '#202020' : 'rgba(0,0,0,0.18)',
+    const evDx = afastarIguais(evVis.map((e) => e.i));
+    const evMarks = evVis.map((e, k) => ({
+      left: evDx[k] ? 'calc(' + pct(X(e.i)) + ' + ' + evDx[k] + 'px)' : pct(X(e.i)), c: EVC[e.k], sz: e.n === evSel ? 12 : 8, ring: e.n === evSel ? '#202020' : 'rgba(0,0,0,0.18)',
       aria: e.d + ': ' + e.t + ' ' + e.note + ' Fonte: ' + e.src,
       hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null })
     }));
@@ -486,7 +497,7 @@ class WellPage extends DCLogic {
       resLetter: String.fromCharCode(65 + simI), resName: so.name,
       howOpen: !!st.how, openHow: () => this.setState({ how: true }), closeHow: () => this.setState({ how: false }), stopHow: (e) => e.stopPropagation(),
       // Cabe na largura livre (fora do painel) e na altura da cena; o zoom multiplica os dois.
-      simW: 'min(calc((100cqw - 340px) * ' + (st.simZ || 1).toFixed(3) + '), calc(100cqh * ' + (1.49 * (st.simZ || 1)).toFixed(3) + '))',
+      simW: 'min(calc((100cqw - ' + (this.props.largura && this.props.largura !== 'desktop' ? 24 : 340) + 'px) * ' + (st.simZ || 1).toFixed(3) + '), calc(100cqh * ' + (1.49 * (st.simZ || 1)).toFixed(3) + '))',
       simTf: 'translate(calc(-50% + ' + (st.simX || 0) + 'px), calc(-50% + ' + (st.simY || 0) + 'px))',
       simCursor: st.simDrag ? 'grabbing' : 'grab',
       simDown: (e) => { if (e.button !== 0) return; const s0 = this.state || {}; this._sd = { x: e.clientX, y: e.clientY, px: s0.simX || 0, py: s0.simY || 0 }; if (e.currentTarget && e.currentTarget.setPointerCapture) e.currentTarget.setPointerCapture(e.pointerId); this.setState({ simDrag: true }); },
@@ -519,88 +530,13 @@ WellPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
+      <div className="rv-pagina rv-rola-compacto" style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", height: "100vh", minHeight: "640px", display: "flex", flexDirection: "column" }}>
+        <div className="rv-janela rv-rola-compacto" style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", height: "100vh", minHeight: "640px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <BarraTitulo />
-          {" "}
-          <div style={{ flex: "1", minHeight: "0", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+          <Estrutura ativo="ficha">
             {" "}
-            <nav aria-label="Navegação" style={{ flex: "0 0 220px", background: "#F7F7F7", borderRight: "1px solid #EDEFF1", padding: "14px 10px 12px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2px" }}>
-              {" "}
-              <Link aria-label="Revantis, início" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "4px 8px 16px", textDecoration: "none", color: "#202020" }} to="/ranking">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 3h5v18h-5z" fill="#202020"></path>
-                  <path d="M11 13.2h4.6L21 21h-5.4z" fill="#202020"></path>
-                  <path d="M8.5 3h5a5.1 5.1 0 0 1 0 10.2h-5v-3.7h4.6a1.4 1.4 0 0 0 0-2.8H8.5z" fill="#C9202D"></path>
-                </svg>
-                <span style={{ fontSize: "20px", fontWeight: "800", letterSpacing: "-0.8px", lineHeight: "1" }}>
-                  {"revantis"}
-                  <span style={{ color: "#C9202D" }}>
-                    {"."}
-                  </span>
-                </span>
-              </Link>
-              {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
-                {"Fluxo"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/ranking">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 4h10M3 8h7M3 12h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ranking de poços"}
-                </span>
-                <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                  {"12"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", background: "#C9202D", color: "#FFFFFF", boxShadow: "0 2px 8px rgba(201,32,45,0.28)" }} aria-current="page" to="/pocos/POCO-B-036">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M8 2v12M5 14h6M6 5h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ficha do poço"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
-                  <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Acompanhamento"}
-                </span>
-                <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                  {"3"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/resultados">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Resultados"}
-                </span>
-              </Link>
-              {" "}
-            </nav>
-            {" "}
-            <main style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", height: "100%", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <main className="rv-main" style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", height: "100%", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
               {" "}
               <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 40px" }}>
                 {" "}
@@ -682,15 +618,15 @@ WellPage.prototype.template = function (v) {
               {v.tabHist ? (
                 <>
                   {" "}
-                  <section aria-label="Histórico e projeção" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
+                  <section className="rv-ficha-hist" aria-label="Histórico e projeção" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                     {" "}
                     <div style={{ fontSize: "12px", color: "#686B6E" }}>
                       {"Produção real contra a curva esperada, eventos do poço e, à direita, a intervenção simulada ("}{v.simName}{")."}
                     </div>
                     {" "}
-                    <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px", alignItems: "stretch" }}>
+                    <div className="rv-ficha-hist-linha" style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px", alignItems: "stretch" }}>
                       {" "}
-                      <div style={{ flex: "999 1 520px", minWidth: "0", minHeight: "0", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div className="rv-ficha-hist-cartao" style={{ flex: "999 1 520px", minWidth: "0", minHeight: "0", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
                         {" "}
                         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
                           {" "}
@@ -785,9 +721,9 @@ WellPage.prototype.template = function (v) {
                           </>
                         ) : null}
                         {" "}
-                        <div style={{ position: "relative", flex: "1", minHeight: "0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
+                        <div className="rv-ficha-hist-area" style={{ position: "relative", flex: "1", minHeight: "0", display: "flex", flexDirection: "column", justifyContent: "center" }}>
                           {" "}
-                          <div style={{ position: "relative", flex: "1 1 auto", minHeight: "200px", maxHeight: "420px" }}>
+                          <div className="rv-ficha-hist-plot" style={{ position: "relative", flex: "1 1 auto", minHeight: "200px", maxHeight: "420px" }}>
                             {" "}
                             <svg width="100%" height="100%" viewBox="0 0 640 200" preserveAspectRatio="none" role="img" aria-label={v.aria} style={{ display: "block", position: "absolute", inset: "0" }}>
                               {" "}
@@ -828,7 +764,7 @@ WellPage.prototype.template = function (v) {
                                                             <path d={v.crossPath} stroke="#3A3D40" strokeWidth="1" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                                                                                                                                                     </svg>
-                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.simTx) / 6.4).toFixed(2)}%`, top: `${(+(38) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: "#3A3D40" }}>
+                            <span className="rv-sim-rotulo" aria-hidden="true" style={{ "--rv-max": `${((640 - +(v.simTx)) / 6.4).toFixed(2)}%`, position: "absolute", left: `${(+(v.simTx) / 6.4).toFixed(2)}%`, top: `${(+(38) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: "#3A3D40" } as React.CSSProperties}>
                               {v.simTag}
                             </span>
                             <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblRealY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: v.accent }}>
@@ -860,21 +796,21 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             {(v.hcols || []).map((c: any, $index: number) => (
                               <Fragment key={$index}>
-                                <button onMouseEnter={c.hov} onFocus={c.hov} onMouseLeave={v.unhoverM} onBlur={v.unhoverM} aria-label={c.aria} style={{ position: "absolute", top: "12%", height: "83%", border: "0", padding: "0", background: "transparent", cursor: "default", left: c.left, width: c.width }}></button>
+                                <button data-camada="sobreposta" onMouseEnter={c.hov} onFocus={c.hov} onPointerDown={c.toque} onClick={c.tog} onMouseLeave={v.unhoverM} onBlur={v.unhoverM} aria-label={c.aria} style={{ position: "absolute", top: "12%", height: "83%", border: "0", padding: "0", background: "transparent", cursor: "default", left: c.left, width: c.width }}></button>
                               </Fragment>
                             ))}
                             {" "}
                             {(v.marks || []).map((m: any, $index: number) => (
                               <Fragment key={$index}>
                                 {" "}
-                                <button onMouseEnter={m.hov} onFocus={m.hov} onMouseLeave={v.unhover} onBlur={v.unhover} aria-label={m.aria} style={{ position: "absolute", top: "12%", height: "83%", border: "0", borderRadius: "0", padding: "0", cursor: "default", left: m.hitLeft, width: m.hitWidth, background: m.hl }}></button>
+                                <button data-camada="sobreposta" onMouseEnter={m.hov} onFocus={m.hov} onPointerDown={m.toque} onClick={m.tog} onMouseLeave={v.unhover} onBlur={v.unhover} aria-label={m.aria} style={{ position: "absolute", top: "12%", height: "83%", border: "0", borderRadius: "0", padding: "0", cursor: "default", left: m.hitLeft, width: m.hitWidth, background: m.hl }}></button>
                                 {" "}
                               </Fragment>
                             ))}
                             {" "}
                           </div>
                           {" "}
-                          <div aria-hidden="true" style={{ position: "relative", height: "18px", marginTop: "2px" }}>
+                          <div ref={this.props.medirGrafico} aria-hidden="true" style={{ position: "relative", height: "18px", marginTop: "2px" }}>
                             {" "}
                             {(v.xt || []).map((t: any, $index: number) => (
                               <Fragment key={$index}>
@@ -886,9 +822,9 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           {" "}
-                          <div role="group" aria-label="Eventos do histórico do poço" style={{ position: "relative", height: "24px", marginTop: "4px", borderTop: "1px dashed #E3E5E7" }}>
+                          <div className="rv-ficha-eventos" role="group" aria-label="Eventos do histórico do poço" style={{ position: "relative", height: "24px", marginTop: "4px", borderTop: "1px dashed #E3E5E7" }}>
                             {" "}
-                            <span aria-hidden="true" style={{ position: "absolute", left: "0", top: "7px", fontSize: "10px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.2px" }}>
+                            <span className="rv-ficha-eventos-rotulo" aria-hidden="true" style={{ position: "absolute", left: "0", top: "7px", fontSize: "10px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.2px" }}>
                               {"EVENTOS"}
                             </span>
                             {" "}
@@ -905,7 +841,7 @@ WellPage.prototype.template = function (v) {
                           {v.tipOn ? (
                             <>
                               {" "}
-                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "190px", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 6px 20px rgba(0,0,0,0.18)", padding: "10px 12px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.tip.pos) }}>
+                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "190px", maxWidth: "calc(100% - 40px)", background: "#FFFFFF", borderRadius: "10px", boxShadow: "0 6px 20px rgba(0,0,0,0.18)", padding: "10px 12px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.tip.pos) }}>
                                 {" "}
                                 <div style={{ fontSize: "13px", fontWeight: "600" }}>
                                   {v.tip.tipo}
@@ -953,7 +889,7 @@ WellPage.prototype.template = function (v) {
                           {v.mOn ? (
                             <>
                               {" "}
-                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "200px", background: "#FFFFFF", border: "1px solid #EDEFF1", borderRadius: "8px", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", padding: "12px 14px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.mt.pos) }}>
+                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "200px", maxWidth: "calc(100% - 46px)", background: "#FFFFFF", border: "1px solid #EDEFF1", borderRadius: "8px", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", padding: "12px 14px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.mt.pos) }}>
                                 {" "}
                                 <div style={{ fontSize: "12px", color: "#686B6E" }}>
                                   {v.mt.mes}
@@ -1007,7 +943,7 @@ WellPage.prototype.template = function (v) {
                         {" "}
                       </div>
                       {" "}
-                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E5E7", borderRadius: "14px", background: "#F7F7F7", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
+                      <aside className="rv-ficha-hist-aside" aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E5E7", borderRadius: "14px", background: "#F7F7F7", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
                         <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#686B6E" }}>
                           {"Evento selecionado"}<Selo id="calcEvento" />
                         </div>
@@ -1107,11 +1043,11 @@ WellPage.prototype.template = function (v) {
                     {" "}
                     <section aria-label="Simulador de intervenções" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                       {" "}
-                      <div style={{ position: "relative", flex: "1", minHeight: "560px" }}>
+                      <div className="rv-sim-palco" style={{ position: "relative", flex: "1", minHeight: "560px" }}>
                         {" "}
-                        <div style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "100%", border: "1px solid #E9EAEE", width: "100%", boxSizing: "border-box" }}>
+                        <div className="rv-sim-cena" style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "100%", border: "1px solid #E9EAEE", width: "100%", boxSizing: "border-box" }}>
                           {" "}
-                          <div style={{ position: "absolute", top: "14px", left: "14px", zIndex: "5", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "8px", width: "calc(100% - 355px)", justifyContent: "space-between" }}>
+                          <div className="rv-sim-topo" style={{ position: "absolute", top: "14px", left: "14px", zIndex: "5", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "8px", width: "calc(100% - 355px)", justifyContent: "space-between" }}>
                             {" "}
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px", boxSizing: "border-box", padding: "3px 3px 7px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)", width: "200px", height: "36px", position: "relative" }}>
                               {" "}
@@ -1127,7 +1063,7 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                               </div>
                               {" "}
-                              <span style={{ fontSize: "11px", color: "#686B6E", whiteSpace: "nowrap", padding: "0 7px", width: "210px", paddingLeft: "0px" }}>
+                              <span className="rv-sim-leitura" style={{ fontSize: "11px", color: "#686B6E", whiteSpace: "nowrap", padding: "0 7px", width: "210px", paddingLeft: "0px" }}>
                                 {v.scn.when}
                               </span>
                               {" "}
@@ -1135,7 +1071,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           {" "}
-                          <div style={{ position: "absolute", zIndex: "6", top: "14px", right: "348px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
+                          <div className="rv-sim-zoom" style={{ position: "absolute", zIndex: "6", top: "14px", right: "348px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
                             <button onClick={v.simReset} aria-label="Centralizar a cena" title="Centralizar" style={{ width: "32px", height: "32px", borderRadius: "50%", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"></path>
@@ -1169,9 +1105,9 @@ WellPage.prototype.template = function (v) {
                           </div>
                           {" "}
                           <ChatIA ctx={"poco"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={v.pNome} style={"font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", sans-serif; font-weight: 400; font-style: normal; line-height: normal; letter-spacing: normal; color: rgb(0, 0, 0); text-align: start; text-transform: none; white-space: normal"} />
-                          <div onPointerDown={v.simDown} onPointerMove={v.simMove} onPointerUp={v.simUp} onPointerLeave={v.simUp} onWheel={v.simWheel} onDoubleClick={v.simReset} title="Arraste para mover · role para aproximar · dois cliques para centralizar" style={{ position: "absolute", inset: "0", containerType: "size", overflow: "hidden", cursor: v.simCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}>
+                          <div className="rv-sim-arrasto" onPointerDown={v.simDown} onPointerMove={v.simMove} onPointerUp={v.simUp} onPointerLeave={v.simUp} onWheel={v.simWheel} onDoubleClick={v.simReset} title="Arraste para mover · role para aproximar · dois cliques para centralizar" style={{ position: "absolute", inset: "0", containerType: "size", overflow: "hidden", cursor: v.simCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}>
                             {" "}
-                            <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
+                            <div className="rv-sim-modelo" style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
                               <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} destacar={v.scn.destEq} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
                               {" "}
@@ -1327,7 +1263,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           {" "}
-                          <div style={{ position: "absolute", left: "14px", bottom: "14px", zIndex: "5", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px", maxWidth: "calc(100% - 380px)", pointerEvents: "none" }}>
+                          <div className="rv-sim-leituras" style={{ position: "absolute", left: "14px", bottom: "14px", zIndex: "5", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px", maxWidth: "calc(100% - 380px)", pointerEvents: "none" }}>
                             {" "}
                             {v.scn.comp ? (
                               <figure className="fade" key={v.scn.comp.nome + v.scn.tip.label} aria-label={"Componente: " + v.scn.comp.nome} style={{ margin: "0", width: "clamp(170px, 15vw, 230px)", padding: "8px 8px 6px", boxSizing: "border-box", borderRadius: "12px", background: "rgba(255,255,255,0.92)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", display: "flex", flexDirection: "column", gap: "4px" }}>
@@ -1422,7 +1358,7 @@ WellPage.prototype.template = function (v) {
                           {" "}
                         </div>
                         {" "}
-                        <div style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", overflowX: "hidden" }}>
+                        <div className="rv-sim-decisao" style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", overflowX: "hidden" }}>
                           {" "}
                           <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", boxSizing: "border-box", padding: "3px 3px 3px 12px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)" }}>
                             {" "}
@@ -1672,7 +1608,7 @@ WellPage.prototype.template = function (v) {
                             </div>
                             {" "}
                           </div>
-                          <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", gap: "10px", alignItems: "normal", width: "318px", height: "33px", justifyContent: "center" }}>
+                          <div className="rv-sim-acoes" data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", gap: "10px", alignItems: "normal", width: "318px", height: "33px", justifyContent: "center" }}>
                             <Link title="Voltar à fila sem abrir intervenção" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #C7C9CB", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#C9202D", width: "82px", textDecoration: "none" }} to="/ranking">
                               {"Dispensar"}
                             </Link>
@@ -1777,7 +1713,7 @@ WellPage.prototype.template = function (v) {
               {" "}
             </main>
             {" "}
-          </div>
+          </Estrutura>
           {" "}
         </div>
         {" "}
@@ -1800,6 +1736,8 @@ function Aviso({ children, cor = '#686B6E' }) {
 
 function FichaReal({ nome, rk }) {
   const f = useFichaANP(nome);
+  const largura = useLargura();
+  const [medirGrafico, larguraGrafico] = useLarguraDe<HTMLDivElement>();
   const linha = rk.linhas.find((l) => l.name === nome);
   const pos = linha ? linha.pos : null;
   const serie = f.serie.data;
@@ -1819,7 +1757,7 @@ function FichaReal({ nome, rk }) {
     );
   }
   const origem = origemANP({ temDado: true, atualizadoEm: f.atualizadoEm, atualizando: f.atualizando, falhou: f.falhou });
-  return <WellPage key={nome} poco={real.poco} real={real} origem={origem} />;
+  return <WellPage key={nome} poco={real.poco} real={real} origem={origem} largura={largura} medirGrafico={medirGrafico} larguraGrafico={larguraGrafico} />;
 }
 
 /** Ficha real da ANP. Endereços dos poços de exemplo levam ao último poço real aberto ou ao 1º da fila. */

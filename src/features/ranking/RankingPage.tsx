@@ -5,7 +5,8 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
 import { Selo } from '../../app/Selo';
-import { BarraTitulo } from '../../app/BarraTitulo';
+import { Estrutura } from '../../app/Estrutura';
+import { PONTOS } from '../../app/largura';
 import { slugPoco } from '../../data/pocos';
 import { DCLogic, s_ } from '../../app/dc';
 import { mesCurto, nf, useOperadora } from '../../data/anp';
@@ -79,7 +80,10 @@ class RankingPage extends DCLogic {
         expanded: isSel ? 'true' : 'false',
         rowBg: isSel ? 'rgba(44,44,46,0.09)' : isHover ? 'rgba(44,44,46,0.045)' : (j % 2 ? '#F7F7F7' : '#FFFFFF'),
         sparkColor: r.conf === 'Baixa' ? '#686B6E' : accent,
-        pick: () => this.setState({ picked: r.idx, ...centerOn(r.name) }),
+        // empilhado (< 1024), a triagem fica abaixo da fila: a página rola até ela
+        pick: () => this.setState({ picked: r.idx, ...centerOn(r.name) }, () => {
+          if (window.matchMedia('(max-width: ' + (PONTOS.tablet - 0.02) + 'px)').matches) document.querySelector('.rv-rank-triagem')?.scrollIntoView({ block: 'start' });
+        }),
         enter: enterWell(r.idx),
         leave: leaveWell
       };
@@ -482,94 +486,17 @@ RankingPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ height: "100vh", background: "#FFFFFF", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+      <div className="rv-pagina" style={{ height: "100vh", background: "#FFFFFF", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
         {" "}
         <ChatIA ctx={"fila"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={v.chatWell} />
         {" "}
-        <div style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
+        <div className="rv-janela" style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <BarraTitulo />
-          {" "}
-          <div style={{ flex: "1", minHeight: "0", display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+          <Estrutura ativo="ranking">
             {" "}
-            <nav aria-label="Navegação" style={{ flex: "0 0 220px", background: "#F7F7F7", borderRight: "1px solid #EDEFF1", padding: "14px 10px 12px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2px" }}>
+            <main className="rv-main" style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", display: "flex", flexDirection: "column", gap: "14px", padding: "20px 24px 24px", boxSizing: "border-box", background: "#FFFFFF" }}>
               {" "}
-              <Link aria-label="Revantis, início" style={{ display: "flex", alignItems: "center", gap: "8px", padding: "4px 8px 16px", textDecoration: "none", color: "#202020" }} to="/ranking">
-                <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M3.5 3h5v18h-5z" fill="#202020"></path>
-                  <path d="M11 13.2h4.6L21 21h-5.4z" fill="#202020"></path>
-                  <path d="M8.5 3h5a5.1 5.1 0 0 1 0 10.2h-5v-3.7h4.6a1.4 1.4 0 0 0 0-2.8H8.5z" fill="#C9202D"></path>
-                </svg>
-                <span style={{ fontSize: "20px", fontWeight: "800", letterSpacing: "-0.8px", lineHeight: "1" }}>
-                  {"revantis"}
-                  <span style={{ color: "#C9202D" }}>
-                    {"."}
-                  </span>
-                </span>
-              </Link>
-              {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
-                {"Fluxo"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", background: "#C9202D", color: "#FFFFFF", boxShadow: "0 2px 8px rgba(201,32,45,0.28)" }} aria-current="page" to="/ranking">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 4h10M3 8h7M3 12h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ranking de poços"}
-                </span>
-                <span style={{ fontSize: "11px", background: "rgba(255,255,255,0.25)", borderRadius: "999px", padding: "0 6px" }}>
-                  {"12"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/pocos/POCO-B-036">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M8 2v12M5 14h6M6 5h4"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Ficha do poço"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
-                  <path d="M2.5 6.5h11M5.5 2v3M10.5 2v3"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Acompanhamento"}
-                </span>
-                <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                  {"3"}
-                </span>
-              </Link>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/resultados">
-                {" "}
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
-                </svg>
-                {" "}
-                <span style={{ flex: "1" }}>
-                  {"Resultados"}
-                </span>
-              </Link>
-              {" "}
-              <div style={{ flex: "1", minHeight: "24px" }}></div>
-              {" "}
-            </nav>
-            {" "}
-            <main style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", display: "flex", flexDirection: "column", gap: "14px", padding: "20px 24px 24px", boxSizing: "border-box", background: "#FFFFFF" }}>
-              {" "}
-              <header style={{ display: "flex", alignItems: "center", gap: "12px", flex: "0 0 auto", minHeight: "32px" }}>
+              <header className="rv-rank-topo" style={{ display: "flex", alignItems: "center", gap: "12px", flex: "0 0 auto", minHeight: "32px" }}>
                 {" "}
                 <h1 style={{ margin: "0", fontSize: "26px", fontWeight: "700", letterSpacing: "-0.3px", flex: "1 1 auto", minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {"Ranking de Poços"}
@@ -579,7 +506,7 @@ RankingPage.prototype.template = function (v) {
                   </span>
                 </h1>
                 {" "}
-                <div role="group" aria-label="Filtrar por campo" style={{ display: "flex", alignItems: "center", gap: "2px", flex: "0 0 auto", background: "#EDEFF1", borderRadius: "8px", padding: "2px" }}>
+                <div className="rv-rank-campos" role="group" aria-label="Filtrar por campo" style={{ display: "flex", alignItems: "center", gap: "2px", flex: "0 0 auto", background: "#EDEFF1", borderRadius: "8px", padding: "2px" }}>
                   {" "}
                   {(v.fieldTabs || []).map((t: any, $index: number) => (
                     <Fragment key={$index}>
@@ -593,7 +520,7 @@ RankingPage.prototype.template = function (v) {
                   {" "}
                 </div>
                 {" "}
-                <label style={{ display: "flex", alignItems: "center", gap: "6px", flex: "0 0 auto", width: "220px", height: "28px", boxSizing: "border-box", padding: "0 10px", background: "#FFFFFF", border: "1px solid #C7C9CB", borderRadius: "8px" }}>
+                <label className="rv-rank-busca" style={{ display: "flex", alignItems: "center", gap: "6px", flex: "0 0 auto", width: "220px", height: "28px", boxSizing: "border-box", padding: "0 10px", background: "#FFFFFF", border: "1px solid #C7C9CB", borderRadius: "8px" }}>
                   {" "}
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#686B6E" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="7" cy="7" r="4.5"></circle>
@@ -606,15 +533,15 @@ RankingPage.prototype.template = function (v) {
                 {" "}
               </header>
               {" "}
-              <section aria-label="Mapa e fila" style={{ position: "relative", flex: "1", minHeight: "0", borderRadius: "14px", overflow: "hidden", border: "1px solid #E9EAEE", background: "#EEF0F3" }}>
+              <section className="rv-rank-secao" aria-label="Mapa e fila" style={{ position: "relative", flex: "1", minHeight: "0", borderRadius: "14px", overflow: "hidden", border: "1px solid #E9EAEE", background: "#EEF0F3" }}>
                 {" "}
-                <div style={{ position: "absolute", inset: "0", overflow: "hidden", background: "#EEF0F3", zIndex: "0", containerType: "size" }}>
+                <div className="rv-rank-mapa-caixa" style={{ position: "absolute", inset: "0", overflow: "hidden", background: "#EEF0F3", zIndex: "0", containerType: "size" }}>
                   {" "}
                   <h2 style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)", margin: "0" }}>
                     {"Mapa dos poços da fila"}
                   </h2>
                   {" "}
-                  <div onPointerDown={v.onPanStart} onPointerMove={v.onPanMove} onPointerUp={v.onPanEnd} onPointerLeave={v.onPanEnd} onWheel={v.onWheel} style={{ position: "absolute", left: "calc(50% - 179px)", top: "calc(31% + 14px)", transform: "translate(-50%,-50%)", width: "min(calc(100cqw - 420px), calc(66cqh * 2.0675))", aspectRatio: "980/474", background: "transparent", overflow: "visible", zIndex: "1", isolation: "isolate", cursor: v.mapCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}>
+                  <div className="rv-rank-mapa" data-camada="sobreposta" onPointerDown={v.onPanStart} onPointerMove={v.onPanMove} onPointerUp={v.onPanEnd} onPointerLeave={v.onPanEnd} onWheel={v.onWheel} style={{ position: "absolute", left: "calc(50% - 179px)", top: "calc(31% + 14px)", transform: "translate(-50%,-50%)", width: "min(calc(100cqw - 420px), calc(66cqh * 2.0675))", aspectRatio: "980/474", background: "transparent", overflow: "visible", zIndex: "1", isolation: "isolate", cursor: v.mapCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none" }}>
                     {" "}
                     <svg viewBox="0 0 980 474" style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", overflow: "visible" }} aria-hidden="true">
                       {" "}
@@ -748,7 +675,7 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div aria-label="Legenda e filtro do mapa" onPointerDown={v.stop} style={{ position: "absolute", top: "14px", left: "14px", zIndex: "150", display: "flex", flexWrap: "nowrap", alignItems: "center", gap: "2px", padding: "3px", borderRadius: "999px", background: "rgba(255,255,255,0.88)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.07)", fontSize: "11px", color: "#3A3D40", whiteSpace: "nowrap" }}>
+                  <div className="rv-rank-legenda" aria-label="Legenda e filtro do mapa" onPointerDown={v.stop} style={{ position: "absolute", top: "14px", left: "14px", zIndex: "150", display: "flex", flexWrap: "nowrap", alignItems: "center", gap: "2px", padding: "3px", borderRadius: "999px", background: "rgba(255,255,255,0.88)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.07)", fontSize: "11px", color: "#3A3D40", whiteSpace: "nowrap" }}>
                     {" "}
                     {(v.lgStatus || []).map((g: any, $index: number) => (
                       <Fragment key={$index}>
@@ -785,7 +712,7 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div onPointerDown={v.stop} style={{ position: "absolute", zIndex: "150", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", right: "358px", top: "14px" }}>
+                  <div className="rv-rank-zoom" onPointerDown={v.stop} style={{ position: "absolute", zIndex: "150", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px", right: "358px", top: "14px" }}>
                     {" "}
                     <button onClick={v.zoomReset} aria-label="Bússola: voltar ao mapa inteiro" title="Ver o mapa inteiro" style={{ width: "32px", height: "32px", borderRadius: "50%", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.8)", backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0", position: "relative" }}>
                       {" "}
@@ -818,13 +745,13 @@ RankingPage.prototype.template = function (v) {
                   {" "}
                 </div>
                 {" "}
-                <div style={{ position: "absolute", left: "14px", bottom: "14px", width: "calc(100% - 372px)", height: "38%", minHeight: "180px", zIndex: "20", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", overflow: "hidden", display: "flex", flexDirection: "column", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)" }}>
+                <div className="rv-rank-fila" style={{ position: "absolute", left: "14px", bottom: "14px", width: "calc(100% - 372px)", height: "38%", minHeight: "180px", zIndex: "20", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", overflow: "hidden", display: "flex", flexDirection: "column", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)" }}>
                   {" "}
-                  <div ref={v.setListEl} onScroll={v.onListScroll} style={{ flex: "1", minHeight: "0", overflow: "auto" }}>
+                  <div className="rv-rank-fila-rolagem" ref={v.setListEl} onScroll={v.onListScroll} style={{ flex: "1", minHeight: "0", overflow: "auto" }}>
                     {" "}
-                    <div style={{ minWidth: "760px" }}>
+                    <div className="rv-rank-fila-larga" style={{ minWidth: "760px" }}>
                       {" "}
-                      <div style={{ position: "sticky", top: "0", zIndex: "2", display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", padding: "6px 12px", fontSize: "11px", fontWeight: "600", color: "#686B6E", borderBottom: "1px solid #E3E5E7", background: "#FAFAFB", height: "18px" }}>
+                      <div className="rv-rank-fila-cab" style={{ position: "sticky", top: "0", zIndex: "2", display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", padding: "6px 12px", fontSize: "11px", fontWeight: "600", color: "#686B6E", borderBottom: "1px solid #E3E5E7", background: "#FAFAFB", height: "18px" }}>
                         {" "}
                         <span>
                           {"#"}
@@ -854,7 +781,7 @@ RankingPage.prototype.template = function (v) {
                       {(v.rows || []).map((r: any, $index: number) => (
                         <Fragment key={$index}>
                           {" "}
-                          <button onClick={r.pick} onMouseEnter={r.enter} onMouseLeave={r.leave} aria-pressed={r.expanded} style={{ display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", alignItems: "center", width: "100%", textAlign: "left", border: "0", padding: "4px 12px", fontSize: "13px", color: "#202020", background: r.rowBg, cursor: "pointer", height: "48px" }}>
+                          <button className="rv-rank-linha" onClick={r.pick} onMouseEnter={r.enter} onMouseLeave={r.leave} aria-pressed={r.expanded} style={{ display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", alignItems: "center", width: "100%", textAlign: "left", border: "0", padding: "4px 12px", fontSize: "13px", color: "#202020", background: r.rowBg, cursor: "pointer", height: "48px" }}>
                             {" "}
                             <span style={{ width: "22px", height: "22px", borderRadius: "50%", boxSizing: "border-box", border: "0", background: r.dotFill, color: r.dotNum, fontSize: "11px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center" }}>
                               {r.rank}
@@ -917,7 +844,7 @@ RankingPage.prototype.template = function (v) {
                   {v.moreBelow ? (
                     <>
                       {" "}
-                      <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "72px", background: "linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.92) 60%, #FFFFFF)", pointerEvents: "none", display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: "8px", boxSizing: "border-box", zIndex: "3" }}>
+                      <div className="rv-rank-mais" data-camada="sobreposta" style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "72px", background: "linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.92) 60%, #FFFFFF)", pointerEvents: "none", display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: "8px", boxSizing: "border-box", zIndex: "3" }}>
                         {" "}
                         <button onClick={v.scrollMore} style={{ pointerEvents: "auto", display: "flex", alignItems: "center", gap: "6px", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: "999px", padding: "4px 12px", fontSize: "12px", fontWeight: "500", color: "#202020", boxShadow: "0 1px 4px rgba(0,0,0,0.12)", cursor: "pointer" }}>
                           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -933,7 +860,7 @@ RankingPage.prototype.template = function (v) {
                   {" "}
                 </div>
                 {" "}
-                <aside aria-label="Resumo de triagem do poço" style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "330px", zIndex: "20", overflow: "hidden", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", background: "rgba(251,251,252,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+                <aside className="rv-rank-triagem" aria-label="Resumo de triagem do poço" style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "330px", zIndex: "20", overflow: "hidden", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", background: "rgba(251,251,252,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
                   {" "}
                   <div aria-label="Urgência" style={{ padding: "16px 18px 14px", borderBottom: "1px solid #EDEFF1", display: "flex", flexDirection: "row", gap: "8px", flex: "0 0 auto" }}>
                     {" "}
@@ -959,7 +886,7 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div style={{ flex: "1", minHeight: "0", overflowY: "auto", padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: "20px" }}>
+                  <div className="rv-rank-triagem-corpo" style={{ flex: "1", minHeight: "0", overflowY: "auto", padding: "18px 18px 16px", display: "flex", flexDirection: "column", gap: "20px" }}>
                     {" "}
                     <div aria-label="Impacto" style={{ display: "flex", alignItems: "flex-end", justifyContent: "space-between", gap: "12px" }}>
                       {" "}
@@ -1072,7 +999,7 @@ RankingPage.prototype.template = function (v) {
               {" "}
             </main>
             {" "}
-          </div>
+          </Estrutura>
           {" "}
         </div>
         {" "}

@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><style>body{margin:0;font:13px sans-serif}</style></head>
+<body style="width:400px">
+  <!-- rolagem-horizontal + fora-da-tela: faixa mais larga que a janela -->
+  <div style="width:700px;white-space:nowrap">Esta linha é bem mais comprida e passa da borda direita da janela de 400 px sem quebrar</div>
+  <!-- texto-cortado: caixa estreita que corta sem reticências -->
+  <div style="width:80px;overflow:hidden;white-space:nowrap"><span>Texto comprido cortado no meio</span></div>
+  <!-- texto-cortado: flex com text-overflow não desenha reticências -->
+  <div id="flex" style="display:flex;width:80px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis">Barra com texto longo</div>
+  <!-- sobreposicao: dois rótulos no mesmo lugar -->
+  <div style="position:relative;height:30px">
+    <span style="position:absolute;left:0;top:0">Primeiro rótulo</span>
+    <span style="position:absolute;left:10px;top:2px">Segundo rótulo</span>
+  </div>
+  <!-- texto-ilegivel: svg que encolhe o texto -->
+  <svg viewBox="0 0 760 100" width="200" height="30"><text x="0" y="40" font-size="12">miúdo</text></svg>
+</body></html>

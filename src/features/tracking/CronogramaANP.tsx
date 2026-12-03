@@ -1,3 +1,4 @@
+import { useState } from 'react';
 import { dataCurta, useCronogramaSondas, useOperadora } from '../../data/anp';
 import { origemANP } from '../../data/anpCache';
 
@@ -26,6 +27,11 @@ export default function CronogramaANP() {
   const linhas = c?.linhas || [];
   const cols = '150px repeat(' + n + ',minmax(0,1fr))';
   const origem = origemANP({ temDado: !!c, atualizadoEm: q.dataUpdatedAt, atualizando: q.isFetching, falhou: q.isError });
+  // barra tocada: as datas aparecem no cabeçalho (o title só funciona com mouse)
+  const [aberta, setAberta] = useState<string | null>(null);
+  const detalhe = (b: { poco: string; objetivo: string; dataIni: string; dataFim: string; dias: number }) =>
+    b.poco + ' · ' + b.objetivo + ' · ' + dataCurta(b.dataIni) + ' a ' + dataCurta(b.dataFim) + ' · ' + b.dias + (b.dias === 1 ? ' dia' : ' dias');
+  const barraAberta = aberta ? linhas.flatMap((l, r) => l.barras.map((b, k) => ({ id: r + '-' + k, b }))).find((x) => x.id === aberta)?.b : undefined;
 
   return (
     <section aria-label="Calendário das sondas" style={{ flex: '0 0 auto', border: '1px solid #E3E5E7', borderRadius: '14px', overflow: 'hidden', background: '#FFFFFF' }}>
@@ -38,9 +44,16 @@ export default function CronogramaANP() {
             {origem.txt + (c?.ate ? ' · até ' + dataCurta(c.ate) : '')}
           </span>
         </span>
-        <span style={{ fontSize: '11px', color: STEEL }}>
-          {'Passe o mouse na barra para ver datas'}
-        </span>
+        {barraAberta ? (
+          <span role="status" style={{ fontSize: '11px', color: CARBON, fontWeight: 600 }}>
+            {detalhe(barraAberta)}
+          </span>
+        ) : (
+          <span style={{ fontSize: '11px', color: STEEL }}>
+            <span className="rv-dica-mouse">{'Passe o mouse na barra para ver datas'}</span>
+            <span className="rv-dica-toque">{'Toque na barra para ver as datas'}</span>
+          </span>
+        )}
       </div>
       <div style={{ overflowX: 'auto' }}>
         <div style={{ minWidth: '860px' }}>
@@ -91,10 +104,18 @@ export default function CronogramaANP() {
                   <div
                     key={'b' + r + '-' + k}
                     className="bar"
-                    title={b.poco + ' · ' + b.objetivo + ' · ' + dataCurta(b.dataIni) + ' a ' + dataCurta(b.dataFim) + ' · ' + b.dias + (b.dias === 1 ? ' dia' : ' dias')}
-                    style={{ gridColumn: b.ini + 2 + ' / span ' + (b.fim - b.ini + 1), gridRow: String(r + 1), position: 'relative', ...corBarra(k) }}
+                    role="button"
+                    tabIndex={0}
+                    aria-pressed={aberta === r + '-' + k}
+                    title={detalhe(b)}
+                    onClick={() => setAberta(aberta === r + '-' + k ? null : r + '-' + k)}
+                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setAberta(aberta === r + '-' + k ? null : r + '-' + k); } }}
+                    style={{ gridColumn: b.ini + 2 + ' / span ' + (b.fim - b.ini + 1), gridRow: String(r + 1), position: 'relative', cursor: 'pointer', ...corBarra(k) }}
                   >
-                    {b.fim - b.ini >= 2 ? b.poco + ' · ' + b.objetivo.toLowerCase() : b.poco}
+                    {/* o texto fica num span: em flex, text-overflow não desenha as reticências */}
+                    <span style={{ minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                      {b.fim - b.ini >= 2 ? b.poco + ' · ' + b.objetivo.toLowerCase() : b.poco}
+                    </span>
                   </div>
                 )),
               ])}

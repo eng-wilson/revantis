@@ -265,6 +265,22 @@ export function Selo({ id }: { id: SeloId }) {
   const abrir = () => { setLugar(null); setAberto(true); };
   const fechar = () => setAberto(false);
 
+  // No toque, o foco abre o balão antes do clique: guarda se ele já estava aberto quando o
+  // dedo encostou, para o segundo toque fechar. Com mouse, o hover já abriu e o clique não fecha.
+  const abertoNoToque = useRef<boolean | null>(null);
+
+  // Toque fora do selo e do balão fecha (no celular nem sempre há blur).
+  useEffect(() => {
+    if (!aberto) return;
+    const fora = (e: PointerEvent) => {
+      const alvo = e.target as Node;
+      if (ref.current?.contains(alvo) || popRef.current?.contains(alvo)) return;
+      setAberto(false);
+    };
+    document.addEventListener('pointerdown', fora);
+    return () => document.removeEventListener('pointerdown', fora);
+  }, [aberto]);
+
   return (
     <span
       ref={ref}
@@ -275,11 +291,14 @@ export function Selo({ id }: { id: SeloId }) {
       onMouseLeave={fechar}
       onFocus={abrir}
       onBlur={fechar}
+      onPointerDown={(e) => { abertoNoToque.current = e.pointerType === 'mouse' ? null : aberto; }}
       onClick={(e) => {
-        // Dentro de botões e linhas clicáveis, o toque no selo só abre o balão.
+        // Dentro de botões e linhas clicáveis, o toque no selo não aciona o que está em volta.
         e.stopPropagation();
         e.preventDefault();
-        if (!aberto) abrir();
+        if (abertoNoToque.current) fechar();
+        else if (!aberto) abrir();
+        abertoNoToque.current = null;
       }}
     >
       <span className={'rv-tg rv-tg-' + d.tipo}>

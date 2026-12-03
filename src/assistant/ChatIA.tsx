@@ -152,7 +152,7 @@ ChatIA.prototype.template = function (v) {
         {v.showLauncher ? (
           <>
             {" "}
-            <button onClick={v.openChat} aria-label="Abrir o assistente" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", display: "flex", alignItems: "center", gap: "8px", border: "0", borderRadius: "999px", padding: "9px 16px 9px 12px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", outline: "1px solid rgba(0,0,0,0.08)", color: "#202020", fontFamily: "inherit", fontSize: "13px", fontWeight: "600", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
+            <button className="rv-chat-botao" onClick={v.openChat} aria-label="Abrir o assistente" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", display: "flex", alignItems: "center", gap: "8px", border: "0", borderRadius: "999px", padding: "9px 16px 9px 12px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", outline: "1px solid rgba(0,0,0,0.08)", color: "#202020", fontFamily: "inherit", fontSize: "13px", fontWeight: "600", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
               {" "}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="#6255B8" aria-hidden="true">
                 <path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"></path>
@@ -167,7 +167,7 @@ ChatIA.prototype.template = function (v) {
         {v.showPanel ? (
           <>
             {" "}
-            <section aria-label="Assistente Revantis" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", width: "380px", height: v.panelH, maxHeight: "calc(100vh - 48px)", display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.12)", borderRadius: "14px", boxShadow: "0 24px 60px rgba(0,0,0,0.22)", overflow: "hidden" }}>
+            <section className="rv-chat-painel" aria-label="Assistente Revantis" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", width: "380px", height: v.panelH, maxHeight: "calc(100vh - 48px)", display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.12)", borderRadius: "14px", boxShadow: "0 24px 60px rgba(0,0,0,0.22)", overflow: "hidden" }}>
               {" "}
               <header style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 12px 12px 14px", borderBottom: "1px solid #EDEFF1" }}>
                 {" "}

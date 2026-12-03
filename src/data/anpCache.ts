@@ -11,9 +11,9 @@ import copia from './anp-copia.json';
 interface Item { k: QueryKey; d: unknown; t: number }
 interface Copia { v: number; geradoEm: string | null; itens: Item[] }
 
-const VERSAO = 1;
+const VERSAO = 4; // 4: Resultados com a curva antes da sonda (serie?ref=) e contagens exatas no resumo
 const CHAVE = 'rv-anp-cache';
-const GUARDAR = new Set(['cronograma', 'intervencoes-base', 'producao-poco', 'resumo']);
+const GUARDAR = new Set(['cronograma', 'intervencoes-base', 'producao-poco', 'resumo', 'ranking-curvas', 'serie-poco']);
 
 /** Momento em que o app abriu: dado mais antigo que isso veio de uma cópia guardada. */
 export const INICIO_SESSAO = Date.now();

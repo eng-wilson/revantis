@@ -10,12 +10,14 @@ import { resolve } from 'node:path';
 import { QueryClient } from '@tanstack/react-query';
 import { carregarTudoANP } from '../src/data/anp';
 import { exportarCopia } from '../src/data/anpCache';
+import { carregarRankingANP } from '../src/data/anpRanking';
 
 const ops = process.argv.slice(2).length ? process.argv.slice(2) : ['3R POTIGUAR'];
 const qc = new QueryClient({ defaultOptions: { queries: { retry: 2 } } });
 for (const op of ops) {
   const t = Date.now();
   await carregarTudoANP(qc, op);
+  await carregarRankingANP(qc, op);
   console.log(`${op}: ok em ${Math.round((Date.now() - t) / 1000)} s`);
 }
 const copia = exportarCopia(qc);

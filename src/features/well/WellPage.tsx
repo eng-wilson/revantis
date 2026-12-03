@@ -706,7 +706,7 @@ WellPage.prototype.template = function (v) {
                           </>
                         ) : null}
                         {" "}
-                        <div style={{ position: "relative" }}>
+                        <div style={{ position: "relative", maxWidth: "960px", margin: "0 auto" }}>
                           {" "}
                           <div style={{ position: "relative" }}>
                             {" "}
@@ -1031,9 +1031,9 @@ WellPage.prototype.template = function (v) {
                       {" "}
                       <div style={{ position: "relative", height: "657px" }}>
                         {" "}
-                        <div style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "631px", minHeight: "440px", border: "1px solid #E9EAEE", width: "1112px" }}>
+                        <div style={{ position: "relative", borderRadius: "14px", overflow: "hidden", background: "#F5F6F8", height: "631px", minHeight: "440px", border: "1px solid #E9EAEE", width: "100%" }}>
                           {" "}
-                          <div style={{ position: "absolute", top: "14px", left: "14px", zIndex: "5", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "8px", width: "757px", justifyContent: "space-between" }}>
+                          <div style={{ position: "absolute", top: "14px", left: "14px", zIndex: "5", display: "flex", flexWrap: "wrap", alignItems: "flex-start", gap: "8px", width: "calc(100% - 355px)", justifyContent: "space-between" }}>
                             {" "}
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px", boxSizing: "border-box", padding: "3px 3px 7px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)", width: "200px", height: "36px", position: "relative" }}>
                               {" "}
@@ -1092,7 +1092,7 @@ WellPage.prototype.template = function (v) {
                           <ChatIA ctx={"poco"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={"POÇO-B-036"} style={"font-size: 16px; font-family: -apple-system, BlinkMacSystemFont, \"SF Pro Text\", Inter, \"Helvetica Neue\", sans-serif; font-weight: 400; font-style: normal; line-height: normal; letter-spacing: normal; color: rgb(0, 0, 0); text-align: start; text-transform: none; white-space: normal"} />
                           <div onPointerDown={v.simDown} onPointerMove={v.simMove} onPointerUp={v.simUp} onPointerLeave={v.simUp} onWheel={v.simWheel} onDoubleClick={v.simReset} title="Arraste para mover · role para aproximar · dois cliques para centralizar" style={{ position: "absolute", inset: "0", containerType: "size", overflow: "hidden", cursor: v.simCursor, touchAction: "none", userSelect: "none", WebkitUserSelect: "none", height: "632px" }}>
                             {" "}
-                            <div style={{ position: "absolute", left: "548px", top: "310px", width: "1103px", aspectRatio: "1.6", transform: v.simTf, height: "690px" }}>
+                            <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "310px", width: "1103px", aspectRatio: "1.6", transform: v.simTf, height: "690px" }}>
                               {" "}
                               <img src="/blob/50c5f38870b7904d277234e3d7f3c62e.webp" alt={v.scn.aria} draggable="false" style={{ display: v.scn.dH, width: "100%", height: "auto", pointerEvents: "none" }} />
                               {" "}
@@ -1275,7 +1275,7 @@ WellPage.prototype.template = function (v) {
                               {" "}
                             </div>
                             {" "}
-                            <div role="group" aria-label="Leituras do poço" style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", gap: "6px", padding: "6px", borderRadius: "12px", background: "rgba(255,255,255,0.82)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 6px 20px rgba(0,0,0,0.08)", width: "775px" }}>
+                            <div role="group" aria-label="Leituras do poço" style={{ pointerEvents: "auto", display: "flex", flexWrap: "wrap", gap: "6px", padding: "6px", borderRadius: "12px", background: "rgba(255,255,255,0.82)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 6px 20px rgba(0,0,0,0.08)", alignItems: "center" }}>
                               {" "}
                               {(v.scn.marks || []).map((m: any, $index: number) => (
                                 <Fragment key={$index}>
@@ -1288,6 +1288,7 @@ WellPage.prototype.template = function (v) {
                                   </button>
                                 </Fragment>
                               ))}
+                              <Selo id="simScada" />
                               {" "}
                             </div>
                             {" "}
@@ -1338,7 +1339,7 @@ WellPage.prototype.template = function (v) {
                           {" "}
                         </div>
                         {" "}
-                        <div style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", height: "562px" }}>
+                        <div style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "320px", zIndex: "6", display: "flex", flexDirection: "column", gap: "10px", overflowY: "auto", overflowX: "hidden", height: "562px" }}>
                           {" "}
                           <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", boxSizing: "border-box", padding: "3px 3px 3px 12px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)" }}>
                             {" "}
@@ -1356,7 +1357,7 @@ WellPage.prototype.template = function (v) {
                                 </Fragment>
                               ))}
                               {" "}
-                            </div><Selo id="simScada" />
+                            </div>
                             {" "}
                           </div>
                           <div style={{ border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", overflow: "hidden", background: "rgba(255,255,255,0.86)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 8px 24px rgba(0,0,0,0.08)", flex: "0 0 auto" }}>

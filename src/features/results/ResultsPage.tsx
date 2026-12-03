@@ -857,7 +857,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-B-112 em bbl por dia: real contra se nada fosse feito; ganho de 3,5 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-112 em bbl por dia: real contra se nada fosse feito; ganho de 3,5 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -912,7 +912,7 @@ ResultsPage.prototype.template = function (v) {
                                 {"Corte de água (%)"}
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 160" role="img" aria-label="Corte de água do POÇO-B-112: de 73% para 66%, meta de cair 5 pontos">
+                              <svg width="100%" viewBox="0 0 680 160" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Corte de água do POÇO-B-112: de 73% para 66%, meta de cair 5 pontos">
                                 {" "}
                                 <path d="M40 30H540M40 150H540" stroke="#F0F0F2"></path>
                                 <text x="14" y="34" fontSize="12" fill="#8E8E93">
@@ -949,7 +949,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-B-112 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-B-112 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="36.3" width="12" height="73.7" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="31.7" width="12" height="78.3" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="39.2" width="12" height="70.8" rx="1" fill="#E5E5EA"></rect>
@@ -1109,7 +1109,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-C-077 em bbl por dia: real contra se nada fosse feito; ganho de 0,0 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-C-077 em bbl por dia: real contra se nada fosse feito; ganho de 0,0 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -1164,7 +1164,7 @@ ResultsPage.prototype.template = function (v) {
                                 {"Corte de água (%)"}
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 160" role="img" aria-label="Corte de água do POÇO-C-077: de 91% para 99%, meta de cair 5 pontos">
+                              <svg width="100%" viewBox="0 0 680 160" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Corte de água do POÇO-C-077: de 91% para 99%, meta de cair 5 pontos">
                                 {" "}
                                 <path d="M40 30H540M40 150H540" stroke="#F0F0F2"></path>
                                 <text x="14" y="34" fontSize="12" fill="#8E8E93">
@@ -1201,7 +1201,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-C-077 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-C-077 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="35.9" width="12" height="74.1" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="34.1" width="12" height="75.9" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="39.0" width="12" height="71.0" rx="1" fill="#E5E5EA"></rect>
@@ -1361,7 +1361,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-A-031 em bbl por dia: real contra se nada fosse feito; ganho de -0,8 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-A-031 em bbl por dia: real contra se nada fosse feito; ganho de -0,8 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -1430,7 +1430,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-A-031 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-A-031 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="35.2" width="12" height="74.8" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="33.7" width="12" height="76.3" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="31.7" width="12" height="78.3" rx="1" fill="#E5E5EA"></rect>
@@ -1587,7 +1587,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-B-029 em bbl por dia: real contra se nada fosse feito; ganho de 8,2 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-029 em bbl por dia: real contra se nada fosse feito; ganho de 8,2 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -1656,7 +1656,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-B-029 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-B-029 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="64.6" width="12" height="45.4" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="32.3" width="12" height="77.7" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="31.7" width="12" height="78.3" rx="1" fill="#E5E5EA"></rect>
@@ -1815,7 +1815,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-B-088 em bbl por dia: real contra se nada fosse feito; ganho de 4,0 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-088 em bbl por dia: real contra se nada fosse feito; ganho de 4,0 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -1884,7 +1884,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-B-088 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-B-088 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="80.7" width="12" height="29.3" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="36.9" width="12" height="73.1" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="31.7" width="12" height="78.3" rx="1" fill="#E5E5EA"></rect>
@@ -2055,7 +2055,7 @@ ResultsPage.prototype.template = function (v) {
                                 </button>
                               </div>
                               {" "}
-                              <svg width="100%" viewBox="0 0 680 180" role="img" aria-label="Óleo do POÇO-C-011 em bbl por dia: real contra se nada fosse feito; ganho de -1,0 bbl por dia 3 meses depois">
+                              <svg width="100%" viewBox="0 0 680 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-C-011 em bbl por dia: real contra se nada fosse feito; ganho de -1,0 bbl por dia 3 meses depois">
                                 {" "}
                                 <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
                                 {" "}
@@ -2124,7 +2124,7 @@ ResultsPage.prototype.template = function (v) {
                               <div style={{ fontSize: "13px", fontWeight: "600", marginBottom: "2px" }}>
                                 {"Histórico do poço"}
                               </div>
-                              <svg width="100%" viewBox="0 0 760 150" role="img" aria-label="Produção mensal do POÇO-C-011 de jan/2024 a out/2026 com os serviços marcados">
+                              <svg width="100%" viewBox="0 0 760 150" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Produção mensal do POÇO-C-011 de jan/2024 a out/2026 com os serviços marcados">
                                 <rect x="34.0" y="31.7" width="12" height="78.3" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="51.6" y="51.5" width="12" height="58.5" rx="1" fill="#E5E5EA"></rect>
                                 <rect x="69.2" y="42.0" width="12" height="68.0" rx="1" fill="#E5E5EA"></rect>

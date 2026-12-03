@@ -132,17 +132,18 @@ class RankingPage extends DCLogic {
     const ISO_C = Math.cos(25 * Math.PI / 180), ISO_S = Math.sin(25 * Math.PI / 180), ISO_K = 0.58;
     const P0 = (x, y) => { const dx = x - 500, dy = y - 280; return [dx * ISO_C - dy * ISO_S + 482, (dx * ISO_S + dy * ISO_C) * ISO_K + 261]; };
     // Arrastar e zoom: a câmera desloca (panX, panY) e amplia (zoom) em torno do centro (490, 237)
-    const zoom = st.zoom || 1, panX = st.panX || 0, panY = st.panY || 0;
-    const P = (x, y) => { const q = P0(x, y); return [(q[0] - 490) * zoom + 490 + panX, (q[1] - 237) * zoom + 237 + panY]; };
-    const clampPan = (zz, x, y) => { const mx = 490 * (zz - 1) + 120, my = 237 * (zz - 1) + 80; return [Math.max(-mx, Math.min(mx, x)), Math.max(-my, Math.min(my, y))]; };
+    // OY desce o mapa para os poços do topo não ficarem sob a legenda.
+    const OY = 24, zoom = st.zoom || 1, panX = st.panX || 0, panY = st.panY || 0;
+    const P = (x, y) => { const q = P0(x, y); return [(q[0] - 490) * zoom + 490 + panX, (q[1] - 237) * zoom + 237 + panY + OY]; };
+    const clampPan = (zz, x, y) => { const k = Math.max(0, zz - 1), mx = 490 * k + 120, my = 237 * k + 80; return [Math.max(-mx, Math.min(mx, x)), Math.max(-my, Math.min(my, y))]; };
     const zoomAt = (factor, mx, my) => {
       const s0 = this.state || {};
       const z0 = s0.zoom || 1;
-      const z1 = Math.max(1, Math.min(4, Math.round(z0 * factor * 100) / 100));
+      const z1 = Math.max(0.6, Math.min(6, Math.round(z0 * factor * 100) / 100));
       if (z1 === z0) return;
       const p0x = s0.panX || 0, p0y = s0.panY || 0;
-      const wx = (mx - 490 - p0x) / z0 + 490, wy = (my - 237 - p0y) / z0 + 237;
-      const c = z1 === 1 ? [0, 0] : clampPan(z1, mx - 490 - (wx - 490) * z1, my - 237 - (wy - 237) * z1);
+      const wx = (mx - 490 - p0x) / z0 + 490, wy = (my - 237 - p0y - OY) / z0 + 237;
+      const c = z1 <= 1 ? [0, 0] : clampPan(z1, mx - 490 - (wx - 490) * z1, my - 237 - OY - (wy - 237) * z1);
       this.setState({ zoom: z1, panX: c[0], panY: c[1] });
     };
     const onPanStart = (e) => {
@@ -276,9 +277,10 @@ class RankingPage extends DCLogic {
         dBM: lk === 'bm' ? 'block' : 'none', dPCP: lk === 'pcp' ? 'block' : 'none', dBCS: lk === 'bcs' ? 'block' : 'none', dSURG: lk === 'surg' ? 'block' : 'none',
         bx: (ic.b[0] * 100) + '%', by: (ic.b[1] * 100) + '%', rw: Math.round(isz * 0.5), rh: Math.round(isz * 0.2), ringBg: r.dotFill + '33',
         gainTxt: '+' + r.gain + ' bbl/dia',
-        ...(P(p[0], p[1])[1] / 474 < 0.32
-          ? { tagL: (ic.a[0] * 100).toFixed(1) + '%', tagT: (ic.a[1] * 100).toFixed(1) + '%', tagTf: 'translate(-50%, ' + Math.round(isz * 0.12 + 8) + 'px)' }
-          : { tagL: (ic.b[0] * 100) + '%', tagT: (ic.b[1] * 100) + '%', tagTf: 'translate(-50%, calc(-100% - 13px))' }) };
+        // Rótulo ao lado do número (direita; esquerda perto do painel), para não cobrir os vizinhos de cima e de baixo.
+        // Fica fora do botão (camada própria acima dos ícones); dx/dy = do ponto do poço até o número.
+        ...(() => { const dx = Math.round((ic.b[0] - ic.a[0]) * isz), dy = Math.round((ic.b[1] - ic.a[1]) * isz);
+          return { tagTf: P(p[0], p[1])[0] / 980 > 0.6 ? 'translate(calc(' + (dx - 16) + 'px - 100%), calc(' + dy + 'px - 50%))' : 'translate(' + (dx + 16) + 'px, calc(' + dy + 'px - 50%))' }; })() };
       const isSel = r.idx === selIdx;
       const isHover = r.idx === hoverWell && !isSel;
       const d = Math.round(24 + (num(r.gain) - 6) * 4);
@@ -291,7 +293,8 @@ class RankingPage extends DCLogic {
         tagPos: (P(p[0], p[1])[1] / 474) < 0.24 ? 'top:calc(100% + 24px)' : 'bottom:calc(100% - 4px)',
         tagBg: isSel ? accent : '#FFFFFF', tagFg: isSel ? '#FFFFFF' : '#1D1D1F',
         ring: isSel ? ('0 0 0 3px #FFFFFF, 0 0 0 5px ' + accent) : isHover ? '0 0 0 3px #FFFFFF, 0 0 0 5px #AEAEB2' : 'none',
-        z: zOf(p[0], p[1]) + (isSel ? 60 : isHover ? 50 : 20),
+        // Selecionado segue a profundidade (+1 no empate) para não cobrir o número de poços à frente.
+        z: zOf(p[0], p[1]) + (isHover ? 50 : isSel ? 21 : 20),
         pressed: isSel ? 'true' : 'false',
         aria: r.rank + 'º da fila, ' + r.name + ', ' + r.field + ', ' + ic.label + (r.stopped ? ', parado' : '') + ', ' + fmtDev(devOf[r.name]) + ' vs. a própria curva',
         pick: () => { if (this._moved) { this._moved = false; return; } this.setState({ picked: r.idx }); },
@@ -704,20 +707,20 @@ RankingPage.prototype.template = function (v) {
                             {w.rank}
                           </span>
                           {" "}
-                          {w.tag ? (
-                            <>
-                              {" "}
-                              <span aria-hidden="true" style={{ position: "absolute", left: w.tagL, top: w.tagT, transform: w.tagTf, whiteSpace: "nowrap", background: w.tagBg, color: w.tagFg, fontSize: "11px", fontWeight: "600", padding: "2px 7px", borderRadius: "5px", boxShadow: "0 1px 4px rgba(0,0,0,0.16)" }}>
-                                {w.name}{" "}
-                                <span style={{ fontWeight: "700", opacity: "0.9" }}>
-                                  {"· "}{w.gainTxt}
-                                </span>
-                              </span>
-                              {" "}
-                            </>
-                          ) : null}
-                          {" "}
                         </button>
+                        {w.tag ? (
+                          <>
+                            {" "}
+                            <span aria-hidden="true" style={{ position: "absolute", left: w.left, top: w.top, transform: w.tagTf, zIndex: "140", pointerEvents: "none", whiteSpace: "nowrap", background: w.tagBg, color: w.tagFg, fontSize: "11px", fontWeight: "600", padding: "2px 7px", borderRadius: "5px", boxShadow: "0 1px 4px rgba(0,0,0,0.16)" }}>
+                              {w.name}{" "}
+                              <span style={{ fontWeight: "700", opacity: "0.9" }}>
+                                {"· "}{w.gainTxt}
+                              </span>
+                            </span>
+                            {" "}
+                          </>
+                        ) : null}
+                        {" "}
                         {" "}
                       </Fragment>
                     ))}
@@ -925,15 +928,13 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px", justifyContent: "center" }}>
                       {" "}
-                      <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", gap: "2px", justifyContent: "normal", alignItems: "center" }}>
-                        <span style={{ fontSize: "21px", fontWeight: "700", letterSpacing: "-0.3px", color: "#1D1D1F", width: "157px", textAlign: "justify" }}>
+                      <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "6px 10px", alignItems: "center" }}>
+                        <span style={{ fontSize: "21px", fontWeight: "700", letterSpacing: "-0.3px", color: "#1D1D1F", whiteSpace: "nowrap" }}>
                           {v.selName}
                         </span>
-                        <span style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "6px", background: v.prioBg, color: v.prioFg, borderRadius: "999px", padding: "4px 10px 4px 8px", fontSize: "12px", fontWeight: "700", whiteSpace: "nowrap", width: "106px", height: "10px", textAlign: "left", justifyContent: "flex-start", paddingTop: "4px" }}>
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: v.prioBg, color: v.prioFg, borderRadius: "999px", padding: "4px 10px 4px 8px", fontSize: "12px", fontWeight: "700", whiteSpace: "nowrap", lineHeight: "1.2", flex: "0 0 auto" }}>
                           <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "currentColor" }}></span>
                           {v.prioLabel}
-                          <br />
-                          <br />
                         </span>
                       </div>
                       <span title="Método de elevação" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "5px", height: "13px", marginTop: "4px", padding: "0 9px 0 7px", borderRadius: "6px", background: "#F2F2F5", border: "1px solid #E3E3E8", fontSize: "11.5px", fontWeight: "500", color: "#3C3C43", whiteSpace: "nowrap", width: "105px" }}>
@@ -1051,17 +1052,6 @@ RankingPage.prototype.template = function (v) {
                         <path d="M2 6h7.5M6.5 3l3 3-3 3"></path>
                       </svg>
                     </Link>
-                    {" "}
-                    <div style={{ display: "flex", gap: "8px" }}>
-                      {" "}
-                      <button type="button" onClick={v.openChat} style={{ flex: "1", display: "flex", alignItems: "center", justifyContent: "center", gap: "5px", height: "32px", background: "#FFFFFF", color: "#1D1D1F", border: "1px solid #D9D9DE", borderRadius: "8px", fontSize: "13px", fontWeight: "500", fontFamily: "inherit", cursor: "pointer" }}>
-                        <svg width="12" height="12" viewBox="0 0 16 16" fill="#6255B8" aria-hidden="true">
-                          <path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"></path>
-                        </svg>
-                        {"Perguntar à IA"}<Selo id="simAssistente" />
-                      </button>
-                      {" "}
-                    </div>
                     {" "}
                   </div>
                   {" "}

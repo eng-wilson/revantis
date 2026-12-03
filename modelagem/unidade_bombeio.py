@@ -473,7 +473,7 @@ _cfg_base = revantis3d._render_cfg
 
 def _cfg(px, amostras):
     _cfg_base(px, amostras)
-    bpy.context.scene.render.image_settings.quality = int(OPC.get('q', 70))
+    bpy.context.scene.render.image_settings.quality = int(OPC.get('q', 58 if px <= 512 else 64))
 
 
 revantis3d._render_cfg = _cfg
@@ -517,7 +517,7 @@ if so in ('tudo', 'ub'):
     }
     if 'var' in OPC:  # teste de uma variante só
         VARIANTES = {k: v for k, v in VARIANTES.items() if k == OPC['var']}
-    renderizar('unidade-bombeio', variantes=VARIANTES, azimute=AZIMUTE, **CFG)
+    renderizar('unidade-bombeio', variantes=VARIANTES, azimute=AZIMUTE, sombra=OPC.get('sombra', '1') == '1', **CFG)
 if so in ('tudo', 'mr'):
     limpar()
     montar_motor_redutor()

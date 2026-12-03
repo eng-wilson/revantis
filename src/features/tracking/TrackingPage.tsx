@@ -7,7 +7,7 @@ import { Selo } from '../../app/Selo';
 import { DCLogic, s_ } from '../../app/dc';
 import { pocoPorSlug } from '../../data/pocos';
 
-const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:7px;height:26px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
+const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:7px;height:26px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
 const MINI = {
   bomba: ['/blob/33ff2a1385dd76a59d6cfa444c4f3052.webp', 'Troca de bomba'],
@@ -80,7 +80,7 @@ const DEF_NEXT = {
   son: 'Confirmar materiais e validar o programa de intervenção antes da chegada da sonda.',
   exe: 'Acompanhar a etapa atual do serviço e registrar ocorrências e custos.',
   val: 'Avaliar a estabilidade da recuperação produtiva e registrar os resultados técnicos.'};
-const DEP_C = { ok: '#217A43', w: '#A15C08', n: '#74787C', bad: '#B42318' };
+const DEP_C = { ok: '#217A43', w: '#A15C08', n: '#686B6E', bad: '#C9202D' };
 
 const W = [
   { id: 'B-036', campo: 'Campo Sul', met: 'Bombeio mecânico', iv: 'Troca da bomba', ivLong: 'Substituição da bomba de fundo', mini: 'bomba', gain: 6.2, st: 'apr', att: true, mine: true, when: 'Hoje', prazo: 'Esta semana', s: 0,
@@ -177,7 +177,7 @@ class TrackingPage extends DCLogic {
     const filters = FILTERS.map(([k, label, opts]) => {
       const v = st.f[k];
       const open = st.menu === k;
-      return { label, val: v || opts[0], fw: v ? 600 : 400, bd: v ? '#202020' : '#DCDEE0', bg: v ? '#EDEFF1' : '#FFFFFF',
+      return { label, val: v || opts[0], fw: v ? 600 : 400, bd: v ? '#202020' : '#C7C9CB', bg: v ? '#EDEFF1' : '#FFFFFF',
         exp: open ? 'true' : 'false', menuD: open ? 'flex' : 'none',
         toggle: () => set({ menu: open ? null : k }),
         opts: opts.map((o, i) => { const chk = (i === 0 && !v) || o === v; return { label: o, chk: chk ? 'true' : 'false', mark: chk ? '✓' : '',
@@ -197,7 +197,7 @@ class TrackingPage extends DCLogic {
         next: w.next,
         nextC: w.att ? '#C9202D' : '#3A3D40', nextW: w.att ? 600 : 400, nextDot: w.att ? '#C9202D' : '#C7C9CB',
         attDot: w.att ? '#C9202D' : 'transparent', st: w.st,
-        prazoC: w.prazo === 'Atrasado' ? '#B42318' : '#3A3D40', prazoW: w.prazo === 'Atrasado' ? 600 : 400,
+        prazoC: w.prazo === 'Atrasado' ? '#C9202D' : '#3A3D40', prazoW: w.prazo === 'Atrasado' ? 600 : 400,
         cur: cur ? 'true' : 'false', bg: cur ? 'rgba(201,32,45,0.06)' : 'transparent', sh: cur ? 'inset 3px 0 0 #C9202D' : 'none', dot: IND.find((x) => x[0] === w.st)[2],
         pick: () => pickWell(w.id), open: () => pickWell(w.id, { view: 'list' }) };
     });
@@ -220,11 +220,11 @@ class TrackingPage extends DCLogic {
       const meta = done ? 'Documentos: ' + TL_DONE[i][1] : now ? 'Prazo: ' + w.prazo.toLowerCase() : 'Previsto após a etapa anterior';
       return { title: now ? 'Etapa atual — ' + label : nxt ? 'Próxima etapa — ' + label : label,
         date: done ? dd(-Math.abs(w.s) - (ci - i) * 6) : now ? 'em andamento' : '',
-        fw: now || nxt ? 600 : 400, fg: done || now || nxt ? '#202020' : '#74787C',
+        fw: now || nxt ? 600 : 400, fg: done || now || nxt ? '#202020' : '#686B6E',
         mBg: done ? '#217A43' : now ? '#FFFFFF' : '#FFFFFF', mBd: done ? '0' : now ? '5px solid #202020' : '1.5px solid #C7C9CB', mark: done ? '✓' : '',
-        line: done ? '#217A43' : '#E4E6E8', lineD: i < TL.length - 1 ? 'block' : 'none',
+        line: done ? '#217A43' : '#EDEFF1', lineD: i < TL.length - 1 ? 'block' : 'none',
         open, exp: open ? 'true' : 'false', rot: open ? 'rotate(90deg)' : 'none',
-        boxBg: now ? '#F7F7F7' : '#FBFBFB',
+        boxBg: now ? '#F7F7F7' : '#F7F7F7',
         lines: lines.map((t) => ({ t })), meta,
         toggle: () => set({ tlOpen: open ? -1 : i }) };
     });
@@ -235,7 +235,7 @@ class TrackingPage extends DCLogic {
     const steps = STEPS[stepsKey].map((label, i) => {
       const done = i < stepIdx, now = i === stepIdx;
       return { label, mark: done ? '✓' : '', bg: done ? '#217A43' : '#FFFFFF', bd: done ? '0' : now ? '5px solid #202020' : '1.5px solid #C7C9CB',
-        fw: now ? 600 : 400, fg: done || now ? '#202020' : '#74787C',
+        fw: now ? 600 : 400, fg: done || now ? '#202020' : '#686B6E',
         tag: done ? 'Concluída' : now ? (late ? 'Em andamento · acima do prazo' : 'Em andamento') : '', tagC: done ? '#217A43' : late ? '#A15C08' : '#202020' };
     });
 
@@ -252,19 +252,19 @@ class TrackingPage extends DCLogic {
         expPts: exp.join(' '), obsPts: obs.join(' '), x0: X(0),
         ticks: [[-14, '−14 d'], [0, 'Partida'], [30, '30 d'], [60, '60 d'], [90, '90 d']].map(([d, t]) => ({ t, left: ((d + 14) / 104 * 100).toFixed(1) })) };
     } else res = { hasRes: false, noRes: true, resPillD: 'none', expPts: '', obsPts: '', x0: 0, ticks: [] };
-    const checks = [7, 15, 30, 60, 90].map((d) => { const ok = w.res && d <= w.res.day; return { t: d + ' dias', mark: ok ? '✓ ' : '', bg: ok ? '#E9F4EC' : '#F4F5F6', fg: ok ? '#217A43' : '#74787C', fw: ok ? 600 : 400 }; });
+    const checks = [7, 15, 30, 60, 90].map((d) => { const ok = w.res && d <= w.res.day; return { t: d + ' dias', mark: ok ? '✓ ' : '', bg: ok ? '#E9F4EC' : '#F7F7F7', fg: ok ? '#217A43' : '#686B6E', fw: ok ? 600 : 400 }; });
 
     const pendSrc = w.pends || DEF_PEND[w.st];
     const pends = pendSrc.map(([t, sub, d0], i) => {
       const key = w.id + ':' + i; const chk = key in st.chk ? st.chk[key] : d0;
-      return { t, sub, chk: chk ? 'true' : 'false', boxBg: chk ? '#202020' : '#FFFFFF', boxBd: chk ? '0' : '1.5px solid #9A9DA0', tickD: chk ? 'block' : 'none', fg: chk ? '#74787C' : '#202020',
+      return { t, sub, chk: chk ? 'true' : 'false', boxBg: chk ? '#202020' : '#FFFFFF', boxBd: chk ? '0' : '1.5px solid #9A9DA0', tickD: chk ? 'block' : 'none', fg: chk ? '#686B6E' : '#202020',
         toggle: () => set({ chk: Object.assign({}, st.chk, { [key]: !chk }) }) };
     });
     const nOpen = pends.filter((p) => p.chk === 'false').length;
     const depSrc = (w.id === 'B-036' && st.dec[w.id] === 'approved') ? DEF_DEPS.son : DEF_DEPS[w.st];
     const deps = depSrc.map(([t, sub, s2, c]) => ({ t, sub, st: s2, c: DEP_C[c] }));
     const hypSrc = w.hyps || [[w.ivLong, 'Principal']];
-    const HC = { Principal: ['#202020', '#EDEFF1'], 'Em avaliação': ['#2563A9', '#EAF1F9'], Descartada: ['#74787C', '#F4F5F6'] };
+    const HC = { Principal: ['#202020', '#EDEFF1'], 'Em avaliação': ['#2563A9', '#EAF1F9'], Descartada: ['#686B6E', '#F7F7F7'] };
     const plan = w.plan || ['A definir', 'A definir', 'definida após a proposta'];
 
     const s = {
@@ -283,7 +283,7 @@ class TrackingPage extends DCLogic {
       dayC: late ? '#A15C08' : '#202020', dayBar: late ? '#A15C08' : '#202020',
       exSonda: w.exe ? w.exe.sonda : '', exResp: w.exe ? 'Na locação desde ' + w.exe.since : '',
       exPrev: 'Previsto ' + ev[2], exReal: w.exe && w.exe.real ? w.exe.real : '—', exRealSub: w.exe && w.exe.real ? 'realizado' : 'a registrar',
-      realC: late ? '#B42318' : '#202020',
+      realC: late ? '#C9202D' : '#202020',
       planNote: w.st === 'inv' ? 'A programação é definida depois que a proposta for validada.' : 'Programação ' + plan[2] + '.',
       plSonda: plan[0], plJanela: plan[1], plDias: w.plan ? ev[4] + ' dias' : '—',
       stepsTitle: w.exe ? 'Etapas do serviço' : 'Etapas previstas do serviço', steps,
@@ -309,7 +309,7 @@ class TrackingPage extends DCLogic {
 
     const SHEETS = {
       approve: ['Aprovar investimento', 'O poço sai da fila e entra na programação de sondas. As premissas atuais ficam congeladas nesta decisão.', 'Aprovar', '#202020', 'Comentário (opcional)', 'Investimento aprovado. O poço foi para a programação de sondas.'],
-      reject: ['Rejeitar intervenção', 'O poço volta para a investigação com o motivo registrado. O motivo vira dado de treino.', 'Rejeitar', '#B42318', 'Comentário (opcional)', 'Proposta rejeitada com motivo.'],
+      reject: ['Rejeitar intervenção', 'O poço volta para a investigação com o motivo registrado. O motivo vira dado de treino.', 'Rejeitar', '#C9202D', 'Comentário (opcional)', 'Proposta rejeitada com motivo.'],
       eval: ['Registrar avaliação técnica', 'A avaliação fica no histórico da intervenção e na linha do tempo.', 'Registrar', '#202020', 'Avaliação', 'Avaliação técnica registrada'],
       info: ['Solicitar informações complementares', 'O pedido vai para o responsável pela etapa atual.', 'Enviar pedido', '#202020', 'O que você precisa saber?', 'Pedido de informações enviado'],
       field: ['Registrar atualização de campo', 'Registre ocorrências, alterações de escopo, atrasos e custos realizados.', 'Registrar', '#202020', 'Atualização', 'Atualização de campo registrada'],
@@ -376,7 +376,7 @@ TrackingPage.prototype.template = function (v) {
         {" "}
         <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "30px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "18px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "30px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7", height: "18px" }}>
             {" "}
             <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
@@ -404,11 +404,11 @@ TrackingPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "8px 8px 4px" }}>
+              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
                 {"Fluxo"}
               </div>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/ranking">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/ranking">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M3 4h10M3 8h7M3 12h4"></path>
@@ -417,12 +417,12 @@ TrackingPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Ranking de poços"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"12"}
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/pocos/POCO-B-036">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/pocos/POCO-B-036">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M8 2v12M5 14h6M6 5h4"></path>
@@ -448,7 +448,7 @@ TrackingPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/resultados">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
@@ -518,7 +518,7 @@ TrackingPage.prototype.template = function (v) {
                   {" "}
                   <div style={{ minWidth: "860px" }}>
                     {" "}
-                    <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", borderBottom: "1px solid #EDEFF1", fontSize: "11px", color: "#74787C", lineHeight: "1.3" }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", borderBottom: "1px solid #EDEFF1", fontSize: "11px", color: "#686B6E", lineHeight: "1.3" }}>
                       {" "}
                       <span style={{ padding: "4px 14px", fontWeight: "600", color: "#686B6E" }}>
                         {"Sonda"}
@@ -627,7 +627,7 @@ TrackingPage.prototype.template = function (v) {
                         {"POÇO-C-061 · pescaria · dia 12"}
                       </button>
                       {" "}
-                      <div className="bar" style={{ gridColumn: "9 / span 7", gridRow: "2", background: "transparent", color: "#74787C", border: "1px dashed #C7C9CB" }}>
+                      <div className="bar" style={{ gridColumn: "9 / span 7", gridRow: "2", background: "transparent", color: "#686B6E", border: "1px dashed #C7C9CB" }}>
                         {"Livre"}
                       </div>
                       {" "}
@@ -649,7 +649,7 @@ TrackingPage.prototype.template = function (v) {
                         {"Sonda 9004"}
                       </span>
                       {" "}
-                      <div className="bar" style={{ gridColumn: "2 / span 5", gridRow: "4", background: "transparent", color: "#74787C", border: "1px dashed #C7C9CB" }}>
+                      <div className="bar" style={{ gridColumn: "2 / span 5", gridRow: "4", background: "transparent", color: "#686B6E", border: "1px dashed #C7C9CB" }}>
                         {"Livre"}
                       </div>
                       {" "}
@@ -855,7 +855,7 @@ TrackingPage.prototype.template = function (v) {
                           {" "}
                           <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", color: "#3A3D40" }}>
                             {"Motivo "}
-                            <select style={{ height: "32px", border: "1px solid #DCDEE0", borderRadius: "6px", padding: "0 8px", fontSize: "13px", background: "#FFFFFF" }}>
+                            <select style={{ height: "32px", border: "1px solid #C7C9CB", borderRadius: "6px", padding: "0 8px", fontSize: "13px", background: "#FFFFFF" }}>
                               {" "}
                               <option>
                                 {"Ganho não paga o custo"}
@@ -878,12 +878,12 @@ TrackingPage.prototype.template = function (v) {
                       {" "}
                       <label style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "12px", color: "#3A3D40" }}>
                         {v.noteLabel}{" "}
-                        <textarea rows="3" style={{ border: "1px solid #DCDEE0", borderRadius: "6px", padding: "8px", fontSize: "13px", resize: "vertical" }}></textarea>
+                        <textarea rows="3" style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "8px", fontSize: "13px", resize: "vertical" }}></textarea>
                       </label>
                       {" "}
                       <div style={{ display: "flex", justifyContent: "flex-end", gap: "8px" }}>
                         {" "}
-                        <button onClick={v.closeSheet} style={{ height: "32px", padding: "0 14px", border: "1px solid #DCDEE0", background: "#FFFFFF", borderRadius: "6px", fontSize: "13px", color: "#202020", cursor: "pointer" }}>
+                        <button onClick={v.closeSheet} style={{ height: "32px", padding: "0 14px", border: "1px solid #C7C9CB", background: "#FFFFFF", borderRadius: "6px", fontSize: "13px", color: "#202020", cursor: "pointer" }}>
                           {"Cancelar"}
                         </button>
                         {" "}

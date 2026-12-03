@@ -116,7 +116,7 @@ class ChatIA extends DCLogic {
       : ['Por que o A-077 é o primeiro da fila?', 'Quantos poços estão fechados?', 'O que fazer no C-069?', 'Qual o retorno da troca da bomba no B-036?'];
     const msgs = (st.msgs || []).map((m) => ({
       ...m, align: m.role === 'user' ? 'flex-end' : 'flex-start', maxW: m.role === 'user' ? '82%' : '92%',
-      bg: m.role === 'user' ? '#EFEFF2' : '#FFFFFF', border: m.role === 'user' ? '0' : '1px solid #E3E3E8',
+      bg: m.role === 'user' ? '#EDEFF1' : '#FFFFFF', border: m.role === 'user' ? '0' : '1px solid #E3E5E7',
       hasSrc: !!(m.src && m.src.length), typing: !!m.typing
     }));
     return {
@@ -130,7 +130,7 @@ class ChatIA extends DCLogic {
       suggestions: SUG.map((q) => ({ q, ask: () => this.ask(q) })),
       msgs,
       draft: st.draft || '',
-      sendBg: (st.draft || '').trim() ? '#2C2C2E' : '#C7C7CC',
+      sendBg: (st.draft || '').trim() ? '#202020' : '#C7C9CB',
       onDraft: (e) => this.setState({ draft: e.target.value }),
       send: (e) => { if (e && e.preventDefault) e.preventDefault(); this.ask(this.state.draft); },
       openChat: () => { if (this.props.onOpen) this.props.onOpen(); },
@@ -147,12 +147,12 @@ ChatIA.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ fontFamily: "-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',sans-serif", WebkitFontSmoothing: "antialiased", color: "#1D1D1F", fontSize: "13px" }}>
+      <div style={{ fontFamily: "-apple-system,BlinkMacSystemFont,'SF Pro Text','Inter','Helvetica Neue',sans-serif", WebkitFontSmoothing: "antialiased", color: "#202020", fontSize: "13px" }}>
         {" "}
         {v.showLauncher ? (
           <>
             {" "}
-            <button onClick={v.openChat} aria-label="Abrir o assistente" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", display: "flex", alignItems: "center", gap: "8px", border: "0", borderRadius: "999px", padding: "9px 16px 9px 12px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", outline: "1px solid rgba(0,0,0,0.08)", color: "#1D1D1F", fontFamily: "inherit", fontSize: "13px", fontWeight: "600", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
+            <button onClick={v.openChat} aria-label="Abrir o assistente" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", display: "flex", alignItems: "center", gap: "8px", border: "0", borderRadius: "999px", padding: "9px 16px 9px 12px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", outline: "1px solid rgba(0,0,0,0.08)", color: "#202020", fontFamily: "inherit", fontSize: "13px", fontWeight: "600", cursor: "pointer", boxShadow: "0 8px 24px rgba(0,0,0,0.12)" }}>
               {" "}
               <svg width="16" height="16" viewBox="0 0 16 16" fill="#6255B8" aria-hidden="true">
                 <path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"></path>
@@ -169,7 +169,7 @@ ChatIA.prototype.template = function (v) {
             {" "}
             <section aria-label="Assistente Revantis" style={{ position: v.pos, right: "24px", bottom: "24px", zIndex: "900", width: "380px", height: v.panelH, maxHeight: "calc(100vh - 48px)", display: "flex", flexDirection: "column", background: "#FFFFFF", border: "1px solid rgba(0,0,0,0.12)", borderRadius: "14px", boxShadow: "0 24px 60px rgba(0,0,0,0.22)", overflow: "hidden" }}>
               {" "}
-              <header style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 12px 12px 14px", borderBottom: "1px solid #EFEFF2" }}>
+              <header style={{ display: "flex", alignItems: "center", gap: "10px", padding: "12px 12px 12px 14px", borderBottom: "1px solid #EDEFF1" }}>
                 {" "}
                 <span aria-hidden="true" style={{ width: "28px", height: "28px", borderRadius: "8px", background: "rgba(98,85,184,0.12)", color: "#6255B8", display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 28px" }}>
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor">
@@ -184,13 +184,13 @@ ChatIA.prototype.template = function (v) {
                     {"Assistente Revantis"}<Selo id="simAssistente" />
                   </div>
                   {" "}
-                  <div style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
+                  <div style={{ fontSize: "11px", color: "#686B6E", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                     {"Contexto: "}{v.ctxLabel}
                   </div>
                   {" "}
                 </div>
                 {" "}
-                <button onClick={v.clearChat} aria-label="Nova conversa" title="Nova conversa" style={{ width: "28px", height: "28px", border: "0", borderRadius: "6px", background: "transparent", color: "#6E6E73", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                <button onClick={v.clearChat} aria-label="Nova conversa" title="Nova conversa" style={{ width: "28px", height: "28px", border: "0", borderRadius: "6px", background: "transparent", color: "#686B6E", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                   <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" aria-hidden="true">
                     <path d="M13 3.5A6 6 0 1 0 14 8"></path>
                     <path d="M13.5 1.5v2.5H11"></path>
@@ -200,7 +200,7 @@ ChatIA.prototype.template = function (v) {
                 {v.canClose ? (
                   <>
                     {" "}
-                    <button onClick={v.closeChat} aria-label="Fechar o assistente" style={{ width: "28px", height: "28px", border: "0", borderRadius: "6px", background: "transparent", color: "#6E6E73", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                    <button onClick={v.closeChat} aria-label="Fechar o assistente" style={{ width: "28px", height: "28px", border: "0", borderRadius: "6px", background: "transparent", color: "#686B6E", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center" }}>
                       <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                         <path d="M4 4l8 8M12 4l-8 8"></path>
                       </svg>
@@ -211,14 +211,14 @@ ChatIA.prototype.template = function (v) {
                 {" "}
               </header>
               {" "}
-              <div ref={v.setList} role="log" aria-live="polite" style={{ flex: "1", minHeight: "0", overflowY: "auto", padding: "14px", display: "flex", flexDirection: "column", gap: "12px", background: "#FBFBFC" }}>
+              <div ref={v.setList} role="log" aria-live="polite" style={{ flex: "1", minHeight: "0", overflowY: "auto", padding: "14px", display: "flex", flexDirection: "column", gap: "12px", background: "#F7F7F7" }}>
                 {" "}
                 {v.empty ? (
                   <>
                     {" "}
                     <div style={{ display: "flex", flexDirection: "column", gap: "10px" }}>
                       {" "}
-                      <div style={{ fontSize: "13px", lineHeight: "1.5", color: "#48484D" }}>
+                      <div style={{ fontSize: "13px", lineHeight: "1.5", color: "#3A3D40" }}>
                         {"Pergunte sobre a fila, um poço, as intervenções ou os sinais de campo. As respostas citam de onde vem cada dado."}
                       </div>
                       {" "}
@@ -227,8 +227,8 @@ ChatIA.prototype.template = function (v) {
                         {(v.suggestions || []).map((sg: any, $index: number) => (
                           <Fragment key={$index}>
                             {" "}
-                            <button onClick={sg.ask} style={{ textAlign: "left", border: "1px solid #E3E3E8", background: "#FFFFFF", borderRadius: "10px", padding: "8px 10px", fontSize: "13px", color: "#1D1D1F", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
-                              <span aria-hidden="true" style={{ color: "#8E8E93" }}>
+                            <button onClick={sg.ask} style={{ textAlign: "left", border: "1px solid #E3E5E7", background: "#FFFFFF", borderRadius: "10px", padding: "8px 10px", fontSize: "13px", color: "#202020", cursor: "pointer", display: "flex", alignItems: "center", gap: "8px" }}>
+                              <span aria-hidden="true" style={{ color: "#686B6E" }}>
                                 {"↗"}
                               </span>
                               {sg.q}
@@ -249,14 +249,14 @@ ChatIA.prototype.template = function (v) {
                     {" "}
                     <div style={{ display: "flex", flexDirection: "column", alignItems: m.align, gap: "6px" }}>
                       {" "}
-                      <div style={{ maxWidth: m.maxW, background: m.bg, color: "#1D1D1F", border: m.border, borderRadius: "12px", padding: "9px 12px", fontSize: "13px", lineHeight: "1.5", whiteSpace: "pre-wrap" }}>
+                      <div style={{ maxWidth: m.maxW, background: m.bg, color: "#202020", border: m.border, borderRadius: "12px", padding: "9px 12px", fontSize: "13px", lineHeight: "1.5", whiteSpace: "pre-wrap" }}>
                         {m.text}
                         {m.typing ? (
                           <>
                             <span aria-label="Pensando" style={{ display: "inline-flex", gap: "3px", verticalAlign: "middle" }}>
-                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#8E8E93", animation: "chatDot 1s infinite" }}></span>
-                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#8E8E93", animation: "chatDot 1s .15s infinite" }}></span>
-                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#8E8E93", animation: "chatDot 1s .3s infinite" }}></span>
+                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#686B6E", animation: "chatDot 1s infinite" }}></span>
+                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#686B6E", animation: "chatDot 1s .15s infinite" }}></span>
+                              <span style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#686B6E", animation: "chatDot 1s .3s infinite" }}></span>
                             </span>
                           </>
                         ) : null}
@@ -269,7 +269,7 @@ ChatIA.prototype.template = function (v) {
                             {" "}
                             {(m.src || []).map((s: any, $index: number) => (
                               <Fragment key={$index}>
-                                <span style={{ fontSize: "11px", color: "#48484D", background: "#F2F2F5", border: "1px solid #E5E5EA", borderRadius: "6px", padding: "1px 6px" }}>
+                                <span style={{ fontSize: "11px", color: "#3A3D40", background: "#F7F7F7", border: "1px solid #EDEFF1", borderRadius: "6px", padding: "1px 6px" }}>
                                   {s.t}
                                 </span>
                               </Fragment>
@@ -287,13 +287,13 @@ ChatIA.prototype.template = function (v) {
                 {" "}
               </div>
               {" "}
-              <form onSubmit={v.send} style={{ display: "flex", gap: "8px", alignItems: "center", padding: "10px 12px", borderTop: "1px solid #EFEFF2", background: "#FFFFFF", margin: "0" }}>
+              <form onSubmit={v.send} style={{ display: "flex", gap: "8px", alignItems: "center", padding: "10px 12px", borderTop: "1px solid #EDEFF1", background: "#FFFFFF", margin: "0" }}>
                 {" "}
                 <label htmlFor="chat-in" style={{ position: "absolute", width: "1px", height: "1px", overflow: "hidden", clip: "rect(0 0 0 0)" }}>
                   {"Sua pergunta"}
                 </label>
                 {" "}
-                <input id="chat-in" value={v.draft} onChange={v.onDraft} placeholder="Ex.: por que o B-036 caiu?" autoComplete="off" style={{ flex: "1", minWidth: "0", border: "1px solid #D9D9DE", borderRadius: "8px", padding: "8px 10px", fontSize: "13px", color: "#1D1D1F", outline: "none", fontFamily: "inherit" }} />
+                <input id="chat-in" value={v.draft} onChange={v.onDraft} placeholder="Ex.: por que o B-036 caiu?" autoComplete="off" style={{ flex: "1", minWidth: "0", border: "1px solid #C7C9CB", borderRadius: "8px", padding: "8px 10px", fontSize: "13px", color: "#202020", outline: "none", fontFamily: "inherit" }} />
                 {" "}
                 <button type="submit" aria-label="Enviar" style={{ width: "34px", height: "34px", border: "0", borderRadius: "8px", background: v.sendBg, color: "#FFFFFF", cursor: "pointer", display: "flex", alignItems: "center", justifyContent: "center", flex: "0 0 34px" }}>
                   <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -303,7 +303,7 @@ ChatIA.prototype.template = function (v) {
                 {" "}
               </form>
               {" "}
-              <div style={{ fontSize: "10.5px", color: "#8E8E93", padding: "0 12px 8px", background: "#FFFFFF" }}>
+              <div style={{ fontSize: "10.5px", color: "#686B6E", padding: "0 12px 8px", background: "#FFFFFF" }}>
                 {"Demonstração: respostas montadas a partir dos dados ilustrativos da Revantis."}
               </div>
               {" "}

@@ -8,7 +8,7 @@ import { Selo } from '../../app/Selo';
 import { slugPoco } from '../../data/pocos';
 import { DCLogic, s_ } from '../../app/dc';
 
-const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
+const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
 class RankingPage extends DCLogic {
   constructor(props) { super(props); this.state = { picked: 0, status: 'todos', campo: 'todos', stages: {}, hoverWell: null, hoverNb: null, below: null }; }
@@ -92,12 +92,12 @@ class RankingPage extends DCLogic {
     base.sort((a, b) => PRIO[b.name] - PRIO[a.name]);
     const anpOf = {"POÇO-A-077": "Fechado", "POÇO-A-080": "Fechado", "POÇO-A-073": "Fechado", "POÇO-A-019": "Fechado", "POÇO-B-036": "Fechado"};
     // Cor do status ANP: a mesma no ponto da lista, no número da fila e no alfinete do mapa
-    const anpDot = (a) => a === 'Produzindo' ? '#248A3D' : a === 'Em intervenção' ? '#2C2C2E' : a === 'Fechado' ? '#6E6E73' : '#C93400';
+    const anpDot = (a) => a === 'Produzindo' ? '#248A3D' : a === 'Em intervenção' ? '#202020' : a === 'Fechado' ? '#686B6E' : '#C93400';
     const status = st.status || 'todos';
     const stageOf = { 'POÇO-B-036': 'Em análise' };
     const overrides = st.stages || {};
     const stIcons = { 'Novo': 'M6 2.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z', 'Em análise': 'M5.2 1.8a3.4 3.4 0 1 1 0 6.8a3.4 3.4 0 1 1 0-6.8zM7.7 7.7L10.5 10.5', 'Adiado': 'M6 1.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9zM6 3.5V6l1.8 1.2', 'Descartado': 'M6 1.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9zM4.3 4.3l3.4 3.4M7.7 4.3l-3.4 3.4' };
-    const stColors = { 'Novo': accent, 'Em análise': '#1D1D1F', 'Adiado': '#8A4B00', 'Descartado': '#6E6E73' };
+    const stColors = { 'Novo': accent, 'Em análise': '#202020', 'Adiado': '#8A4B00', 'Descartado': '#686B6E' };
     const all = base.map((r, i) => {
       const anp = anpOf[r.name] || 'Produzindo';
       const stage = overrides[r.name] || stageOf[r.name] || 'Novo';
@@ -119,8 +119,8 @@ class RankingPage extends DCLogic {
       return {
         ...r,
         expanded: isSel ? 'true' : 'false',
-        rowBg: isSel ? 'rgba(44,44,46,0.09)' : isHover ? 'rgba(44,44,46,0.045)' : (j % 2 ? '#F7F7F9' : '#FFFFFF'),
-        sparkColor: r.conf === 'Baixa' ? '#6E6E73' : accent,
+        rowBg: isSel ? 'rgba(44,44,46,0.09)' : isHover ? 'rgba(44,44,46,0.045)' : (j % 2 ? '#F7F7F7' : '#FFFFFF'),
+        sparkColor: r.conf === 'Baixa' ? '#686B6E' : accent,
         pick: () => this.setState({ picked: r.idx, ...centerOn(r.name) }),
         enter: enterWell(r.idx),
         leave: leaveWell
@@ -213,9 +213,9 @@ class RankingPage extends DCLogic {
     simIdx.forEach((i) => { simSet[i] = true; });
     const hoverNb = (st.hoverNb != null && simSet[st.hoverNb]) ? st.hoverNb : null;
     const shapes = {
-      other: { d: 'M7 3.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z', fill: '#C7C7CC', stroke: 'none' },
+      other: { d: 'M7 3.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z', fill: '#C7C9CB', stroke: 'none' },
       abaixo: { d: 'M1.6 2.6h10.8L7 12.4z', fill: '#C2410C', stroke: '#FFFFFF' },
-      dentro: { d: 'M7 0.8L13.2 7L7 13.2L0.8 7z', fill: '#0A64D6', stroke: '#FFFFFF' },
+      dentro: { d: 'M7 0.8L13.2 7L7 13.2L0.8 7z', fill: '#202020', stroke: '#FFFFFF' },
       acima: { d: 'M7 1.6L12.4 11.4H1.6z', fill: '#1E8E3E', stroke: '#FFFFFF' }
     };
     const counts = { abaixo: 0, dentro: 0, acima: 0 };
@@ -231,7 +231,7 @@ class RankingPage extends DCLogic {
     const reservoir = simIdx.length > 0 && counts.abaixo * 2 >= simIdx.length;
     const tone = reservoir
       ? { fg: '#8A4B00', bg: '#FFF1DC', fill: 'rgba(194,65,12,0.05)', stroke: 'rgba(194,65,12,0.45)' }
-      : { fg: '#A1261B', bg: '#FDECEA', fill: 'rgba(229,50,42,0.04)', stroke: 'rgba(229,50,42,0.4)' };
+      : { fg: '#C9202D', bg: '#FDECEA', fill: 'rgba(229,50,42,0.04)', stroke: 'rgba(229,50,42,0.4)' };
     const selP = g.pos[s.name];
     let maxD = 0;
     const selQ = P(selP[0], selP[1]);
@@ -250,7 +250,7 @@ class RankingPage extends DCLogic {
 
     const devOf = { 'POÇO-A-077': -100, 'POÇO-B-075': -48, 'POÇO-C-069': -80, 'POÇO-A-080': -100, 'POÇO-A-073': -100, 'POÇO-A-019': -100, 'POÇO-B-043': -83, 'POÇO-B-036': -100 };
     const fmtDev = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%';
-    const devColor = (c) => c === 'abaixo' ? '#A3360B' : c === 'acima' ? '#1E7B34' : '#48484D';
+    const devColor = (c) => c === 'abaixo' ? '#A3360B' : c === 'acima' ? '#1E7B34' : '#3A3D40';
     const bar = (v) => v < 0
       ? { left: (80 - Math.min(-v, 100) * 0.8).toFixed(1) + '%', w: (Math.min(-v, 100) * 0.8).toFixed(1) + '%' }
       : { left: '80%', w: (Math.min(v, 25) / 25 * 20).toFixed(1) + '%' };
@@ -265,7 +265,7 @@ class RankingPage extends DCLogic {
     }));
     const nbTag = hoverNb != null
       ? { show: true, ...pct(g.bg[hoverNb].x, g.bg[hoverNb].y), name: g.bg[hoverNb].name, dev: fmtDev(g.bg[hoverNb].dev), color: devColor(g.bg[hoverNb].curve) }
-      : { show: false, left: '0%', top: '0%', name: '', dev: '', color: '#1D1D1F' };
+      : { show: false, left: '0%', top: '0%', name: '', dev: '', color: '#202020' };
 
     // Método de elevação de cada poço → ícone 3D (mesmo estilo da Ficha do poço). a = ponto do chão (poço) no ícone; b = onde fica o número.
     const LIFT = { 'POÇO-A-077': 'bm', 'POÇO-A-080': 'bm', 'POÇO-A-073': 'pcp', 'POÇO-A-019': 'bm', 'POÇO-C-069': 'pcp', 'POÇO-B-036': 'bm', 'POÇO-B-043': 'bcs', 'POÇO-B-075': 'surg' };
@@ -292,8 +292,8 @@ class RankingPage extends DCLogic {
         fill: isSel ? '#C9202D' : r.dotFill, numColor: isSel ? '#FFFFFF' : r.dotNum,
         tag: isSel || isHover,
         tagPos: (P(p[0], p[1])[1] / 474) < 0.24 ? 'top:calc(100% + 24px)' : 'bottom:calc(100% - 4px)',
-        tagBg: isSel ? accent : '#FFFFFF', tagFg: isSel ? '#FFFFFF' : '#1D1D1F',
-        ring: isSel ? ('0 0 0 3px #FFFFFF, 0 0 0 5px ' + accent) : isHover ? '0 0 0 3px #FFFFFF, 0 0 0 5px #AEAEB2' : 'none',
+        tagBg: isSel ? accent : '#FFFFFF', tagFg: isSel ? '#FFFFFF' : '#202020',
+        ring: isSel ? ('0 0 0 3px #FFFFFF, 0 0 0 5px ' + accent) : isHover ? '0 0 0 3px #FFFFFF, 0 0 0 5px #C7C9CB' : 'none',
         // Selecionado segue a profundidade (+1 no empate) para não cobrir o número de poços à frente.
         z: zOf(p[0], p[1]) + (isHover ? 50 : isSel ? 21 : 20),
         pressed: isSel ? 'true' : 'false',
@@ -315,7 +315,7 @@ class RankingPage extends DCLogic {
     const primaryOf = { 'POÇO-A-077': 'Falha no conjunto de bombeio', 'POÇO-B-075': 'Produção de areia restringindo o fluxo', 'POÇO-C-069': 'Produção de areia restringindo o fluxo', 'POÇO-A-080': 'Falha no conjunto de bombeio', 'POÇO-A-073': 'Falha no conjunto de bombeio', 'POÇO-A-019': 'Falha no conjunto de bombeio', 'POÇO-B-043': 'Avanço de água na zona produtora', 'POÇO-B-036': 'Falha no conjunto de bombeio' };
     const internalOf = { 'POÇO-A-077': '2ª falha mecânica; a anterior foi em jul/24', 'POÇO-B-075': 'Histórico de produção de areia', 'POÇO-C-069': 'Histórico de produção de areia', 'POÇO-A-080': 'Sem intervenção nos últimos 24 meses', 'POÇO-A-073': 'Sem intervenção nos últimos 24 meses', 'POÇO-A-019': 'Sem intervenção nos últimos 24 meses', 'POÇO-B-043': 'Corte de água acima de 90% há 9 meses', 'POÇO-B-036': '2ª falha mecânica; a anterior foi em ago/25' };
     const scadaOn = s.field === 'Campo Norte';
-    const tagMain = { tagBg: '#2C2C2E', tagFg: '#FFFFFF' }, tagAlt = { tagBg: '#E9E9ED', tagFg: '#1D1D1F' };
+    const tagMain = { tagBg: '#202020', tagFg: '#FFFFFF' }, tagAlt = { tagBg: '#EDEFF1', tagFg: '#202020' };
     const selHyps = reservoir
       ? [{ t: primaryOf[s.name], why: 'Os vizinhos parecidos também caíram (mediana ' + fmtDev(med) + ').', tag: 'Mais provável', ...tagMain },
          { t: 'Falha no conjunto de bombeio', why: 'Possível em paralelo: a troca da bomba resolveu 185 de 220 casos.', tag: 'Possível', ...tagAlt }]
@@ -323,9 +323,9 @@ class RankingPage extends DCLogic {
          { t: 'Queda natural do reservatório', why: 'A mediana dos vizinhos está em ' + fmtDev(med) + ' da própria curva.', tag: 'Pouco provável', ...tagAlt }];
     const confN = s.conf === 'Alta' ? 3 : s.conf === 'Média' ? 2 : 1;
     const signals = [
-      { src: 'ANP', t: s.stopped ? 'Fechado: tempo de produção zerado' : ('Produzindo ' + fmtDev(devOf[s.name]) + ' vs. a curva'), dot: s.dotFill, fg: '#1D1D1F', line: '1px solid #EFEFF2' },
-      { src: 'Interno', t: internalOf[s.name], dot: '#2C2C2E', fg: '#1D1D1F', line: '1px solid #EFEFF2' },
-      { src: 'SCADA', t: scadaOn ? (s.stopped ? 'Corrente do motor zerada desde a parada' : 'Pressão e corrente dentro do normal') : 'Ainda não integrado neste campo', dot: scadaOn ? '#248A3D' : '#C7C7CC', fg: scadaOn ? '#1D1D1F' : '#6E6E73', line: '0' }
+      { src: 'ANP', t: s.stopped ? 'Fechado: tempo de produção zerado' : ('Produzindo ' + fmtDev(devOf[s.name]) + ' vs. a curva'), dot: s.dotFill, fg: '#202020', line: '1px solid #EDEFF1' },
+      { src: 'Interno', t: internalOf[s.name], dot: '#202020', fg: '#202020', line: '1px solid #EDEFF1' },
+      { src: 'SCADA', t: scadaOn ? (s.stopped ? 'Corrente do motor zerada desde a parada' : 'Pressão e corrente dentro do normal') : 'Ainda não integrado neste campo', dot: scadaOn ? '#248A3D' : '#C7C9CB', fg: scadaOn ? '#202020' : '#686B6E', line: '0' }
     ];
     const showNb = !!st.showNb;
     const gainScore = Math.min(100, num(s.gain) / 9.9 * 100);
@@ -333,7 +333,7 @@ class RankingPage extends DCLogic {
     const nbScore = Math.max(0, Math.min(100, med - devOf[s.name]));
     const confScore = s.conf === 'Alta' ? 95 : s.conf === 'Média' ? 70 : 40;
     const prioIdx = Math.round(0.4 * gainScore + 0.2 * curveScore + 0.2 * nbScore + 0.2 * confScore);
-    const prioLvl = prioIdx >= 85 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#B42318'] : prioIdx >= 70 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EFEFF2', '#48484D'];
+    const prioLvl = prioIdx >= 85 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#C9202D'] : prioIdx >= 70 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EDEFF1', '#3A3D40'];
     const since = (s.reason.match(/desde ([a-z]{3}\/\d{2})/) || [])[1];
     const sumA = s.stopped
       ? ('Está parado desde ' + (since || 'a última medição') + ', ' + fmtDev(devOf[s.name]) + ' em relação à própria curva de Arps, enquanto poços semelhantes variaram ' + fmtDev(med) + ' no mesmo período.')
@@ -363,9 +363,9 @@ class RankingPage extends DCLogic {
       prov: [
         { src: 'ANP', t: 'Produção de out/26', when: '28/nov', dot: '#248A3D' },
         { src: 'Interno', t: 'Intervenções', when: '25/nov', dot: '#248A3D' },
-        { src: 'SCADA', t: scadaOn ? 'Equipamento' : 'Não integrado', when: scadaOn ? 'há 5 min' : '—', dot: scadaOn ? '#248A3D' : '#C7C7CC' }
+        { src: 'SCADA', t: scadaOn ? 'Equipamento' : 'Não integrado', when: scadaOn ? 'há 5 min' : '—', dot: scadaOn ? '#248A3D' : '#C7C9CB' }
       ],
-      confBars: [1, 2, 3].map((n) => ({ h: (4 + n * 4) + 'px', bg: n <= confN ? '#2C2C2E' : '#D1D1D6' })),
+      confBars: [1, 2, 3].map((n) => ({ h: (4 + n * 4) + 'px', bg: n <= confN ? '#202020' : '#C7C9CB' })),
       selConfCap: s.conf,
       selSpark: s.spark, selArps: s.arps,
       selAnpTxt: s.anp,
@@ -406,9 +406,9 @@ class RankingPage extends DCLogic {
       verdictIsWell: !reservoir, verdictIsRes: reservoir,
       selDevTxt: fmtDev(selDev), selBar: bar(selDev),
       medDevTxt: fmtDev(med), medBar: bar(med),
-      medColor: med <= -10 ? '#A3360B' : med >= 6 ? '#1E7B34' : '#1D1D1F',
+      medColor: med <= -10 ? '#A3360B' : med >= 6 ? '#1E7B34' : '#202020',
       statusFilter: status,
-      lgStatus: [['Produzindo', 'Produzindo', '#248A3D', 'em produção'], ['Fechado', 'Fechado', '#6E6E73', 'fechados'], ['Abandonado temporariamente', 'Abandonado', '#C93400', 'abandonados temporariamente']].map(([v, label, c, w]) => ({
+      lgStatus: [['Produzindo', 'Produzindo', '#248A3D', 'em produção'], ['Fechado', 'Fechado', '#686B6E', 'fechados'], ['Abandonado temporariamente', 'Abandonado', '#C93400', 'abandonados temporariamente']].map(([v, label, c, w]) => ({
         label, c,
         on: status === v ? 'true' : 'false',
         bg: status === v ? 'rgba(0,0,0,0.07)' : 'transparent',
@@ -462,9 +462,9 @@ RankingPage.prototype.template = function (v) {
         {" "}
         <ChatIA ctx={"fila"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={v.chatWell} />
         {" "}
-        <div style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", display: "flex", flexDirection: "column" }}>
+        <div style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "25px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7", height: "25px" }}>
             {" "}
             <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
@@ -492,7 +492,7 @@ RankingPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "8px 8px 4px" }}>
+              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
                 {"Fluxo"}
               </div>
               {" "}
@@ -510,7 +510,7 @@ RankingPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/pocos/POCO-B-036">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/pocos/POCO-B-036">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M8 2v12M5 14h6M6 5h4"></path>
@@ -521,7 +521,7 @@ RankingPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/acompanhamento">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
@@ -531,12 +531,12 @@ RankingPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Acompanhamento"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"3"}
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/resultados">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
@@ -559,12 +559,12 @@ RankingPage.prototype.template = function (v) {
                   {"Ranking de Poços"}
                 </h1>
                 {" "}
-                <div role="group" aria-label="Filtrar por campo" style={{ display: "flex", alignItems: "center", gap: "2px", flex: "0 0 auto", background: "#EDEDF0", borderRadius: "8px", padding: "2px" }}>
+                <div role="group" aria-label="Filtrar por campo" style={{ display: "flex", alignItems: "center", gap: "2px", flex: "0 0 auto", background: "#EDEFF1", borderRadius: "8px", padding: "2px" }}>
                   {" "}
                   {(v.fieldTabs || []).map((t: any, $index: number) => (
                     <Fragment key={$index}>
                       {" "}
-                      <button onClick={t.pick} aria-pressed={t.pressed} style={{ border: "0", background: t.bg, boxShadow: t.shadow, borderRadius: "6px", height: "24px", padding: "0 12px", fontFamily: "inherit", fontSize: "12px", fontWeight: t.fw, color: "#1D1D1F", whiteSpace: "nowrap", cursor: "pointer" }}>
+                      <button onClick={t.pick} aria-pressed={t.pressed} style={{ border: "0", background: t.bg, boxShadow: t.shadow, borderRadius: "6px", height: "24px", padding: "0 12px", fontFamily: "inherit", fontSize: "12px", fontWeight: t.fw, color: "#202020", whiteSpace: "nowrap", cursor: "pointer" }}>
                         {t.label}
                       </button>
                       {" "}
@@ -573,9 +573,9 @@ RankingPage.prototype.template = function (v) {
                   {" "}
                 </div>
                 {" "}
-                <label style={{ display: "flex", alignItems: "center", gap: "6px", flex: "0 0 auto", width: "220px", height: "28px", boxSizing: "border-box", padding: "0 10px", background: "#FFFFFF", border: "1px solid #D9D9DE", borderRadius: "8px" }}>
+                <label style={{ display: "flex", alignItems: "center", gap: "6px", flex: "0 0 auto", width: "220px", height: "28px", boxSizing: "border-box", padding: "0 10px", background: "#FFFFFF", border: "1px solid #C7C9CB", borderRadius: "8px" }}>
                   {" "}
-                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#6E6E73" strokeWidth="1.5" aria-hidden="true">
+                  <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="#686B6E" strokeWidth="1.5" aria-hidden="true">
                     <circle cx="7" cy="7" r="4.5"></circle>
                     <path d="M10.5 10.5L14 14"></path>
                   </svg>
@@ -614,18 +614,18 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                       <path d={v.iso.b4} fill="#C8CDD4"></path>
                       {" "}
-                      <polygon points={v.iso.nTop} fill="#FFFFFF" stroke="#D3D7DC" strokeWidth="1" strokeLinejoin="round"></polygon>
+                      <polygon points={v.iso.nTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
                       {" "}
-                      <polygon points={v.iso.sTop} fill="#FFFFFF" stroke="#D3D7DC" strokeWidth="1" strokeLinejoin="round"></polygon>
+                      <polygon points={v.iso.sTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
                       {" "}
-                      <polygon points={v.iso.lTop} fill="#FFFFFF" stroke="#D3D7DC" strokeWidth="1" strokeLinejoin="round"></polygon>
+                      <polygon points={v.iso.lTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
                       {" "}
                     </svg>
                     {" "}
                     {(v.fieldLabels || []).map((f: any, $index: number) => (
                       <Fragment key={$index}>
                         {" "}
-                        <span style={{ position: "absolute", left: f.left, top: f.top, transform: "translate(-50%,-50%)", fontSize: "11px", fontWeight: "600", color: "#6E6E73", letterSpacing: "0.3px", whiteSpace: "nowrap", pointerEvents: "none" }}>
+                        <span style={{ position: "absolute", left: f.left, top: f.top, transform: "translate(-50%,-50%)", fontSize: "11px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.3px", whiteSpace: "nowrap", pointerEvents: "none" }}>
                           {f.label}
                         </span>
                         {" "}
@@ -653,8 +653,8 @@ RankingPage.prototype.template = function (v) {
                         {" "}
                         <span aria-hidden="true" style={{ position: "absolute", left: e.left, top: e.top, transform: "translate(-50%,-78%)", width: `${s_(e.w)}px`, height: `${s_(e.h)}px`, pointerEvents: "none", display: "block", zIndex: e.z }}>
                           <svg width="100%" height="100%" viewBox="0 0 18 20" style={{ display: "block" }}>
-                            <path d="M9 1L17 5L9 9L1 5z" fill="#C7C7CC"></path>
-                            <path d="M1 5L9 9V19L1 15z" fill="#8E8E93"></path>
+                            <path d="M9 1L17 5L9 9L1 5z" fill="#C7C9CB"></path>
+                            <path d="M1 5L9 9V19L1 15z" fill="#686B6E"></path>
                             <path d="M17 5L9 9V19L17 15z" fill="#636366"></path>
                           </svg>
                         </span>
@@ -677,7 +677,7 @@ RankingPage.prototype.template = function (v) {
                     {v.nbTag.show ? (
                       <>
                         {" "}
-                        <span aria-hidden="true" style={{ position: "absolute", left: v.nbTag.left, top: v.nbTag.top, transform: "translate(-50%,8px)", whiteSpace: "nowrap", fontSize: "12px", color: "#1D1D1F", background: "#FFFFFF", border: "1px solid #E3E3E8", borderRadius: "6px", padding: "2px 7px", boxShadow: "0 2px 6px rgba(0,0,0,0.12)", pointerEvents: "none", zIndex: "130" }}>
+                        <span aria-hidden="true" style={{ position: "absolute", left: v.nbTag.left, top: v.nbTag.top, transform: "translate(-50%,8px)", whiteSpace: "nowrap", fontSize: "12px", color: "#202020", background: "#FFFFFF", border: "1px solid #E3E5E7", borderRadius: "6px", padding: "2px 7px", boxShadow: "0 2px 6px rgba(0,0,0,0.12)", pointerEvents: "none", zIndex: "130" }}>
                           {v.nbTag.name}{" "}
                           <b style={{ fontWeight: "700", color: v.nbTag.color }}>
                             {v.nbTag.dev}
@@ -729,7 +729,7 @@ RankingPage.prototype.template = function (v) {
                     {v.empty ? (
                       <>
                         {" "}
-                        <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", background: "#FFFFFF", border: "1px solid #E3E3E8", borderRadius: "8px", padding: "10px 14px", color: "#6E6E73", zIndex: "140" }}>
+                        <div style={{ position: "absolute", left: "50%", top: "50%", transform: "translate(-50%,-50%)", background: "#FFFFFF", border: "1px solid #E3E5E7", borderRadius: "8px", padding: "10px 14px", color: "#686B6E", zIndex: "140" }}>
                           {"Nenhum poço da fila com este filtro."}
                         </div>
                         {" "}
@@ -738,12 +738,12 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div aria-label="Legenda e filtro do mapa" onPointerDown={v.stop} style={{ position: "absolute", top: "14px", left: "14px", zIndex: "150", display: "flex", flexWrap: "nowrap", alignItems: "center", gap: "2px", padding: "3px", borderRadius: "999px", background: "rgba(255,255,255,0.88)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.07)", fontSize: "11px", color: "#3C3C43", whiteSpace: "nowrap" }}>
+                  <div aria-label="Legenda e filtro do mapa" onPointerDown={v.stop} style={{ position: "absolute", top: "14px", left: "14px", zIndex: "150", display: "flex", flexWrap: "nowrap", alignItems: "center", gap: "2px", padding: "3px", borderRadius: "999px", background: "rgba(255,255,255,0.88)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.07)", fontSize: "11px", color: "#3A3D40", whiteSpace: "nowrap" }}>
                     {" "}
                     {(v.lgStatus || []).map((g: any, $index: number) => (
                       <Fragment key={$index}>
                         {" "}
-                        <button onClick={g.pick} aria-pressed={g.on} title={g.tip} style={{ display: "flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: g.bg, opacity: g.op, fontFamily: "inherit", fontSize: "11px", color: "#1D1D1F", cursor: "pointer" }}>
+                        <button onClick={g.pick} aria-pressed={g.on} title={g.tip} style={{ display: "flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: g.bg, opacity: g.op, fontFamily: "inherit", fontSize: "11px", color: "#202020", cursor: "pointer" }}>
                           <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: g.c }}></span>
                           {g.label}
                         </button>
@@ -753,12 +753,12 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <span aria-hidden="true" style={{ width: "1px", height: "12px", margin: "0 3px", background: "#DCDCE0" }}></span>
                     {" "}
-                    <button onClick={v.lgNb.pick} aria-pressed={v.lgNb.on} title="Mostrar ou ocultar vizinhos (abaixo, dentro e acima da própria curva)" style={{ display: "flex", alignItems: "center", gap: "2px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: "transparent", opacity: v.lgNb.op, fontFamily: "inherit", fontSize: "11px", color: "#1D1D1F", cursor: "pointer" }}>
+                    <button onClick={v.lgNb.pick} aria-pressed={v.lgNb.on} title="Mostrar ou ocultar vizinhos (abaixo, dentro e acima da própria curva)" style={{ display: "flex", alignItems: "center", gap: "2px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: "transparent", opacity: v.lgNb.op, fontFamily: "inherit", fontSize: "11px", color: "#202020", cursor: "pointer" }}>
                       <svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true">
                         <path d="M1.6 2.6h10.8L7 12.4z" fill="#C2410C"></path>
                       </svg>
                       <svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true">
-                        <path d="M7 0.8L13.2 7L7 13.2L0.8 7z" fill="#0A64D6"></path>
+                        <path d="M7 0.8L13.2 7L7 13.2L0.8 7z" fill="#202020"></path>
                       </svg>
                       <svg width="9" height="9" viewBox="0 0 14 14" aria-hidden="true">
                         <path d="M7 1.6L12.4 11.4H1.6z" fill="#1E8E3E"></path>
@@ -766,9 +766,9 @@ RankingPage.prototype.template = function (v) {
                       {" Vizinhos"}
                     </button>
                     {" "}
-                    <button onClick={v.lgSt.pick} aria-pressed={v.lgSt.on} title="Mostrar ou ocultar estações coletoras" style={{ display: "none", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: "transparent", opacity: v.lgSt.op, fontFamily: "inherit", fontSize: "11px", color: "#1D1D1F", cursor: "pointer" }}>
+                    <button onClick={v.lgSt.pick} aria-pressed={v.lgSt.on} title="Mostrar ou ocultar estações coletoras" style={{ display: "none", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px", border: "0", borderRadius: "999px", background: "transparent", opacity: v.lgSt.op, fontFamily: "inherit", fontSize: "11px", color: "#202020", cursor: "pointer" }}>
                       <svg width="9" height="9" viewBox="0 0 16 16" aria-hidden="true">
-                        <rect x="1" y="1" width="14" height="14" rx="3.5" fill="#8E8E93"></rect>
+                        <rect x="1" y="1" width="14" height="14" rx="3.5" fill="#686B6E"></rect>
                       </svg>
                       {"Estações"}
                     </button>
@@ -781,14 +781,14 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                       <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" style={{ transform: "rotate(39deg)" }}>
                         <path d="M12 3.5l2.6 8.5H9.4z" fill="#C9202D"></path>
-                        <path d="M12 20.5L9.4 12h5.2z" fill="#AEAEB2"></path>
+                        <path d="M12 20.5L9.4 12h5.2z" fill="#C7C9CB"></path>
                       </svg>
                       {" "}
                     </button>
                     {" "}
                     <div role="group" aria-label="Zoom do mapa" title={v.zoomPct} style={{ display: "flex", flexDirection: "column", width: "32px", borderRadius: "9px", overflow: "hidden", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.8)", backdropFilter: "blur(20px) saturate(180%)", WebkitBackdropFilter: "blur(20px) saturate(180%)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)" }}>
                       {" "}
-                      <button onClick={v.zoomIn} aria-label="Aproximar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                      <button onClick={v.zoomIn} aria-label="Aproximar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                           <path d="M6 1.5v9M1.5 6h9"></path>
                         </svg>
@@ -796,7 +796,7 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                       <span aria-hidden="true" style={{ display: "block", height: "1px", margin: "0 7px", background: "rgba(60,60,67,0.18)" }}></span>
                       {" "}
-                      <button onClick={v.zoomOut} aria-label="Afastar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                      <button onClick={v.zoomOut} aria-label="Afastar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                         <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                           <path d="M1.5 6h9"></path>
                         </svg>
@@ -814,7 +814,7 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <div style={{ minWidth: "760px" }}>
                       {" "}
-                      <div style={{ position: "sticky", top: "0", zIndex: "2", display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", padding: "6px 12px", fontSize: "11px", fontWeight: "600", color: "#6E6E73", borderBottom: "1px solid #E3E3E8", background: "#FAFAFB", height: "18px" }}>
+                      <div style={{ position: "sticky", top: "0", zIndex: "2", display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", padding: "6px 12px", fontSize: "11px", fontWeight: "600", color: "#686B6E", borderBottom: "1px solid #E3E5E7", background: "#FAFAFB", height: "18px" }}>
                         {" "}
                         <span>
                           {"#"}
@@ -844,7 +844,7 @@ RankingPage.prototype.template = function (v) {
                       {(v.rows || []).map((r: any, $index: number) => (
                         <Fragment key={$index}>
                           {" "}
-                          <button onClick={r.pick} onMouseEnter={r.enter} onMouseLeave={r.leave} aria-pressed={r.expanded} style={{ display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", alignItems: "center", width: "100%", textAlign: "left", border: "0", padding: "4px 12px", fontSize: "13px", color: "#1D1D1F", background: r.rowBg, cursor: "pointer", height: "48px" }}>
+                          <button onClick={r.pick} onMouseEnter={r.enter} onMouseLeave={r.leave} aria-pressed={r.expanded} style={{ display: "grid", gridTemplateColumns: "36px minmax(130px,1.2fr) 104px 140px 116px 76px 120px", gap: "8px", alignItems: "center", width: "100%", textAlign: "left", border: "0", padding: "4px 12px", fontSize: "13px", color: "#202020", background: r.rowBg, cursor: "pointer", height: "48px" }}>
                             {" "}
                             <span style={{ width: "22px", height: "22px", borderRadius: "50%", boxSizing: "border-box", border: "0", background: r.dotFill, color: r.dotNum, fontSize: "11px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center" }}>
                               {r.rank}
@@ -854,11 +854,11 @@ RankingPage.prototype.template = function (v) {
                               {r.name}
                             </span>
                             {" "}
-                            <span style={{ color: "#48484D" }}>
+                            <span style={{ color: "#3A3D40" }}>
                               {r.field}
                             </span>
                             {" "}
-                            <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#1D1D1F", whiteSpace: "nowrap" }}>
+                            <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#202020", whiteSpace: "nowrap" }}>
                               <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: r.anpDot, flex: "0 0 8px" }}></span>
                               {r.anp}
                             </span>
@@ -880,7 +880,7 @@ RankingPage.prototype.template = function (v) {
                                 {r.gain}
                               </b>
                               {" "}
-                              <span style={{ color: "#6E6E73", fontSize: "12px" }}>
+                              <span style={{ color: "#686B6E", fontSize: "12px" }}>
                                 {"bbl/dia"}
                               </span>
                             </span>
@@ -893,7 +893,7 @@ RankingPage.prototype.template = function (v) {
                       {v.empty ? (
                         <>
                           {" "}
-                          <div style={{ padding: "24px 14px", color: "#6E6E73", textAlign: "center" }}>
+                          <div style={{ padding: "24px 14px", color: "#686B6E", textAlign: "center" }}>
                             {"Nenhum poço da fila com este filtro."}
                           </div>
                           {" "}
@@ -909,7 +909,7 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                       <div style={{ position: "absolute", left: "0", right: "0", bottom: "0", height: "72px", background: "linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0.92) 60%, #FFFFFF)", pointerEvents: "none", display: "flex", alignItems: "flex-end", justifyContent: "center", paddingBottom: "8px", boxSizing: "border-box", zIndex: "3" }}>
                         {" "}
-                        <button onClick={v.scrollMore} style={{ pointerEvents: "auto", display: "flex", alignItems: "center", gap: "6px", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: "999px", padding: "4px 12px", fontSize: "12px", fontWeight: "500", color: "#1D1D1F", boxShadow: "0 1px 4px rgba(0,0,0,0.12)", cursor: "pointer" }}>
+                        <button onClick={v.scrollMore} style={{ pointerEvents: "auto", display: "flex", alignItems: "center", gap: "6px", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(12px)", WebkitBackdropFilter: "blur(12px)", borderRadius: "999px", padding: "4px 12px", fontSize: "12px", fontWeight: "500", color: "#202020", boxShadow: "0 1px 4px rgba(0,0,0,0.12)", cursor: "pointer" }}>
                           <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                             <path d="M2 3.5L5 6.5L8 3.5"></path>
                           </svg>
@@ -925,12 +925,12 @@ RankingPage.prototype.template = function (v) {
                 {" "}
                 <aside aria-label="Resumo de triagem do poço" style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "330px", zIndex: "20", overflow: "hidden", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", background: "rgba(251,251,252,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
                   {" "}
-                  <div aria-label="Urgência" style={{ padding: "16px 18px 14px", borderBottom: "1px solid #E9E9ED", display: "flex", flexDirection: "row", gap: "8px", flex: "0 0 auto" }}>
+                  <div aria-label="Urgência" style={{ padding: "16px 18px 14px", borderBottom: "1px solid #EDEFF1", display: "flex", flexDirection: "row", gap: "8px", flex: "0 0 auto" }}>
                     {" "}
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px", justifyContent: "center" }}>
                       {" "}
                       <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", flexWrap: "wrap", gap: "6px 10px", alignItems: "center" }}>
-                        <span style={{ fontSize: "21px", fontWeight: "700", letterSpacing: "-0.3px", color: "#1D1D1F", whiteSpace: "nowrap" }}>
+                        <span style={{ fontSize: "21px", fontWeight: "700", letterSpacing: "-0.3px", color: "#202020", whiteSpace: "nowrap" }}>
                           {v.selName}
                         </span>
                         <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", background: v.prioBg, color: v.prioFg, borderRadius: "999px", padding: "4px 10px 4px 8px", fontSize: "12px", fontWeight: "700", whiteSpace: "nowrap", lineHeight: "1.2", flex: "0 0 auto" }}>
@@ -938,7 +938,7 @@ RankingPage.prototype.template = function (v) {
                           {v.prioLabel}
                         </span>
                       </div>
-                      <span title="Método de elevação" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "5px", height: "13px", marginTop: "4px", padding: "0 9px 0 7px", borderRadius: "6px", background: "#F2F2F5", border: "1px solid #E3E3E8", fontSize: "11.5px", fontWeight: "500", color: "#3C3C43", whiteSpace: "nowrap", width: "105px" }}>
+                      <span title="Método de elevação" style={{ alignSelf: "flex-start", display: "inline-flex", alignItems: "center", gap: "5px", height: "13px", marginTop: "4px", padding: "0 9px 0 7px", borderRadius: "6px", background: "#F7F7F7", border: "1px solid #E3E5E7", fontSize: "11.5px", fontWeight: "500", color: "#3A3D40", whiteSpace: "nowrap", width: "105px" }}>
                         <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "none" }}>
                           <path d="M2 14h12M5 14V9l3-2 3 2v5M8 7V2M5.5 4.5L8 2l2.5 2.5"></path>
                         </svg>
@@ -955,7 +955,7 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
                         {" "}
-                        <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                        <span style={{ fontSize: "11px", color: "#686B6E" }}>
                           {"Ganho potencial estimado"}<Selo id="iaGanho" />
                         </span>
                         {" "}
@@ -968,7 +968,7 @@ RankingPage.prototype.template = function (v) {
                           </span>
                         </div>
                         {" "}
-                        <span style={{ fontSize: "11px", color: "#8E8E93" }}>
+                        <span style={{ fontSize: "11px", color: "#686B6E" }}>
                           {"Faixa provável: "}{v.selLow}{"–"}{v.selHigh}
                         </span>
                         {" "}
@@ -978,15 +978,15 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <div aria-label="Motivo principal" style={{ display: "flex", flexDirection: "column", gap: "4px", paddingLeft: "12px", borderLeft: `3px solid ${s_(v.prioFg)}` }}>
                       {" "}
-                      <span style={{ fontSize: "11px", fontWeight: "600", color: "#8E8E93", letterSpacing: "0.4px", textTransform: "uppercase" }}>
+                      <span style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.4px", textTransform: "uppercase" }}>
                         {"Motivo principal"}<Selo id="calcMotivo" />
                       </span>
                       {" "}
-                      <span style={{ fontSize: "16px", fontWeight: "700", letterSpacing: "-0.2px", color: "#1D1D1F" }}>
+                      <span style={{ fontSize: "16px", fontWeight: "700", letterSpacing: "-0.2px", color: "#202020" }}>
                         {v.motivoTitle}
                       </span>
                       {" "}
-                      <span style={{ fontSize: "12px", color: "#6E6E73" }}>
+                      <span style={{ fontSize: "12px", color: "#686B6E" }}>
                         {v.motivoSub}
                       </span>
                       {" "}
@@ -994,28 +994,28 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <div aria-label="Evidências" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                       {" "}
-                      <span style={{ fontSize: "11px", fontWeight: "600", color: "#8E8E93", letterSpacing: "0.4px", textTransform: "uppercase" }}>
+                      <span style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.4px", textTransform: "uppercase" }}>
                         {"Evidências"}
                       </span>
                       {" "}
                       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                         {" "}
                         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px" }}>
-                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#1D1D1F" }}>
+                          <span style={{ fontSize: "12px", fontWeight: "600", color: "#202020" }}>
                             {"Histórico de rendimento"}<Selo id="calcCurva" />
                           </span>
-                          <span style={{ fontSize: "11px", fontWeight: "600", color: "#B42318" }}>
+                          <span style={{ fontSize: "11px", fontWeight: "600", color: "#C9202D" }}>
                             {v.curveTag}
                           </span>
                         </div>
                         {" "}
-                        <svg width="100%" height="44" viewBox="0 0 64 20" preserveAspectRatio="none" role="img" aria-label="Produção real comparada à curva de Arps esperada" style={{ display: "block", background: "#F7F7F9", borderRadius: "6px" }}>
+                        <svg width="100%" height="44" viewBox="0 0 64 20" preserveAspectRatio="none" role="img" aria-label="Produção real comparada à curva de Arps esperada" style={{ display: "block", background: "#F7F7F7", borderRadius: "6px" }}>
                           <polygon points={v.gapArea} fill="rgba(180,35,24,0.14)"></polygon>
-                          <polyline points={v.selArps} fill="none" stroke="#AEAEB2" strokeWidth="1" strokeDasharray="3 2" vectorEffect="non-scaling-stroke"></polyline>
-                          <polyline points={v.selSpark} fill="none" stroke="#1D1D1F" strokeWidth="1.8" vectorEffect="non-scaling-stroke"></polyline>
+                          <polyline points={v.selArps} fill="none" stroke="#C7C9CB" strokeWidth="1" strokeDasharray="3 2" vectorEffect="non-scaling-stroke"></polyline>
+                          <polyline points={v.selSpark} fill="none" stroke="#202020" strokeWidth="1.8" vectorEffect="non-scaling-stroke"></polyline>
                         </svg>
                         {" "}
-                        <span style={{ fontSize: "10.5px", color: "#8E8E93" }}>
+                        <span style={{ fontSize: "10.5px", color: "#686B6E" }}>
                           {"Linha cheia: produção real · tracejada: curva esperada"}
                         </span>
                         {" "}
@@ -1035,7 +1035,7 @@ RankingPage.prototype.template = function (v) {
                           {"Próximo passo sugerido"}<Selo id="calcProxPasso" />
                         </span>
                         {" "}
-                        <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.35", color: "#1D1D1F" }}>
+                        <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.35", color: "#202020" }}>
                           {v.nextTxt}
                         </span>
                         {" "}
@@ -1045,7 +1045,7 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div aria-label="Ações" style={{ padding: "12px 18px 16px", borderTop: "1px solid #E9E9ED", display: "flex", flexDirection: "column", gap: "8px", flex: "0 0 auto" }}>
+                  <div aria-label="Ações" style={{ padding: "12px 18px 16px", borderTop: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "8px", flex: "0 0 auto" }}>
                     {" "}
                     <Link style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", height: "36px", boxSizing: "border-box", background: "#C9202D", color: "#FFFFFF", borderRadius: "6px", fontSize: "13px", fontWeight: "600", textDecoration: "none" }} to={"/pocos/" + slugPoco(v.selName)}>
                       {"Investigar na ficha do poço"}

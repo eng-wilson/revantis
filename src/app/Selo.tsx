@@ -164,6 +164,11 @@ const SELOS = {
     demo: 'texto escrito para a demonstração.',
     real: 'lição registrada pela engenharia ao encerrar o caso.',
   },
+  simOperadora: {
+    tipo: 'sim', titulo: 'Operadoras e números de exemplo',
+    demo: 'operadoras, campos e contagens são fictícios, no formato do cadastro público da ANP.',
+    real: 'cadastro de operadores e produção mensal por poço publicados pela ANP.',
+  },
   simConfianca: {
     tipo: 'sim', titulo: 'Confiança do ranking',
     demo: 'correlação e erro são valores de exemplo.',

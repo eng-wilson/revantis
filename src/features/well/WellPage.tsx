@@ -8,7 +8,7 @@ import { Selo } from '../../app/Selo';
 import { DCLogic, s_, css_ } from '../../app/dc';
 import { METODOS, POCO_DETALHADO, pocoPorSlug } from '../../data/pocos';
 
-const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
+const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
 class WellPage extends DCLogic {
   constructor(props) { super(props); this.state = { picked: 0, price: 70, cost: null }; }
@@ -139,7 +139,7 @@ class WellPage extends DCLogic {
       hPos = { x: (x / 6.4).toFixed(2) + '%', yo: (yo / 2).toFixed(2) + '%', ya: (ya / 2).toFixed(2) + '%' };
       const o = DATA.oil[hm], w = DATA.wat[hm], d = Math.round((o / DATA.arps[hm] - 1) * 100);
       const [mm, yy] = DATA.lab[hm].split('/');
-      mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d <= -20 ? '#A1261B' : '#1D1D1F',
+      mt = { mes: mm + '/20' + yy, oil: f1(o), arps: f1(DATA.arps[hm]), diff: (d > 0 ? '+' : d < 0 ? '−' : '') + Math.abs(d) + '%', dcor: d <= -20 ? '#C9202D' : '#202020',
         wc: o + w > 0 ? Math.round(100 * w / (o + w)) + '%' : 'sem produção', h: DATA.h[hm] + ' h',
         viz: DATA.b25[hm] != null ? f1(DATA.b25[hm]) + ' a ' + f1(DATA.b75[hm]) + ' bbl/dia' : '—', flag: hm >= DATA.prob ? 'Abaixo do esperado desde ' + DATA.lab[DATA.prob] : '',
         pos: x > 420 ? 'left:' + pct(x) + ';transform:translateX(calc(-100% - 14px))' : 'left:' + pct(x) + ';transform:translateX(14px)' };
@@ -183,7 +183,7 @@ class WellPage extends DCLogic {
       title: isArps ? 'Produção de óleo' : 'Água × petróleo',
       info: isArps ? 'bbl/dia · curva de Arps com declínio de 19,5% ao ano · faixa cinza: metade central dos vizinhos' : 'Proporção de água e de petróleo no líquido produzido; cinza: mês parado',
       headVal: isArps ? headDiff : headWc, headSub: isArps ? 'vs. curva de Arps · ' + DATA.lab[hi] : 'de água · ' + DATA.lab[lastProd],
-      headCor: isArps && headD <= -20 ? '#A1261B' : '#1D1D1F',
+      headCor: isArps && headD <= -20 ? '#C9202D' : '#202020',
       viewV: view, rangeV: range,
       setView: (e) => this.setState({ view: e.target.value, tip: null, hm: null }),
       setRange: (e) => { const k = e.target.value; this.setState(k === 'custom' ? { range: k, from: lo, to: hi } : { range: k }); },
@@ -217,10 +217,10 @@ class WellPage extends DCLogic {
     const options = allOpts.map((o, i) => ({
       name: o.name,
       letter: String.fromCharCode(65 + i),
-      ring: i === selI ? accent : '#C7C7CC', dotOp: i === selI ? 1 : 0,
+      ring: i === selI ? accent : '#C7C9CB', dotOp: i === selI ? 1 : 0,
       tag: o.custom ? 'Seu plano' : (i === 0 ? 'Sugerida' : ''), tagD: o.custom || i === 0 ? 'inline-block' : 'none',
-      border: i === selI ? '1px solid ' + accent : (i === simI ? '1px solid #C7C7CC' : '1px solid transparent'),
-      bg: i === selI ? '#F5F5F7' : '#FFFFFF',
+      border: i === selI ? '1px solid ' + accent : (i === simI ? '1px solid #C7C9CB' : '1px solid transparent'),
+      bg: i === selI ? '#F7F7F7' : '#FFFFFF',
       gain: '+' + o.g.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 }),
       pct: Math.round(o.p * 100) + '%', cases: o.n ? 'em ' + o.n + ' casos' : 'sua estimativa',
       costK: fmtK(o.cost), days: o.days,
@@ -235,7 +235,7 @@ class WellPage extends DCLogic {
     const phase = st.phase || 'hoje', scada = st.scada !== false;
     const isHoje = phase === 'hoje', isDur = phase === 'durante', isDep = phase === 'depois';
     const f1d = (x) => x.toLocaleString('pt-BR', { minimumFractionDigits: 1, maximumFractionDigits: 1 });
-    const CH = { ANP: ['rgba(10,100,214,0.10)', '#0A4FA8'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'], Simulado: ['rgba(88,86,214,0.12)', '#3634A3'], off: ['#EFEFF2', '#8E8E93'] };
+    const CH = { ANP: ['rgba(10,100,214,0.10)', '#202020'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'], Simulado: ['rgba(88,86,214,0.12)', '#3634A3'], off: ['#EDEFF1', '#686B6E'] };
     const oilNow = isHoje ? 1.13 : isDur ? 0 : so.g, watNow = isHoje ? 1.52 : isDur ? 0 : so.g * 1.33;
     const fillP = Math.round(Math.min(92, 62 + 24 * Math.min(1, so.g / 6.2)));
     const aboveM = isHoje ? 380 : isDur ? 520 : 40;
@@ -319,10 +319,10 @@ class WellPage extends DCLogic {
     ];
     if (isDur) SN.push({ k: 'rig', short: 'Sonda', label: 'Sonda no poço', src: 'Operadora', at: [30, 48, 35], hb: [26, 45, 0, 34, 50.5, 32.5], bad: false,
       v: { durante: [simDays + ' dias', 'custo de ' + fmt(simCost), simDays + ' dias'] } });
-    const SCol = (s, locked) => locked ? '#979B9E' : isDep ? '#217A43' : isDur ? (s.k === 'rig' ? '#A15C08' : '#74787C') : (s.bad ? '#B42318' : '#74787C');
+    const SCol = (s, locked) => locked ? '#979B9E' : isDep ? '#217A43' : isDur ? (s.k === 'rig' ? '#A15C08' : '#686B6E') : (s.bad ? '#C9202D' : '#686B6E');
     const defK = isDur ? 'rig' : isDep ? 'oil' : (scada ? 'fill' : 'oil');
     const actK = SN.some((s) => s.k === st.sens) ? st.sens : defK;
-    let tip = {}, hl = { T: '', L: '', R: '' }, hlC = '#8E8E93';
+    let tip = {}, hl = { T: '', L: '', R: '' }, hlC = '#686B6E';
     const smarks = SN.map((s) => {
       const locked = !scada && s.src === 'SCADA';
       const vv = s.v[phase] || ['—', '', '—'];
@@ -338,7 +338,7 @@ class WellPage extends DCLogic {
           val: locked ? 'Sem leitura hoje' : vv[0], sub: locked ? 'Disponível ao integrar o SCADA da operadora' : vv[1] };
       }
       return { left: (mx / 1600 * 100).toFixed(2) + '%', top: (my / 1000 * 100).toFixed(2) + '%', sz: on ? '18px' : '14px', on: on ? 'true' : 'false',
-        border: on ? '2px solid #FFFFFF' : locked ? '1.5px dashed #AEAEB2' : '1.5px solid #1D1D1F', bg: on ? '#C9202D' : '#FFFFFF', dot: on ? '#FFFFFF' : c,
+        border: on ? '2px solid #FFFFFF' : locked ? '1.5px dashed #C7C9CB' : '1.5px solid #202020', bg: on ? '#C9202D' : '#FFFFFF', dot: on ? '#FFFFFF' : c,
         aria: s.label + ': ' + (locked ? 'disponível ao integrar SCADA' : vv[0]),
         pick: () => this.setState({ sens: s.k }),
         short: s.short, val: locked ? '—' : vv[2],
@@ -364,7 +364,7 @@ class WellPage extends DCLogic {
       cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
       fluidY: fluidY.toFixed(1), fluidH: (291 - fluidY).toFixed(1), fluidOp: scada ? 0.85 : 0.3, fluidQ: scada ? '' : '?', fluidTy: (fluidY + 4).toFixed(1),
-      rodOp: isDur ? 0 : 1, pumpC: isDur ? '#FF9500' : isDep ? '#248A3D' : (scada ? '#C93400' : '#6E6E73'),
+      rodOp: isDur ? 0 : 1, pumpC: isDur ? '#C9202D' : isDep ? '#248A3D' : (scada ? '#C93400' : '#686B6E'),
       pjOp: isDur ? 0.25 : 1, rigOp: isDur ? 1 : 0, rigTxt: isDur ? 'sonda no poço · ' + simDays + ' dias' : '',
       beamA: isDep ? 'mpBeam ' + cyc + ' ease-in-out infinite' : 'none', rodA: isDep ? 'mpRod ' + cyc + ' ease-in-out infinite' : 'none', crankA: isDep ? 'mpCrank ' + cyc + ' linear infinite' : 'none',
       flowA: isDep ? 'mpFlow 1.4s linear infinite' : 'none', flowOp: isDep ? 1 : 0
@@ -376,38 +376,38 @@ class WellPage extends DCLogic {
     const tlP = Math.max(0, tlPay - tlS);
     const tl = { sW: tlS.toFixed(1) + '%', pW: tlP.toFixed(1) + '%', lW: Math.max(0, 100 - tlS - tlP).toFixed(1) + '%', payL: tlPay.toFixed(1) + '%',
       payTxt: payM != null ? 'se paga em ' + kPay : 'não se paga em 12 meses', payT: tlPay < 15 ? 'none' : tlPay > 80 ? 'translateX(-100%)' : 'translateX(-50%)' };
-    const EVC = { ok: '#3B6D11', fail: '#A32D2D', drop: '#D85A30', stop: '#5F5E5A', flat: '#AEAEB2' };
+    const EVC = { ok: '#3B6D11', fail: '#A32D2D', drop: '#D85A30', stop: '#5F5E5A', flat: '#C7C9CB' };
     const events = [
-      { i: 24.9, d: 'jan/2025', k: 'fail', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#A1261B', src: 'Operadora', iv: 24 },
-      { i: 29.5, d: 'jun/2025', k: 'stop', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#1D1D1F', src: 'ANP' },
+      { i: 24.9, d: 'jan/2025', k: 'fail', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#C9202D', src: 'Operadora', iv: 24 },
+      { i: 29.5, d: 'jun/2025', k: 'stop', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#202020', src: 'ANP' },
       { i: 31.6, d: 'ago/2025', k: 'ok', t: 'Troca da bomba (18 a 20/08): falha por desgaste do pistão.', note: 'Resolveu: +5,2 bbl/dia', noteFg: '#1E6B30', src: 'Operadora', iv: 31 },
-      { i: 41, d: 'jun/2026', k: 'flat', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#1D1D1F', src: 'ANP' },
-      { i: 44, d: 'set/2026', k: 'drop', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#1D1D1F', src: 'ANP' },
-      { i: 45, d: 'out/2026', k: 'stop', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#1D1D1F', src: 'ANP' }
+      { i: 41, d: 'jun/2026', k: 'flat', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#202020', src: 'ANP' },
+      { i: 44, d: 'set/2026', k: 'drop', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#202020', src: 'ANP' },
+      { i: 45, d: 'out/2026', k: 'stop', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#202020', src: 'ANP' }
     ].map((e, k) => ({ ...e, n: k }));
     const evVis = events.filter((e) => e.i >= lo && e.i <= hi);
     const evSel = (st.ev != null && evVis.some((e) => e.n === st.ev)) ? st.ev : (evVis.length ? evVis[evVis.length - 1].n : null);
     const evMarks = evVis.map((e) => ({
-      left: pct(X(e.i)), c: EVC[e.k], sz: e.n === evSel ? 12 : 8, ring: e.n === evSel ? '#1D1D1F' : 'rgba(0,0,0,0.18)',
+      left: pct(X(e.i)), c: EVC[e.k], sz: e.n === evSel ? 12 : 8, ring: e.n === evSel ? '#202020' : 'rgba(0,0,0,0.18)',
       aria: e.d + ': ' + e.t + ' ' + e.note + ' Fonte: ' + e.src,
       hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null })
     }));
-    const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], bg: e.n === evSel ? '#F2F2F5' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
-    const ev = evSel != null ? { ...events[evSel], c: EVC[events[evSel].k] } : { d: '', t: 'Nenhum evento neste período.', note: '', noteFg: '#1D1D1F', src: '—', c: '#C7C7CC' };
-    const SRC = { ANP: ['rgba(10,100,214,0.10)', '#0A4FA8'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'] };
+    const evList = evVis.map((e) => ({ d: e.d, t: e.t, note: e.note, noteFg: e.noteFg, c: EVC[e.k], bg: e.n === evSel ? '#F7F7F7' : 'transparent', hov: () => this.setState({ ev: e.n, tip: e.iv != null ? e.iv : null }) }));
+    const ev = evSel != null ? { ...events[evSel], c: EVC[events[evSel].k] } : { d: '', t: 'Nenhum evento neste período.', note: '', noteFg: '#202020', src: '—', c: '#C7C9CB' };
+    const SRC = { ANP: ['rgba(10,100,214,0.10)', '#202020'], Operadora: ['rgba(36,138,61,0.12)', '#1E6B30'], SCADA: ['#FFF1DC', '#8A4B00'] };
     const hist = [
-      { d: 'jan/2025', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#A1261B', src: 'Operadora', iv: 24 },
-      { d: 'jun/2025', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#1D1D1F', src: 'ANP' },
+      { d: 'jan/2025', t: 'Controle de areia (28/01 a 01/02).', note: 'Não resolveu: −1,4 bbl/dia', noteFg: '#C9202D', src: 'Operadora', iv: 24 },
+      { d: 'jun/2025', t: 'Poço parado por dois meses: 0 h produzindo em jun e jul.', note: '', noteFg: '#202020', src: 'ANP' },
       { d: 'ago/2025', t: 'Troca da bomba (18 a 20/08): falha por desgaste do pistão.', note: 'Resolveu: +5,2 bbl/dia', noteFg: '#1E6B30', src: 'Operadora', iv: 31 },
-      { d: 'jun/2026', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#1D1D1F', src: 'ANP' },
-      { d: 'set/2026', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#1D1D1F', src: 'ANP' },
-      { d: 'out/2026', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#1D1D1F', src: 'ANP' }
-    ].reverse().map((h, k) => ({ ...h, tagBg: SRC[h.src][0], tagFg: SRC[h.src][1], line: k === 0 ? '0' : '1px solid #EFEFF2',
+      { d: 'jun/2026', t: 'Estabiliza em 4,4 bbl/dia, 40% abaixo da curva esperada (7,4).', note: '', noteFg: '#202020', src: 'ANP' },
+      { d: 'set/2026', t: 'Produção cai para 1,1 bbl/dia; só 168 h produzindo no mês.', note: '', noteFg: '#202020', src: 'ANP' },
+      { d: 'out/2026', t: 'Poço fechado: tempo de produção zerado.', note: '', noteFg: '#202020', src: 'ANP' }
+    ].reverse().map((h, k) => ({ ...h, tagBg: SRC[h.src][0], tagFg: SRC[h.src][1], line: k === 0 ? '0' : '1px solid #EDEFF1',
       bg: h.iv != null && st.tip === h.iv ? '#FFF6EC' : '#FFFFFF',
       hov: () => this.setState({ tip: h.iv != null ? h.iv : null }) }));
     const pocoV = {
       pNome: pw.nome, pCampo: pw.campo, pFila: pw.posicao + 'º na fila', pGanho: '+' + pw.ganho + ' bbl/dia', pFaixa: 'Faixa provável ' + pw.faixa[0] + '–' + pw.faixa[1] + ' bbl/dia',
-      pAnp: pw.anp, pAnpBg: fechado ? '#FDECEA' : '#E6F4EA', pAnpFg: fechado ? '#A1261B' : '#1E6B30',
+      pAnp: pw.anp, pAnpBg: fechado ? '#FDECEA' : '#E6F4EA', pAnpFg: fechado ? '#C9202D' : '#1E6B30',
       pMetodo: metodo.nome, pIcone: metodo.icone, pIconeD: isBM ? 'none' : 'block', pExemplo: pw.slug !== POCO_DETALHADO
     };
     return {
@@ -415,7 +415,7 @@ class WellPage extends DCLogic {
       accent, options, price, cost, days: st.days != null && st.days !== '' ? st.days : s.days, ...chart, hist, evMarks, evList, ev,
       simName: so.name, simIsPreview: simI !== selI,
       kBbl: Math.round(bblOk * so.p).toLocaleString('pt-BR'), kBblOk: Math.round(bblOk).toLocaleString('pt-BR'),
-      kValue: fmt(cumExp), kValueCor: cumExp >= 0 ? '#1E6B30' : '#A1261B',
+      kValue: fmt(cumExp), kValueCor: cumExp >= 0 ? '#1E6B30' : '#C9202D',
       kPay, kRate: Math.round(so.p * 100) + '%', kCases: so.n ? 'em ' + so.n + ' casos parecidos' : 'sua estimativa',
       kCost: fmt(simCost), kDays: simDays,
       scn, g, phases, srcModes, tl,
@@ -434,7 +434,7 @@ class WellPage extends DCLogic {
       simIn: () => { const s0 = this.state || {}; const z0 = s0.simZ || 1; const z1 = Math.min(2.5, z0 * 1.25); const k = z1 / z0; this.setState({ simZ: z1, simX: Math.round((s0.simX || 0) * k), simY: Math.round((s0.simY || 0) * k) }); },
       simOut: () => { const s0 = this.state || {}; const z0 = s0.simZ || 1; const z1 = Math.max(0.6, z0 / 1.25); const k = z1 / z0; this.setState({ simZ: z1, simX: Math.round((s0.simX || 0) * k), simY: Math.round((s0.simY || 0) * k) }); },
       simReset: () => this.setState({ simZ: 1, simX: 0, simY: 0 }),
-      tabs: [['sim', 'Simulador de intervenções'], ['hist', 'Histórico e projeção']].map(([k, label]) => { const on = (st.tab || 'sim') === k; return { label, on: on ? 'true' : 'false', look: on ? 'color:#1D1D1F;font-weight:600;border-bottom:2px solid #1D1D1F' : 'color:#6E6E73;font-weight:500;border-bottom:2px solid transparent', pick: () => this.setState({ tab: k }) }; }), kGain: '+' + f1d(so.g) + ' bbl/dia',
+      tabs: [['sim', 'Simulador de intervenções'], ['hist', 'Histórico e projeção']].map(([k, label]) => { const on = (st.tab || 'sim') === k; return { label, on: on ? 'true' : 'false', look: on ? 'color:#202020;font-weight:600;border-bottom:2px solid #202020' : 'color:#686B6E;font-weight:500;border-bottom:2px solid transparent', pick: () => this.setState({ tab: k }) }; }), kGain: '+' + f1d(so.g) + ' bbl/dia',
       cashOk: cashLine('cumOk'), cashExp: cashLine('cumExp'),
       zeroY: CY(0).toFixed(1), zeroLblY: (CY(0) - 4).toFixed(1),
       payX: payM != null ? CX(payM).toFixed(1) : '-20', payTx: payM != null ? (CX(payM) + 4).toFixed(1) : '-100', payLbl: payM != null ? 'retorno: ' + kPay : '',
@@ -459,9 +459,9 @@ WellPage.prototype.template = function (v) {
       {" "}
       <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", height: "100vh", minHeight: "640px", display: "flex", flexDirection: "column" }}>
+        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", height: "100vh", minHeight: "640px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "20px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7", height: "20px" }}>
             {" "}
             <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
@@ -489,11 +489,11 @@ WellPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "8px 8px 4px" }}>
+              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
                 {"Fluxo"}
               </div>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/ranking">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/ranking">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M3 4h10M3 8h7M3 12h4"></path>
@@ -502,7 +502,7 @@ WellPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Ranking de poços"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"12"}
                 </span>
               </Link>
@@ -518,7 +518,7 @@ WellPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/acompanhamento">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
@@ -528,12 +528,12 @@ WellPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Acompanhamento"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"3"}
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/resultados">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M2.5 13.5h11M4.5 11V8M8 11V4.5M11.5 11V6.5"></path>
@@ -552,8 +552,8 @@ WellPage.prototype.template = function (v) {
                 {" "}
                 <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0", width: "100%" }}>
                   {" "}
-                  <nav aria-label="Caminho" style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#8E8E93" }}>
-                    <Link style={{ color: "#6E6E73" }} to="/ranking">
+                  <nav aria-label="Caminho" style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#686B6E" }}>
+                    <Link style={{ color: "#686B6E" }} to="/ranking">
                       {"Fila de prioridade"}
                     </Link>
                     <svg width="8" height="8" viewBox="0 0 8 8" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -575,7 +575,7 @@ WellPage.prototype.template = function (v) {
                       {v.pAnp}
                     </span>
                     {" "}
-                    <span style={{ display: "inline-flex", alignItems: "center", height: "22px", padding: "0 9px", borderRadius: "999px", background: "#F2F2F5", color: "#3C3C43", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
+                    <span style={{ display: "inline-flex", alignItems: "center", height: "22px", padding: "0 9px", borderRadius: "999px", background: "#F7F7F7", color: "#3A3D40", fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
                       {v.pFila}
                     </span>
                     <span title={v.pFaixa} style={{ display: "inline-flex", alignItems: "baseline", gap: "5px", height: "24px", boxSizing: "border-box", padding: "4px 10px", borderRadius: "999px", background: "#E6F4EA", fontSize: "12px", color: "#1E6B30", whiteSpace: "nowrap" }}>
@@ -587,7 +587,7 @@ WellPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px 12px", fontSize: "12px", color: "#6E6E73" }}>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "6px 12px", fontSize: "12px", color: "#686B6E" }}>
                     {" "}
                     <span style={{ display: "inline-flex", alignItems: "center", gap: "5px" }}>
                       <svg width="12" height="12" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "none" }}>
@@ -607,7 +607,7 @@ WellPage.prototype.template = function (v) {
                 {" "}
               </header>
               {" "}
-              <div role="tablist" aria-label="Seções da ficha" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E3E3E8" }}>
+              <div role="tablist" aria-label="Seções da ficha" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E3E5E7" }}>
                 {" "}
                 {(v.tabs || []).map((t: any, $index: number) => (
                   <Fragment key={$index}>
@@ -624,13 +624,13 @@ WellPage.prototype.template = function (v) {
                   {" "}
                   <section aria-label="Histórico e projeção" style={{ flex: "1", minHeight: "0", display: "flex", flexDirection: "column", gap: "12px" }}>
                     {" "}
-                    <div style={{ fontSize: "12px", color: "#6E6E73" }}>
+                    <div style={{ fontSize: "12px", color: "#686B6E" }}>
                       {"Produção real contra a curva esperada, eventos do poço e, à direita, a intervenção simulada ("}{v.simName}{")."}
                     </div>
                     {" "}
                     <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px", alignItems: "stretch" }}>
                       {" "}
-                      <div style={{ flex: "999 1 520px", minWidth: "0", minHeight: "0", border: "1px solid #E3E3E8", borderRadius: "14px", padding: "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
+                      <div style={{ flex: "999 1 520px", minWidth: "0", minHeight: "0", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "16px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "10px" }}>
                         {" "}
                         <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "flex-start", gap: "10px" }}>
                           {" "}
@@ -640,7 +640,7 @@ WellPage.prototype.template = function (v) {
                               <span style={{ fontWeight: "600" }}>
                                 {v.title}
                               </span>
-                              <span title={v.info} aria-label={v.info} style={{ display: "inline-flex", color: "#8E8E93" }}>
+                              <span title={v.info} aria-label={v.info} style={{ display: "inline-flex", color: "#686B6E" }}>
                                 <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                                   <circle cx="8" cy="8" r="6.3"></circle>
                                   <path d="M8 7.2V11.2M8 4.8V5.2" strokeLinecap="round"></path>
@@ -652,7 +652,7 @@ WellPage.prototype.template = function (v) {
                               <span style={{ fontSize: "26px", fontWeight: "600", letterSpacing: "-0.4px", color: v.headCor }}>
                                 {v.headVal}
                               </span>
-                              <span style={{ fontSize: "12px", color: "#6E6E73" }}>
+                              <span style={{ fontSize: "12px", color: "#686B6E" }}>
                                 {v.headSub}<Selo id="calcArps" />
                               </span>
                             </div>
@@ -661,7 +661,7 @@ WellPage.prototype.template = function (v) {
                           {" "}
                           <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
                             {" "}
-                            <select aria-label="Visualização" onChange={v.setView} value={v.viewV} style={{ fontSize: "12px", border: "1px solid #D9D9DE", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#1D1D1F" }}>
+                            <select aria-label="Visualização" onChange={v.setView} value={v.viewV} style={{ fontSize: "12px", border: "1px solid #C7C9CB", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#202020" }}>
                               <option value="arps">
                                 {"Curva de Arps"}
                               </option>
@@ -670,7 +670,7 @@ WellPage.prototype.template = function (v) {
                               </option>
                             </select>
                             {" "}
-                            <select aria-label="Período" onChange={v.setRange} value={v.rangeV} style={{ fontSize: "12px", border: "1px solid #D9D9DE", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#1D1D1F" }}>
+                            <select aria-label="Período" onChange={v.setRange} value={v.rangeV} style={{ fontSize: "12px", border: "1px solid #C7C9CB", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#202020" }}>
                               <option value="6m">
                                 {"6 meses"}
                               </option>
@@ -692,11 +692,11 @@ WellPage.prototype.template = function (v) {
                         {v.custom ? (
                           <>
                             {" "}
-                            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", fontSize: "12px", color: "#48484D", justifyContent: "flex-end" }}>
+                            <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "8px", fontSize: "12px", color: "#3A3D40", justifyContent: "flex-end" }}>
                               {" "}
                               <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                                 {"De "}
-                                <select aria-label="Mês inicial" onChange={v.setFrom} value={v.fromV} style={{ fontSize: "12px", border: "1px solid #D9D9DE", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#1D1D1F" }}>
+                                <select aria-label="Mês inicial" onChange={v.setFrom} value={v.fromV} style={{ fontSize: "12px", border: "1px solid #C7C9CB", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#202020" }}>
                                   {(v.fromOpts || []).map((o: any, $index: number) => (
                                     <Fragment key={$index}>
                                       <option value={o.v}>
@@ -709,7 +709,7 @@ WellPage.prototype.template = function (v) {
                               {" "}
                               <label style={{ display: "flex", alignItems: "center", gap: "6px" }}>
                                 {"até "}
-                                <select aria-label="Mês final" onChange={v.setTo} value={v.toV} style={{ fontSize: "12px", border: "1px solid #D9D9DE", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#1D1D1F" }}>
+                                <select aria-label="Mês final" onChange={v.setTo} value={v.toV} style={{ fontSize: "12px", border: "1px solid #C7C9CB", borderRadius: "6px", padding: "4px 8px", background: "#FFFFFF", color: "#202020" }}>
                                   {(v.toOpts || []).map((o: any, $index: number) => (
                                     <Fragment key={$index}>
                                       <option value={o.v}>
@@ -731,9 +731,9 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <svg width="100%" height="100%" viewBox="0 0 640 200" preserveAspectRatio="none" role="img" aria-label={v.aria} style={{ display: "block", position: "absolute", inset: "0" }}>
                               {" "}
-                              <path d="M44 24H628M44 107H628" stroke="#EDEDF0" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"></path>
+                              <path d="M44 24H628M44 107H628" stroke="#EDEFF1" strokeDasharray="3 4" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d="M44 190H628" stroke="#D1D1D6" vectorEffect="non-scaling-stroke"></path>
+                              <path d="M44 190H628" stroke="#C7C9CB" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                               <path d={v.band} fill="#F2F2F4"></path>
                               {" "}
@@ -741,43 +741,43 @@ WellPage.prototype.template = function (v) {
                               {" "}
                               <path d={v.wPath} fill="#9CC3EE"></path>
                               {" "}
-                              <path d={v.oPath} fill="#1D1D1F"></path>
+                              <path d={v.oPath} fill="#202020"></path>
                               {" "}
-                              <path d={v.sPath} fill="#E5E5EA"></path>
+                              <path d={v.sPath} fill="#EDEFF1"></path>
                               {" "}
                               <path d={v.midLine} stroke="#FFFFFF" strokeOpacity="0.6" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.arpsPath} fill="none" stroke="#8E8E93" strokeWidth="2" strokeDasharray="6 5" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
+                              <path d={v.arpsPath} fill="none" stroke="#686B6E" strokeWidth="2" strokeDasharray="6 5" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                               <path d={v.realPath} fill="none" stroke={v.accent} strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                              <path d={v.rigPath} fill="#FF9500" opacity="0.35"></path>
+                              <path d={v.rigPath} fill="#C9202D" opacity="0.35"></path>
                               {" "}
-                              <path d={v.rigPathOn} fill="#FF9500"></path>
+                              <path d={v.rigPathOn} fill="#C9202D"></path>
                               {" "}
-                              <path d={v.simZone} fill="#0A64D6" opacity="0.04"></path>
+                              <path d={v.simZone} fill="#202020" opacity="0.04"></path>
                               {" "}
                               <path d={v.simHigh} fill="#34C759" opacity="0.16"></path>
                               {" "}
-                              <path d={v.simRig} fill="#FF9500" opacity="0.55"></path>
+                              <path d={v.simRig} fill="#C9202D" opacity="0.55"></path>
                               {" "}
                               <path d={v.simExp} fill="none" stroke="#248A3D" strokeWidth="1.8" strokeDasharray="5 4" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                               <path d={v.simLine} fill="none" stroke="#248A3D" strokeWidth="2.2" strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke"></path>
                               {" "}
-                                                            <path d={v.crossPath} stroke="#48484D" strokeWidth="1" vectorEffect="non-scaling-stroke"></path>
+                                                            <path d={v.crossPath} stroke="#3A3D40" strokeWidth="1" vectorEffect="non-scaling-stroke"></path>
                               {" "}
                                                                                                                                                     </svg>
-                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.simTx) / 6.4).toFixed(2)}%`, top: `${(+(38) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: "#48484D" }}>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.simTx) / 6.4).toFixed(2)}%`, top: `${(+(38) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: "#3A3D40" }}>
                               {v.simTag}
                             </span>
                             <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblRealY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", fontWeight: "600", color: v.accent }}>
                               {v.lblReal}
                             </span>
-                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblArpsY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#8E8E93" }}>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(v.lblX) / 6.4).toFixed(2)}%`, top: `${(+(v.lblArpsY) / 2).toFixed(2)}%`, transform: "translate(-100%,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#686B6E" }}>
                               {v.lblArps}
                             </span>
-                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(52) / 6.4).toFixed(2)}%`, top: `${(+(40) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#1D1D1F" }}>
+                            <span aria-hidden="true" style={{ position: "absolute", left: `${(+(52) / 6.4).toFixed(2)}%`, top: `${(+(40) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#202020" }}>
                               {v.lblWat}
                             </span>
                             <span aria-hidden="true" style={{ position: "absolute", left: `${(+(52) / 6.4).toFixed(2)}%`, top: `${(+(184) / 2).toFixed(2)}%`, transform: "translate(0,-80%)", fontSize: "11px", whiteSpace: "nowrap", pointerEvents: "none", color: "#FFFFFF" }}>
@@ -785,14 +785,14 @@ WellPage.prototype.template = function (v) {
                             </span>
                             {v.hPos ? (
                               <>
-                                <span aria-hidden="true" style={{ position: "absolute", left: v.hPos.x, top: v.hPos.ya, width: "7px", height: "7px", transform: "translate(-50%,-50%)", borderRadius: "50%", background: "#8E8E93", border: "1.5px solid #FFFFFF", pointerEvents: "none" }}></span>
+                                <span aria-hidden="true" style={{ position: "absolute", left: v.hPos.x, top: v.hPos.ya, width: "7px", height: "7px", transform: "translate(-50%,-50%)", borderRadius: "50%", background: "#686B6E", border: "1.5px solid #FFFFFF", pointerEvents: "none" }}></span>
                                 <span aria-hidden="true" style={{ position: "absolute", left: v.hPos.x, top: v.hPos.yo, width: "10px", height: "10px", transform: "translate(-50%,-50%)", borderRadius: "50%", background: v.accent, border: "2px solid #FFFFFF", pointerEvents: "none" }}></span>
                               </>
                             ) : null}
                             {" "}
                             {(v.yt || []).map((t: any, $index: number) => (
                               <Fragment key={$index}>
-                                <span style={{ position: "absolute", left: "0", width: "6%", textAlign: "right", transform: "translateY(-50%)", fontSize: "11px", color: "#6E6E73", top: t.top }}>
+                                <span style={{ position: "absolute", left: "0", width: "6%", textAlign: "right", transform: "translateY(-50%)", fontSize: "11px", color: "#686B6E", top: t.top }}>
                                   {t.t}
                                 </span>
                               </Fragment>
@@ -818,7 +818,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             {(v.xt || []).map((t: any, $index: number) => (
                               <Fragment key={$index}>
-                                <span style={{ position: "absolute", top: "0", transform: "translateX(-50%)", fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap", left: t.left }}>
+                                <span style={{ position: "absolute", top: "0", transform: "translateX(-50%)", fontSize: "11px", color: "#686B6E", whiteSpace: "nowrap", left: t.left }}>
                                   {t.t}
                                 </span>
                               </Fragment>
@@ -826,9 +826,9 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           {" "}
-                          <div role="group" aria-label="Eventos do histórico do poço" style={{ position: "relative", height: "24px", marginTop: "4px", borderTop: "1px dashed #E3E3E8" }}>
+                          <div role="group" aria-label="Eventos do histórico do poço" style={{ position: "relative", height: "24px", marginTop: "4px", borderTop: "1px dashed #E3E5E7" }}>
                             {" "}
-                            <span aria-hidden="true" style={{ position: "absolute", left: "0", top: "7px", fontSize: "10px", fontWeight: "600", color: "#8E8E93", letterSpacing: "0.2px" }}>
+                            <span aria-hidden="true" style={{ position: "absolute", left: "0", top: "7px", fontSize: "10px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.2px" }}>
                               {"EVENTOS"}
                             </span>
                             {" "}
@@ -853,30 +853,30 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                                 <div style={{ display: "grid", gridTemplateColumns: "auto 1fr", rowGap: "3px", columnGap: "10px", fontSize: "12px" }}>
                                   {" "}
-                                  <span style={{ color: "#6E6E73" }}>
+                                  <span style={{ color: "#686B6E" }}>
                                     {"Início"}
                                   </span>
                                   <span style={{ textAlign: "right" }}>
                                     {v.tip.ini}
                                   </span>
                                   {" "}
-                                  <span style={{ color: "#6E6E73" }}>
+                                  <span style={{ color: "#686B6E" }}>
                                     {"Fim"}
                                   </span>
                                   <span style={{ textAlign: "right" }}>
                                     {v.tip.fim}
                                   </span>
                                   {" "}
-                                  <span style={{ color: "#6E6E73" }}>
+                                  <span style={{ color: "#686B6E" }}>
                                     {"Duração"}
                                   </span>
                                   <span style={{ textAlign: "right" }}>
                                     {v.tip.dias}{" dias"}
                                   </span>
                                   {" "}
-                                  <span style={{ gridColumn: "1 / -1", fontSize: "11px", fontWeight: "600", color: "#1D1D1F", marginTop: "4px", borderTop: "1px solid #EFEFF2", paddingTop: "6px" }}></span>
+                                  <span style={{ gridColumn: "1 / -1", fontSize: "11px", fontWeight: "600", color: "#202020", marginTop: "4px", borderTop: "1px solid #EDEFF1", paddingTop: "6px" }}></span>
                                   {" "}
-                                  <span style={{ color: "#6E6E73" }}>
+                                  <span style={{ color: "#686B6E" }}>
                                     {"Custo"}
                                   </span>
                                   <span style={{ textAlign: "right", fontWeight: "600" }}>
@@ -893,9 +893,9 @@ WellPage.prototype.template = function (v) {
                           {v.mOn ? (
                             <>
                               {" "}
-                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "200px", background: "#FFFFFF", border: "1px solid #E5E5EA", borderRadius: "8px", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", padding: "12px 14px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.mt.pos) }}>
+                              <div role="tooltip" style={{ position: "absolute", top: "28px", width: "200px", background: "#FFFFFF", border: "1px solid #EDEFF1", borderRadius: "8px", boxShadow: "0 6px 20px rgba(0,0,0,0.10)", padding: "12px 14px", pointerEvents: "none", zIndex: "4", display: "flex", flexDirection: "column", gap: "6px", ...css_(v.mt.pos) }}>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#6E6E73" }}>
+                                <div style={{ fontSize: "12px", color: "#686B6E" }}>
                                   {v.mt.mes}
                                 </div>
                                 {" "}
@@ -903,38 +903,38 @@ WellPage.prototype.template = function (v) {
                                   {"Óleo: "}{v.mt.oil}{" bbl/dia"}
                                 </div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#6E6E73" }}>
+                                <div style={{ fontSize: "12px", color: "#686B6E" }}>
                                   {"Real"}
                                 </div>
                                 {" "}
-                                <div style={{ height: "1px", background: "#EFEFF2", margin: "2px 0" }}></div>
+                                <div style={{ height: "1px", background: "#EDEFF1", margin: "2px 0" }}></div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#48484D" }}>
+                                <div style={{ fontSize: "12px", color: "#3A3D40" }}>
                                   {"Curva de Arps: "}{v.mt.arps}{" bbl/dia"}
                                 </div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#48484D" }}>
+                                <div style={{ fontSize: "12px", color: "#3A3D40" }}>
                                   {"Diferença: "}
                                   <span style={{ fontWeight: "600", color: v.mt.dcor }}>
                                     {v.mt.diff}
                                   </span>
                                 </div>
                                 {" "}
-                                <div style={{ height: "1px", background: "#EFEFF2", margin: "2px 0" }}></div>
+                                <div style={{ height: "1px", background: "#EDEFF1", margin: "2px 0" }}></div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#48484D" }}>
+                                <div style={{ fontSize: "12px", color: "#3A3D40" }}>
                                   {"Corte de água: "}{v.mt.wc}
                                 </div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#48484D" }}>
+                                <div style={{ fontSize: "12px", color: "#3A3D40" }}>
                                   {"Horas produzindo: "}{v.mt.h}
                                 </div>
                                 {" "}
-                                <div style={{ fontSize: "12px", color: "#48484D" }}>
+                                <div style={{ fontSize: "12px", color: "#3A3D40" }}>
                                   {"Vizinhos (metade central): "}{v.mt.viz}
                                 </div>
                                 {" "}
-                                <div style={{ fontSize: "12px", fontWeight: "600", color: "#A1261B" }}>
+                                <div style={{ fontSize: "12px", fontWeight: "600", color: "#C9202D" }}>
                                   {v.mt.flag}
                                 </div>
                                 {" "}
@@ -947,15 +947,15 @@ WellPage.prototype.template = function (v) {
                         {" "}
                       </div>
                       {" "}
-                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E3E8", borderRadius: "14px", background: "#FBFBFC", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
-                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#6E6E73" }}>
+                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E5E7", borderRadius: "14px", background: "#F7F7F7", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
+                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#686B6E" }}>
                           {"Evento selecionado"}
                         </div>
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", alignContent: "flex-start", gap: "4px 8px", minHeight: "64px", boxSizing: "border-box", fontSize: "12px", color: "#1D1D1F", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", alignContent: "flex-start", gap: "4px 8px", minHeight: "64px", boxSizing: "border-box", fontSize: "12px", color: "#202020", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
                             {" "}
                             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.ev.c, flex: "0 0 8px" }}></span>
                             {" "}
-                            <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums" }}>
+                            <span style={{ color: "#686B6E", fontVariantNumeric: "tabular-nums" }}>
                               {v.ev.d}
                             </span>
                             {" "}
@@ -966,20 +966,20 @@ WellPage.prototype.template = function (v) {
                               </b>
                             </span>
                             {" "}
-                            <span style={{ flexBasis: "100%", paddingLeft: "16px", fontSize: "11px", color: "#6E6E73" }}>
+                            <span style={{ flexBasis: "100%", paddingLeft: "16px", fontSize: "11px", color: "#686B6E" }}>
                               {"Fonte: "}{v.ev.src}
                             </span>
                             {" "}
                           </div>
                           {" "}
-                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#6E6E73", marginTop: "4px" }}>
+                        <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#686B6E", marginTop: "4px" }}>
                           {"Eventos do período"}
                         </div>
                         <div role="list" style={{ display: "flex", flexDirection: "column", gap: "2px", flex: "1", minHeight: "0", overflowY: "auto" }}>
                           {(v.evList || []).map((e: any, $index: number) => (
-                            <button key={$index} role="listitem" className="rv-ev" onClick={e.hov} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#1D1D1F", cursor: "pointer" }}>
+                            <button key={$index} role="listitem" className="rv-ev" onClick={e.hov} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#202020", cursor: "pointer" }}>
                               <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: e.c, flex: "0 0 8px", transform: "translateY(-1px)" }}></span>
-                              <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums", flex: "0 0 64px" }}>
+                              <span style={{ color: "#686B6E", fontVariantNumeric: "tabular-nums", flex: "0 0 64px" }}>
                                 {e.d}
                               </span>
                               <span style={{ flex: "1", minWidth: "0" }}>
@@ -994,9 +994,9 @@ WellPage.prototype.template = function (v) {
                         {v.simOn ? (
                           <>
                             {" "}
-                            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "11.5px", color: "#6E6E73", paddingTop: "12px", borderTop: "1px solid #EFEFF2" }}>
+                            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "11.5px", color: "#686B6E", paddingTop: "12px", borderTop: "1px solid #EDEFF1" }}>
                               {" "}
-                              <span style={{ fontWeight: "600", color: "#48484D" }}>
+                              <span style={{ fontWeight: "600", color: "#3A3D40" }}>
                                 {"Simulação:"}<Selo id="simCenario" />
                               </span>
                               {" "}
@@ -1016,7 +1016,7 @@ WellPage.prototype.template = function (v) {
                               </span>
                               {" "}
                               <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                <span style={{ width: "6px", height: "8px", background: "#FF9500", opacity: "0.6", display: "block" }}></span>
+                                <span style={{ width: "6px", height: "8px", background: "#C9202D", opacity: "0.6", display: "block" }}></span>
                                 {"sonda no poço"}
                               </span>
                               {" "}
@@ -1049,11 +1049,11 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "5px", boxSizing: "border-box", padding: "3px 3px 7px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)", width: "200px", height: "36px", position: "relative" }}>
                               {" "}
-                              <div role="group" aria-label="Momento da simulação" style={{ display: "flex", background: "#EFEFF2", borderRadius: "8px", padding: "2px", gap: "2px" }}>
+                              <div role="group" aria-label="Momento da simulação" style={{ display: "flex", background: "#EDEFF1", borderRadius: "8px", padding: "2px", gap: "2px" }}>
                                 {" "}
                                 {(v.phases || []).map((p: any, $index: number) => (
                                   <Fragment key={$index}>
-                                    <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", borderRadius: "6px", height: "24px", padding: "0 12px", fontSize: "12px", fontFamily: "inherit", whiteSpace: "nowrap", color: "#1D1D1F", cursor: "pointer", ...css_(p.look) }}>
+                                    <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", borderRadius: "6px", height: "24px", padding: "0 12px", fontSize: "12px", fontFamily: "inherit", whiteSpace: "nowrap", color: "#202020", cursor: "pointer", ...css_(p.look) }}>
                                       {p.label}
                                     </button>
                                   </Fragment>
@@ -1061,7 +1061,7 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                               </div>
                               {" "}
-                              <span style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap", padding: "0 7px", width: "210px", paddingLeft: "0px" }}>
+                              <span style={{ fontSize: "11px", color: "#686B6E", whiteSpace: "nowrap", padding: "0 7px", width: "210px", paddingLeft: "0px" }}>
                                 {v.scn.when}
                               </span>
                               {" "}
@@ -1070,14 +1070,14 @@ WellPage.prototype.template = function (v) {
                           </div>
                           {" "}
                           <div style={{ position: "absolute", zIndex: "6", top: "14px", right: "348px", display: "flex", flexDirection: "column", alignItems: "center", gap: "8px" }}>
-                            <button onClick={v.simReset} aria-label="Centralizar a cena" title="Centralizar" style={{ width: "32px", height: "32px", borderRadius: "50%", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                            <button onClick={v.simReset} aria-label="Centralizar a cena" title="Centralizar" style={{ width: "32px", height: "32px", borderRadius: "50%", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                                 <svg width="13" height="13" viewBox="0 0 14 14" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                   <path d="M1.5 5V1.5H5M9 1.5h3.5V5M12.5 9v3.5H9M5 12.5H1.5V9"></path>
                                 </svg>
                               </button>
                             <div role="group" aria-label="Zoom da simulação" style={{ display: "flex", flexDirection: "column", width: "32px", borderRadius: "9px", overflow: "hidden", border: "0.5px solid rgba(0,0,0,0.14)", background: "rgba(255,255,255,0.85)", backdropFilter: "blur(20px)", WebkitBackdropFilter: "blur(20px)", boxShadow: "0 1px 3px rgba(0,0,0,0.16)" }}>
                               {" "}
-                              <button onClick={v.simIn} aria-label="Aproximar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                              <button onClick={v.simIn} aria-label="Aproximar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                                   <path d="M6 1.5v9M1.5 6h9"></path>
                                 </svg>
@@ -1085,7 +1085,7 @@ WellPage.prototype.template = function (v) {
                               {" "}
                               <span aria-hidden="true" style={{ display: "block", height: "1px", margin: "0 7px", background: "rgba(60,60,67,0.18)" }}></span>
                               {" "}
-                              <button onClick={v.simOut} aria-label="Afastar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3C3C43", padding: "0" }}>
+                              <button onClick={v.simOut} aria-label="Afastar" style={{ height: "32px", border: "0", background: "transparent", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", color: "#3A3D40", padding: "0" }}>
                                 <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
                                   <path d="M1.5 6h9"></path>
                                 </svg>
@@ -1095,7 +1095,7 @@ WellPage.prototype.template = function (v) {
                             </div>
                           </div>
                           {" "}
-                          <div style={{ padding: "10px 14px", fontSize: "12.5px", color: "#1D1D1F", lineHeight: "1.45", borderBottom: "1px solid #EFEFF2", display: "none" }}>
+                          <div style={{ padding: "10px 14px", fontSize: "12.5px", color: "#202020", lineHeight: "1.45", borderBottom: "1px solid #EDEFF1", display: "none" }}>
                             <b style={{ fontWeight: "600" }}>
                               {v.scn.head}
                             </b>
@@ -1124,7 +1124,7 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                                 <path d={v.g.shadow} fill="#E8E9ED"></path>
                                 {" "}
-                                <path d={v.g.padL} fill="#EDEEF2"></path>
+                                <path d={v.g.padL} fill="#EDEFF1"></path>
                                 {" "}
                                 <path d={v.g.padR} fill="#E1E2E7"></path>
                                 {" "}
@@ -1142,11 +1142,11 @@ WellPage.prototype.template = function (v) {
                                   {"reservatório · ~820 m"}
                                 </text>
                                 {" "}
-                                <path d={v.g.bore} fill="#FFFFFF" stroke="#C7C7CC" strokeWidth="0.75"></path>
+                                <path d={v.g.bore} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="0.75"></path>
                                 {" "}
                                 <path d={v.g.fluid} fill="#5AA9E6" opacity={v.scn.fluidOp}></path>
                                 {" "}
-                                <path d={v.g.rod} stroke="#8E8E93" strokeWidth="1" opacity={v.scn.rodOp}></path>
+                                <path d={v.g.rod} stroke="#686B6E" strokeWidth="1" opacity={v.scn.rodOp}></path>
                                 {" "}
                                 <path d={v.g.pump} fill={v.scn.pumpC}></path>
                                 {" "}
@@ -1158,7 +1158,7 @@ WellPage.prototype.template = function (v) {
                                   {v.scn.fluidQ}
                                 </text>
                                 {" "}
-                                <path d={v.g.pipe} fill="none" stroke="#D1D1D6" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"></path>
+                                <path d={v.g.pipe} fill="none" stroke="#C7C9CB" strokeWidth="2.5" strokeLinejoin="round" strokeLinecap="round"></path>
                                 {" "}
                                 <path className="mp-anim" d={v.g.pipe} fill="none" stroke="#D9A441" strokeWidth="1.6" strokeDasharray="3 7" style={{ animation: v.scn.flowA, opacity: v.scn.flowOp }}></path>
                                 {" "}
@@ -1166,7 +1166,7 @@ WellPage.prototype.template = function (v) {
                                 <path d={v.g.plL} fill="#E6E7EB"></path>
                                 <path d={v.g.plR} fill="#DADBE0"></path>
                                 {" "}
-                                <path d={v.g.oB} fill="#FFFFFF" stroke="#D1D1D6" strokeWidth="0.75"></path>
+                                <path d={v.g.oB} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="0.75"></path>
                                 {" "}
                                 <path d={v.g.oLq} fill="#D9A441" opacity="0.9"></path>
                                 {" "}
@@ -1174,9 +1174,9 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                                 <path d={v.g.oS} fill="#000000" opacity="0.05"></path>
                                 {" "}
-                                <ellipse cx={v.g.oX} cy={v.g.oY} rx={v.g.oRx} ry={v.g.oRy} fill="#F7F8FA" stroke="#D1D1D6" strokeWidth="0.75"></ellipse>
+                                <ellipse cx={v.g.oX} cy={v.g.oY} rx={v.g.oRx} ry={v.g.oRy} fill="#F7F7F7" stroke="#C7C9CB" strokeWidth="0.75"></ellipse>
                                 {" "}
-                                <path d={v.g.wB} fill="#FFFFFF" stroke="#D1D1D6" strokeWidth="0.75"></path>
+                                <path d={v.g.wB} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="0.75"></path>
                                 {" "}
                                 <path d={v.g.wLq} fill="#7FBDEB" opacity="0.9"></path>
                                 {" "}
@@ -1184,63 +1184,63 @@ WellPage.prototype.template = function (v) {
                                 {" "}
                                 <path d={v.g.wS} fill="#000000" opacity="0.05"></path>
                                 {" "}
-                                <ellipse cx={v.g.wX} cy={v.g.wY} rx={v.g.wRx} ry={v.g.wRy} fill="#F7F8FA" stroke="#D1D1D6" strokeWidth="0.75"></ellipse>
+                                <ellipse cx={v.g.wX} cy={v.g.wY} rx={v.g.wRx} ry={v.g.wRy} fill="#F7F7F7" stroke="#C7C9CB" strokeWidth="0.75"></ellipse>
                                 {" "}
                                 <g opacity={v.scn.pjOp}>
                                   {" "}
                                   <path d={v.g.skT} fill="#FFFFFF"></path>
-                                  <path d={v.g.skL} fill="#EDEEF2"></path>
-                                  <path d={v.g.skR} fill="#DCDDE3"></path>
+                                  <path d={v.g.skL} fill="#EDEFF1"></path>
+                                  <path d={v.g.skR} fill="#C7C9CB"></path>
                                   {" "}
-                                  <path d={v.g.legs} fill="none" stroke="#8E8E93" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"></path>
+                                  <path d={v.g.legs} fill="none" stroke="#686B6E" strokeWidth="2" strokeLinejoin="round" strokeLinecap="round"></path>
                                   {" "}
                                   <path d={v.g.gbT} fill="#FFFFFF"></path>
-                                  <path d={v.g.gbL} fill="#EDEEF2"></path>
-                                  <path d={v.g.gbR} fill="#DCDDE3"></path>
+                                  <path d={v.g.gbL} fill="#EDEFF1"></path>
+                                  <path d={v.g.gbR} fill="#C7C9CB"></path>
                                   {" "}
                                   <path d={v.g.moT} fill="#FFFFFF"></path>
-                                  <path d={v.g.moL} fill="#EDEEF2"></path>
-                                  <path d={v.g.moR} fill="#DCDDE3"></path>
+                                  <path d={v.g.moL} fill="#EDEFF1"></path>
+                                  <path d={v.g.moR} fill="#C7C9CB"></path>
                                   {" "}
                                   <g className="mp-anim" style={{ transformOrigin: v.g.ckO, transformBox: "view-box", animation: v.scn.crankA }}>
-                                    <path d={v.g.crank} stroke="#8E8E93" strokeWidth="2.5" strokeLinecap="round"></path>
-                                    <circle cx={v.g.cwX} cy={v.g.cwY} r="4.5" fill="#AEAEB2"></circle>
+                                    <path d={v.g.crank} stroke="#686B6E" strokeWidth="2.5" strokeLinecap="round"></path>
+                                    <circle cx={v.g.cwX} cy={v.g.cwY} r="4.5" fill="#C7C9CB"></circle>
                                   </g>
                                   {" "}
                                   <g className="mp-anim" style={{ transformOrigin: v.g.pvO, transformBox: "view-box", animation: v.scn.beamA }}>
                                     {" "}
-                                    <path d={v.g.pitman} stroke="#AEAEB2" strokeWidth="1.6"></path>
+                                    <path d={v.g.pitman} stroke="#C7C9CB" strokeWidth="1.6"></path>
                                     {" "}
-                                    <path d={v.g.beam} stroke="#2C2C2E" strokeWidth="4" strokeLinecap="round"></path>
+                                    <path d={v.g.beam} stroke="#202020" strokeWidth="4" strokeLinecap="round"></path>
                                     {" "}
-                                    <path d={v.g.horse} fill="#2C2C2E"></path>
+                                    <path d={v.g.horse} fill="#202020"></path>
                                     {" "}
-                                    <circle cx={v.g.pvX} cy={v.g.pvY} r="2.6" fill="#FFFFFF" stroke="#2C2C2E" strokeWidth="1.6"></circle>
+                                    <circle cx={v.g.pvX} cy={v.g.pvY} r="2.6" fill="#FFFFFF" stroke="#202020" strokeWidth="1.6"></circle>
                                     {" "}
                                   </g>
                                   {" "}
                                   <g className="mp-anim" style={{ transformBox: "view-box", animation: v.scn.rodA }}>
-                                    <path d={v.g.prod} stroke="#48484D" strokeWidth="1.4"></path>
+                                    <path d={v.g.prod} stroke="#3A3D40" strokeWidth="1.4"></path>
                                   </g>
                                   {" "}
                                 </g>
                                 {" "}
                                 <path d={v.g.whT} fill="#FFFFFF"></path>
-                                <path d={v.g.whL} fill="#E3E4E9"></path>
-                                <path d={v.g.whR} fill="#CFD0D6"></path>
+                                <path d={v.g.whL} fill="#E3E5E7"></path>
+                                <path d={v.g.whR} fill="#C7C9CB"></path>
                                 {" "}
                                 <path d={v.g.cpT} fill="#FFFFFF"></path>
-                                <path d={v.g.cpL} fill="#E3E4E9"></path>
-                                <path d={v.g.cpR} fill="#CFD0D6"></path>
+                                <path d={v.g.cpL} fill="#E3E5E7"></path>
+                                <path d={v.g.cpR} fill="#C7C9CB"></path>
                                 {" "}
                                 <g opacity={v.scn.rigOp}>
                                   {" "}
-                                  <path d={v.g.rig} fill="none" stroke="#8E8E93" strokeWidth="1.1" strokeLinejoin="round"></path>
+                                  <path d={v.g.rig} fill="none" stroke="#686B6E" strokeWidth="1.1" strokeLinejoin="round"></path>
                                   {" "}
-                                  <path d={v.g.hook} stroke="#FF9500" strokeWidth="1.2" strokeDasharray="3 2"></path>
+                                  <path d={v.g.hook} stroke="#C9202D" strokeWidth="1.2" strokeDasharray="3 2"></path>
                                   {" "}
                                   <path d={v.g.crT} fill="#FFB340"></path>
-                                  <path d={v.g.crL} fill="#FF9500"></path>
+                                  <path d={v.g.crL} fill="#C9202D"></path>
                                   <path d={v.g.crR} fill="#E07F00"></path>
                                   {" "}
                                 </g>
@@ -1269,9 +1269,9 @@ WellPage.prototype.template = function (v) {
                           {" "}
                           <div style={{ position: "absolute", left: "14px", bottom: "14px", zIndex: "5", display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "8px", maxWidth: "calc(100% - 380px)", pointerEvents: "none" }}>
                             {" "}
-                            <div role="status" style={{ background: "#1D1D1F", color: "#FFFFFF", borderRadius: "9px", padding: "7px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.22)", display: "flex", flexDirection: "column", gap: "2px", minWidth: "150px", maxWidth: "230px" }}>
+                            <div role="status" style={{ background: "#202020", color: "#FFFFFF", borderRadius: "9px", padding: "7px 10px", boxShadow: "0 6px 18px rgba(0,0,0,0.22)", display: "flex", flexDirection: "column", gap: "2px", minWidth: "150px", maxWidth: "230px" }}>
                               {" "}
-                              <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "#AEAEB2" }}>
+                              <span style={{ display: "flex", alignItems: "center", gap: "8px", fontSize: "11px", color: "#C7C9CB" }}>
                                 <span style={{ flex: "1", whiteSpace: "nowrap" }}>
                                   {v.scn.tip.label}
                                 </span>
@@ -1284,7 +1284,7 @@ WellPage.prototype.template = function (v) {
                                 {v.scn.tip.val}
                               </span>
                               {" "}
-                              <span style={{ fontSize: "11px", color: "#C7C7CC" }}>
+                              <span style={{ fontSize: "11px", color: "#C7C9CB" }}>
                                 {v.scn.tip.sub}
                               </span>
                               {" "}
@@ -1309,7 +1309,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           {" "}
-                          <div aria-hidden="true" style={{ display: "none", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", padding: "8px 12px", borderTop: "1px solid #EFEFF2", fontSize: "11px", color: "#6E6E73" }}>
+                          <div aria-hidden="true" style={{ display: "none", flexWrap: "wrap", alignItems: "center", gap: "6px 12px", padding: "8px 12px", borderTop: "1px solid #EDEFF1", fontSize: "11px", color: "#686B6E" }}>
                             {" "}
                             <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
                               <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#D9A441", display: "block" }}></span>
@@ -1322,13 +1322,13 @@ WellPage.prototype.template = function (v) {
                             </span>
                             {" "}
                             <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                              <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#FF9500", display: "block" }}></span>
+                              <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#C9202D", display: "block" }}></span>
                               {"sonda"}
                             </span>
                             {" "}
-                            <span style={{ width: "1px", height: "12px", background: "#E3E3E8" }}></span>
+                            <span style={{ width: "1px", height: "12px", background: "#E3E5E7" }}></span>
                             {" "}
-                            <span style={{ fontSize: "10px", fontWeight: "600", borderRadius: "4px", padding: "0 4px", background: "rgba(10,100,214,0.10)", color: "#0A4FA8" }}>
+                            <span style={{ fontSize: "10px", fontWeight: "600", borderRadius: "4px", padding: "0 4px", background: "rgba(10,100,214,0.10)", color: "#202020" }}>
                               {"ANP"}
                             </span>
                             <span>
@@ -1358,15 +1358,15 @@ WellPage.prototype.template = function (v) {
                           {" "}
                           <div style={{ display: "flex", alignItems: "center", gap: "8px", height: "36px", boxSizing: "border-box", padding: "3px 3px 3px 12px", borderRadius: "10px", background: "rgba(255,255,255,0.9)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", border: "1px solid rgba(255,255,255,0.8)", boxShadow: "0 4px 14px rgba(0,0,0,0.08)" }}>
                             {" "}
-                            <span style={{ fontSize: "11.5px", color: "#6E6E73", whiteSpace: "nowrap" }}>
+                            <span style={{ fontSize: "11.5px", color: "#686B6E", whiteSpace: "nowrap" }}>
                               {"Dados"}
                             </span>
                             {" "}
-                            <div role="group" aria-label="Dados usados" style={{ display: "flex", background: "#EFEFF2", borderRadius: "8px", padding: "2px", gap: "2px" }}>
+                            <div role="group" aria-label="Dados usados" style={{ display: "flex", background: "#EDEFF1", borderRadius: "8px", padding: "2px", gap: "2px" }}>
                               {" "}
                               {(v.srcModes || []).map((p: any, $index: number) => (
                                 <Fragment key={$index}>
-                                  <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", borderRadius: "6px", height: "24px", padding: "0 10px", fontSize: "12px", fontFamily: "inherit", whiteSpace: "nowrap", color: "#1D1D1F", cursor: "pointer", ...css_(p.look) }}>
+                                  <button onClick={p.pick} aria-pressed={p.on} style={{ border: "0", borderRadius: "6px", height: "24px", padding: "0 10px", fontSize: "12px", fontFamily: "inherit", whiteSpace: "nowrap", color: "#202020", cursor: "pointer", ...css_(p.look) }}>
                                     {p.label}
                                   </button>
                                 </Fragment>
@@ -1381,7 +1381,7 @@ WellPage.prototype.template = function (v) {
                               <span style={{ fontWeight: "600" }}>
                                 {"Intervenções"}<Selo id="simOpcoes" />
                               </span>
-                              <span style={{ fontSize: "11px", color: "#8E8E93" }}>
+                              <span style={{ fontSize: "11px", color: "#686B6E" }}>
                                 {"passe o mouse para comparar"}
                               </span>
                             </div>
@@ -1391,7 +1391,7 @@ WellPage.prototype.template = function (v) {
                               {(v.options || []).map((o: any, $index: number) => (
                                 <Fragment key={$index}>
                                   {" "}
-                                  <button onClick={o.pick} onMouseEnter={o.hov} onMouseLeave={o.unhov} onFocus={o.hov} onBlur={o.unhov} aria-pressed={o.on} style={{ display: "flex", gap: "10px", alignItems: "flex-start", textAlign: "left", border: o.border, background: o.bg, borderRadius: "8px", padding: "10px", cursor: "pointer", color: "#1D1D1F" }}>
+                                  <button onClick={o.pick} onMouseEnter={o.hov} onMouseLeave={o.unhov} onFocus={o.hov} onBlur={o.unhov} aria-pressed={o.on} style={{ display: "flex", gap: "10px", alignItems: "flex-start", textAlign: "left", border: o.border, background: o.bg, borderRadius: "8px", padding: "10px", cursor: "pointer", color: "#202020" }}>
                                     {" "}
                                     <span aria-hidden="true" style={{ flex: "0 0 16px", width: "16px", height: "16px", borderRadius: "50%", boxSizing: "border-box", border: `1.5px solid ${s_(o.ring)}`, display: "flex", alignItems: "center", justifyContent: "center", marginTop: "1px" }}>
                                       <span style={{ width: "8px", height: "8px", borderRadius: "50%", background: o.ring, opacity: o.dotOp }}></span>
@@ -1411,7 +1411,7 @@ WellPage.prototype.template = function (v) {
                                         </span>
                                       </span>
                                       {" "}
-                                      <span style={{ fontSize: "12px", color: "#6E6E73", fontVariantNumeric: "tabular-nums" }}>
+                                      <span style={{ fontSize: "12px", color: "#686B6E", fontVariantNumeric: "tabular-nums" }}>
                                         <b style={{ fontWeight: "600", color: "#1E6B30" }}>
                                           {o.gain}
                                         </b>
@@ -1429,7 +1429,7 @@ WellPage.prototype.template = function (v) {
                               {v.showAdd ? (
                                 <>
                                   {" "}
-                                  <button onClick={v.addCustom} style={{ display: "flex", alignItems: "center", gap: "8px", border: "1px dashed #C7C7CC", background: "#FBFBFC", borderRadius: "8px", padding: "9px 10px", marginTop: "4px", cursor: "pointer", color: "#48484D", fontSize: "13px", fontWeight: "500", textAlign: "left" }}>
+                                  <button onClick={v.addCustom} style={{ display: "flex", alignItems: "center", gap: "8px", border: "1px dashed #C7C9CB", background: "#F7F7F7", borderRadius: "8px", padding: "9px 10px", marginTop: "4px", cursor: "pointer", color: "#3A3D40", fontSize: "13px", fontWeight: "500", textAlign: "left" }}>
                                     <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                                       <path d="M8 3v10M3 8h10"></path>
                                     </svg>
@@ -1442,34 +1442,34 @@ WellPage.prototype.template = function (v) {
                               {v.customOn ? (
                                 <>
                                   {" "}
-                                  <div style={{ margin: "4px 2px 2px", border: "1px solid #E3E3E8", borderRadius: "8px", padding: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px", background: "#FBFBFC" }}>
+                                  <div style={{ margin: "4px 2px 2px", border: "1px solid #E3E5E7", borderRadius: "8px", padding: "10px", display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", gap: "8px", background: "#F7F7F7" }}>
                                     {" "}
-                                    <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#6E6E73" }}>
+                                    <label style={{ gridColumn: "1 / -1", display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#686B6E" }}>
                                       {"Nome do plano"}
-                                      <input value={v.cName} onChange={v.onCName} placeholder="Estimulação ácida" style={{ border: "1px solid #D9D9DE", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", color: "#1D1D1F" }} />
+                                      <input value={v.cName} onChange={v.onCName} placeholder="Estimulação ácida" style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", color: "#202020" }} />
                                     </label>
                                     {" "}
-                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#6E6E73" }}>
+                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#686B6E" }}>
                                       {"Ganho (bbl/dia)"}
-                                      <input type="number" step="0.1" value={v.cG} onChange={v.onCG} style={{ border: "1px solid #D9D9DE", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
+                                      <input type="number" step="0.1" value={v.cG} onChange={v.onCG} style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
                                     </label>
                                     {" "}
-                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#6E6E73" }}>
+                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#686B6E" }}>
                                       {"Chance (%)"}
-                                      <input type="number" value={v.cP} onChange={v.onCP} style={{ border: "1px solid #D9D9DE", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
+                                      <input type="number" value={v.cP} onChange={v.onCP} style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
                                     </label>
                                     {" "}
-                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#6E6E73" }}>
+                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#686B6E" }}>
                                       {"Custo (US$)"}
-                                      <input type="number" value={v.cCost} onChange={v.onCCost} style={{ border: "1px solid #D9D9DE", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
+                                      <input type="number" value={v.cCost} onChange={v.onCCost} style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
                                     </label>
                                     {" "}
-                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#6E6E73" }}>
+                                    <label style={{ display: "flex", flexDirection: "column", gap: "4px", fontSize: "12px", color: "#686B6E" }}>
                                       {"Dias de sonda"}
-                                      <input type="number" value={v.cDays} onChange={v.onCDays} style={{ border: "1px solid #D9D9DE", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
+                                      <input type="number" value={v.cDays} onChange={v.onCDays} style={{ border: "1px solid #C7C9CB", borderRadius: "6px", padding: "5px 8px", fontSize: "13px", textAlign: "right" }} />
                                     </label>
                                     {" "}
-                                    <button onClick={v.removeCustom} style={{ gridColumn: "1 / -1", justifySelf: "start", border: "0", background: "transparent", color: "#A1261B", fontSize: "12px", padding: "2px 0", cursor: "pointer" }}>
+                                    <button onClick={v.removeCustom} style={{ gridColumn: "1 / -1", justifySelf: "start", border: "0", background: "transparent", color: "#C9202D", fontSize: "12px", padding: "2px 0", cursor: "pointer" }}>
                                       {"Remover plano"}
                                     </button>
                                     {" "}
@@ -1490,17 +1490,17 @@ WellPage.prototype.template = function (v) {
                               </span>
                               {v.simIsPreview ? (
                                 <>
-                                  <span style={{ fontSize: "10px", fontWeight: "600", color: "#48484D", background: "#EFEFF2", borderRadius: "999px", padding: "1px 7px" }}>
+                                  <span style={{ fontSize: "10px", fontWeight: "600", color: "#3A3D40", background: "#EDEFF1", borderRadius: "999px", padding: "1px 7px" }}>
                                     {"Pré-visualização"}
                                   </span>
                                 </>
                               ) : null}
                             </div>
                             {" "}
-                            <div role="group" aria-label="Resultado esperado" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", border: "1px solid #E5E5EA", borderRadius: "10px", overflow: "hidden", background: "#FFFFFF" }}>
+                            <div role="group" aria-label="Resultado esperado" style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", border: "1px solid #EDEFF1", borderRadius: "10px", overflow: "hidden", background: "#FFFFFF" }}>
                               {" "}
-                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EFEFF2", borderBottom: "1px solid #EFEFF2" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Ganho de produção"}
                                 </span>
                                 <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2", color: "#1E8E3E", width: "78px" }}>
@@ -1508,20 +1508,20 @@ WellPage.prototype.template = function (v) {
                                 </span>
                               </div>
                               {" "}
-                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EFEFF2", borderBottom: "1px solid #EFEFF2" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Óleo a mais em 12 meses"}
                                 </span>
                                 <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2" }}>
                                   {v.kBbl}{" "}
-                                  <span style={{ fontSize: "11px", fontWeight: "400", color: "#6E6E73" }}>
+                                  <span style={{ fontSize: "11px", fontWeight: "400", color: "#686B6E" }}>
                                     {"bbl"}
                                   </span>
                                 </span>
                               </div>
                               {" "}
-                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderBottom: "1px solid #EFEFF2" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderBottom: "1px solid #EDEFF1" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Chance de sucesso"}
                                 </span>
                                 <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2" }}>
@@ -1529,8 +1529,8 @@ WellPage.prototype.template = function (v) {
                                 </span>
                               </div>
                               {" "}
-                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EFEFF2" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EDEFF1" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Se paga em"}
                                 </span>
                                 <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2" }}>
@@ -1538,8 +1538,8 @@ WellPage.prototype.template = function (v) {
                                 </span>
                               </div>
                               {" "}
-                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EFEFF2" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                              <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0", borderRight: "1px solid #EDEFF1" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Saldo em 12 meses"}
                                 </span>
                                 <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2", color: v.kValueCor, width: "79px" }}>
@@ -1548,44 +1548,44 @@ WellPage.prototype.template = function (v) {
                               </div>
                               {" "}
                               <div style={{ padding: "9px 10px", display: "flex", flexDirection: "column", gap: "5px", minWidth: "0" }}>
-                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#6E6E73", minHeight: "26px" }}>
+                                <span style={{ fontSize: "10.5px", lineHeight: "1.25", color: "#686B6E", minHeight: "26px" }}>
                                   {"Poço parado"}
                                 </span>
-                                <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2", color: "#a1261b" }}>
+                                <span style={{ fontSize: "13.5px", fontWeight: "600", fontVariantNumeric: "tabular-nums", letterSpacing: "-0.1px", lineHeight: "1.2", color: "#C9202D" }}>
                                   {v.kDays}{" dias"}
                                 </span>
                               </div>
                               {" "}
                             </div>
                             {" "}
-                            <div style={{ background: "#F2F2F5", borderRadius: "10px", padding: "10px 12px", fontSize: "12px", lineHeight: "1.5", color: "#3C3C43", display: "none" }}>
-                              <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                            <div style={{ background: "#F7F7F7", borderRadius: "10px", padding: "10px 12px", fontSize: "12px", lineHeight: "1.5", color: "#3A3D40", display: "none" }}>
+                              <b style={{ fontWeight: "600", color: "#202020" }}>
                                 {v.resName}{":"}
                               </b>
                               {" chance de "}{v.kRate}{" "}{v.kCases}{". A sonda fica "}{v.kDays}{" dias no poço e o custo se paga em "}{v.kPay}{", contando a parada."}
                             </div>
                             {" "}
-                            <div style={{ display: "none", flexDirection: "column", gap: "4px", borderTop: "1px solid #EFEFF2", paddingTop: "10px" }}>
+                            <div style={{ display: "none", flexDirection: "column", gap: "4px", borderTop: "1px solid #EDEFF1", paddingTop: "10px" }}>
                               {" "}
-                              <div style={{ fontSize: "11px", color: "#6E6E73" }}>
+                              <div style={{ fontSize: "11px", color: "#686B6E" }}>
                                 {"Próximos 12 meses · cenário esperado"}
                               </div>
                               {" "}
-                              <div role="img" aria-label={`Linha do tempo: ${s_(v.kDays)} dias de sonda, depois pagando o custo, ${s_(v.tl.payTxt)}`} style={{ display: "flex", height: "12px", borderRadius: "3px", overflow: "hidden", background: "#E5E5EA" }}>
-                                <span style={{ width: v.tl.sW, background: "#FF9500" }}></span>
+                              <div role="img" aria-label={`Linha do tempo: ${s_(v.kDays)} dias de sonda, depois pagando o custo, ${s_(v.tl.payTxt)}`} style={{ display: "flex", height: "12px", borderRadius: "3px", overflow: "hidden", background: "#EDEFF1" }}>
+                                <span style={{ width: v.tl.sW, background: "#C9202D" }}></span>
                                 <span style={{ width: v.tl.pW, background: "#F7C1C1" }}></span>
                                 <span style={{ width: v.tl.lW, background: "#A8D98A" }}></span>
                               </div>
                               {" "}
-                              <div style={{ position: "relative", height: "14px", fontSize: "11px", fontWeight: "600", color: "#1D1D1F" }}>
+                              <div style={{ position: "relative", height: "14px", fontSize: "11px", fontWeight: "600", color: "#202020" }}>
                                 <span style={{ position: "absolute", left: v.tl.payL, transform: v.tl.payT, whiteSpace: "nowrap" }}>
                                   {v.tl.payTxt}
                                 </span>
                               </div>
                               {" "}
-                              <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 10px", fontSize: "11px", color: "#6E6E73" }}>
+                              <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 10px", fontSize: "11px", color: "#686B6E" }}>
                                 <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
-                                  <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#FF9500", display: "block" }}></span>
+                                  <span style={{ width: "8px", height: "8px", borderRadius: "2px", background: "#C9202D", display: "block" }}></span>
                                   {"sonda"}
                                 </span>
                                 <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
@@ -1605,10 +1605,10 @@ WellPage.prototype.template = function (v) {
                             {" "}
                           </div>
                           <div data-dc-group="" style={{ boxSizing: "border-box", display: "flex", flexDirection: "row", gap: "10px", alignItems: "normal", width: "318px", height: "33px", justifyContent: "center" }}>
-                            <Link title="Voltar à fila sem abrir intervenção" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#a1261b", width: "82px", textDecoration: "none" }} to="/ranking">
+                            <Link title="Voltar à fila sem abrir intervenção" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #C7C9CB", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#C9202D", width: "82px", textDecoration: "none" }} to="/ranking">
                               {"Dispensar"}
                             </Link>
-                            <Link title="Enviar para aprovação no Acompanhamento" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #D9D9DE", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#1e8e3e", width: "81px", textDecoration: "none" }} to="/acompanhamento">
+                            <Link title="Enviar para aprovação no Acompanhamento" style={{ display: "flex", alignItems: "center", justifyContent: "center", boxSizing: "border-box", border: "1px solid #C7C9CB", borderRadius: "7px", padding: "5px 12px", fontSize: "12px", color: "#ffffff", background: "#1e8e3e", width: "81px", textDecoration: "none" }} to="/acompanhamento">
                               {"Aceitar"}
                             </Link>
                           </div>
@@ -1630,7 +1630,7 @@ WellPage.prototype.template = function (v) {
                               <span style={{ fontSize: "16px", fontWeight: "700" }}>
                                 {"Como a simulação é feita"}
                               </span>
-                              <button type="button" onClick={v.closeHow} aria-label="Fechar" style={{ width: "26px", height: "26px", border: "0", borderRadius: "50%", background: "#EFEFF2", color: "#48484D", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
+                              <button type="button" onClick={v.closeHow} aria-label="Fechar" style={{ width: "26px", height: "26px", border: "0", borderRadius: "50%", background: "#EDEFF1", color: "#3A3D40", display: "flex", alignItems: "center", justifyContent: "center", cursor: "pointer", padding: "0" }}>
                                 <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" aria-hidden="true">
                                   <path d="M1.5 1.5l7 7M8.5 1.5l-7 7"></path>
                                 </svg>
@@ -1639,50 +1639,50 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <ul style={{ margin: "0", padding: "0", listStyle: "none", display: "flex", flexDirection: "column", gap: "8px" }}>
                               {" "}
-                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3C3C43" }}>
-                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#AEAEB2", flex: "0 0 5px", marginTop: "7px" }}></span>
+                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3A3D40" }}>
+                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#C7C9CB", flex: "0 0 5px", marginTop: "7px" }}></span>
                                 <span>
-                                  <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                                  <b style={{ fontWeight: "600", color: "#202020" }}>
                                     {"Retomada:"}
                                   </b>
                                   {" a produção volta ao ganho esperado depois dos dias de sonda."}
                                 </span>
                               </li>
                               {" "}
-                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3C3C43" }}>
-                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#AEAEB2", flex: "0 0 5px", marginTop: "7px" }}></span>
+                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3A3D40" }}>
+                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#C7C9CB", flex: "0 0 5px", marginTop: "7px" }}></span>
                                 <span>
-                                  <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                                  <b style={{ fontWeight: "600", color: "#202020" }}>
                                     {"Declínio:"}
                                   </b>
                                   {" cai 19,5% ao ano, como a curva de Arps."}
                                 </span>
                               </li>
                               {" "}
-                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3C3C43" }}>
-                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#AEAEB2", flex: "0 0 5px", marginTop: "7px" }}></span>
+                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3A3D40" }}>
+                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#C7C9CB", flex: "0 0 5px", marginTop: "7px" }}></span>
                                 <span>
-                                  <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                                  <b style={{ fontWeight: "600", color: "#202020" }}>
                                     {"Faixa:"}
                                   </b>
                                   {" de 75% a 115% do ganho."}
                                 </span>
                               </li>
                               {" "}
-                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3C3C43" }}>
-                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#AEAEB2", flex: "0 0 5px", marginTop: "7px" }}></span>
+                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3A3D40" }}>
+                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#C7C9CB", flex: "0 0 5px", marginTop: "7px" }}></span>
                                 <span>
-                                  <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                                  <b style={{ fontWeight: "600", color: "#202020" }}>
                                     {"Cenário esperado:"}
                                   </b>
                                   {" produção multiplicada pela chance de sucesso."}
                                 </span>
                               </li>
                               {" "}
-                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3C3C43" }}>
-                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#AEAEB2", flex: "0 0 5px", marginTop: "7px" }}></span>
+                              <li style={{ display: "flex", gap: "8px", fontSize: "13px", lineHeight: "1.45", color: "#3A3D40" }}>
+                                <span aria-hidden="true" style={{ width: "5px", height: "5px", borderRadius: "50%", background: "#C7C9CB", flex: "0 0 5px", marginTop: "7px" }}></span>
                                 <span>
-                                  <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                                  <b style={{ fontWeight: "600", color: "#202020" }}>
                                     {"Fonte:"}
                                   </b>
                                   {" custo, dias e chance são a mediana das intervenções do mesmo tipo nos relatórios SOP da operadora (dados fictícios)."}
@@ -1691,7 +1691,7 @@ WellPage.prototype.template = function (v) {
                               {" "}
                             </ul>
                             {" "}
-                            <button type="button" onClick={v.closeHow} style={{ alignSelf: "flex-end", height: "30px", padding: "0 16px", border: "0", borderRadius: "7px", background: "#2C2C2E", color: "#FFFFFF", fontSize: "13px", fontWeight: "500", fontFamily: "inherit", cursor: "pointer" }}>
+                            <button type="button" onClick={v.closeHow} style={{ alignSelf: "flex-end", height: "30px", padding: "0 16px", border: "0", borderRadius: "7px", background: "#202020", color: "#FFFFFF", fontSize: "13px", fontWeight: "500", fontFamily: "inherit", cursor: "pointer" }}>
                               {"Entendi"}
                             </button>
                             {" "}

@@ -212,10 +212,10 @@ function LegendaOleo() {
       </span>
       <span style={{ display: 'flex', flexWrap: 'wrap', gap: '6px 14px', fontSize: '11.5px', color: STEEL }}>
         {item(<span style={{ width: '16px', height: '2px', background: CARBON }}></span>, 'real')}
-        {item(<span style={{ width: '16px', borderTop: '2px dotted #8E8E93' }}></span>, 'se nada fosse feito')}
-        {item(<span style={{ width: '16px', borderTop: '2px dashed #8E8E93' }}></span>, 'prometido')}
+        {item(<span style={{ width: '16px', borderTop: '2px dotted #686B6E' }}></span>, 'se nada fosse feito')}
+        {item(<span style={{ width: '16px', borderTop: '2px dashed #686B6E' }}></span>, 'prometido')}
         {item(<span style={{ width: '12px', height: '10px', background: 'rgba(32,32,32,0.12)' }}></span>, 'ganho')}
-        {item(<span style={{ width: '8px', height: '3px', background: '#8E8E93' }}></span>, 'sonda')}
+        {item(<span style={{ width: '8px', height: '3px', background: '#686B6E' }}></span>, 'sonda')}
       </span>
     </div>
   );
@@ -269,7 +269,7 @@ function ListaCasos({ casos }: any) {
 }
 
 
-const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n.cl button>span:first-child{display:flex;flex-direction:column;line-height:1.35;white-space:nowrap}.cl button>span:first-child>span:last-child{font-size:12px}.evid summary::-webkit-details-marker{display:none}.evid[open] .evid-l{display:none}.fade{animation:rvFade .2s ease-out}@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.kpis>div{background:#F7F7F9;border-radius:12px;padding:14px}\n.kpis>div>div:nth-child(2){font-size:26px!important;font-weight:700!important;letter-spacing:-0.5px;line-height:1.15}\n.kpis>div:nth-child(2)>div:nth-child(2){color:#217A43}\n.bars [role=img]{height:8px!important;background:#EDEDF0!important;border-radius:4px!important;overflow:hidden}\n.bars [role=img]>div{height:8px!important;background:#217A43!important;border-radius:4px!important}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
+const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n.cl button>span:first-child{display:flex;flex-direction:column;line-height:1.35;white-space:nowrap}.cl button>span:first-child>span:last-child{font-size:12px}.evid summary::-webkit-details-marker{display:none}.evid[open] .evid-l{display:none}.fade{animation:rvFade .2s ease-out}@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}.kpis>div{background:#F7F7F9;border-radius:12px;padding:14px}\n.kpis>div>div:nth-child(2){font-size:26px!important;font-weight:700!important;letter-spacing:-0.5px;line-height:1.15}\n.kpis>div:nth-child(2)>div:nth-child(2){color:#217A43}\n.bars [role=img]{height:8px!important;background:#EDEDF0!important;border-radius:4px!important;overflow:hidden}\n.bars [role=img]>div{height:8px!important;background:#217A43!important;border-radius:4px!important}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
 class ResultsPage extends DCLogic {
   constructor(props) { super(props); this.state = { sel: 1, per: 'p12', tab: 'c', more: false, how: false }; }
@@ -285,8 +285,8 @@ class ResultsPage extends DCLogic {
     const tabs = [{ k: 'c', label: 'Casos' }, { k: 'b', label: 'Por tipo de serviço' }, { k: 'r', label: 'Confiança do ranking' }].map((t) => ({ ...t, on: tab === t.k, go: go(t.k) }));
     const kpis = [
       { label: 'Resolveram o problema', selo: 'calcSucesso', big: '71%', sub: '268 de 376', c: '#217A43' },
-      { label: 'Já se pagaram', big: '68%', sub: '256 de 376', c: '#1D1D1F' },
-      { label: 'Voltaram à sonda em 12 meses', big: '13%', sub: '48 de 376', c: '#1D1D1F' }
+      { label: 'Já se pagaram', big: '68%', sub: '256 de 376', c: '#202020' },
+      { label: 'Voltaram à sonda em 12 meses', big: '13%', sub: '48 de 376', c: '#202020' }
     ];
     const bars = [['Mecânica', 185, 220], ['Limpeza', 22, 36], ['Água · um intervalo dominante', 26, 43], ['Areia', 18, 32], ['Estimulação', 17, 35], ['Água · vários intervalos', 0, 10]]
       .map(([t, n, d]) => ({ t, n, d, w: Math.round((n / d) * 100) + '%', pct: Math.round((n / d) * 100) + '%' }));
@@ -300,7 +300,7 @@ class ResultsPage extends DCLogic {
       how, toggleHow: () => this.setState({ how: !how }), howLbl: how ? 'Ocultar como medimos' : 'Como medimos', howAria: how ? 'true' : 'false',
       tc: tab === 'c', tr: tab === 'r', selKey: eff, caso: CASOS[eff], casos: vis.map((i) => ({ ...CASOS[i], on: i === eff, pick: () => this.setState({ sel: i }) })),
       tabCases: () => this.setState({ tab: 'c' }), tabRank: () => this.setState({ tab: 'r' }),
-      tcC: tab === 'c' ? '#1D1D1F' : '#6E6E73', trC: tab === 'r' ? '#1D1D1F' : '#6E6E73',
+      tcC: tab === 'c' ? '#202020' : '#686B6E', trC: tab === 'r' ? '#202020' : '#686B6E',
       tcS: tab === 'c' ? 'inset 0 -2px 0 #C9202D' : 'none', trS: tab === 'r' ? 'inset 0 -2px 0 #C9202D' : 'none',
       tcA: tab === 'c' ? 'true' : 'false', trA: tab === 'r' ? 'true' : 'false',
       ncases: vis.length + ' casos',
@@ -325,9 +325,9 @@ ResultsPage.prototype.template = function (v) {
       {" "}
       <div style={{ height: "100vh", minHeight: "600px", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", display: "flex", flexDirection: "column" }}>
+        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "52px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "52px", padding: "8px 16px", borderBottom: "1px solid #E3E5E7", background: "#F7F7F7" }}>
             {" "}
             <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
@@ -356,11 +356,11 @@ ResultsPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "8px 8px 4px" }}>
+              <div style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", padding: "8px 8px 4px" }}>
                 {"Fluxo"}
               </div>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/ranking">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/ranking">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M3 4h10M3 8h7M3 12h4"></path>
@@ -369,12 +369,12 @@ ResultsPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Ranking de poços"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"12"}
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/pocos/POCO-B-036">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/pocos/POCO-B-036">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <path d="M8 2v12M5 14h6M6 5h4"></path>
@@ -385,7 +385,7 @@ ResultsPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/acompanhamento">
+              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#202020" }} to="/acompanhamento">
                 {" "}
                 <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
                   <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
@@ -395,7 +395,7 @@ ResultsPage.prototype.template = function (v) {
                 <span style={{ flex: "1" }}>
                   {"Acompanhamento"}
                 </span>
-                <span style={{ fontSize: "11px", color: "#6E6E73" }}>
+                <span style={{ fontSize: "11px", color: "#686B6E" }}>
                   {"3"}
                 </span>
               </Link>
@@ -439,15 +439,15 @@ ResultsPage.prototype.template = function (v) {
                   {"376 intervenções avaliadas desde jan/2024 · 53 em observação"}
                 </span>
               </div>
-              <div role="tablist" aria-label="Visão" style={{ flex: "0 0 auto", display: "flex", borderBottom: "1px solid #E8E8EC", margin: "14px 0" }}>
+              <div role="tablist" aria-label="Visão" style={{ flex: "0 0 auto", display: "flex", borderBottom: "1px solid #EDEFF1", margin: "14px 0" }}>
                 {v.tabs.map((t: any) => (
-                  <button key={t.k} role="tab" onClick={t.go} aria-selected={t.on ? "true" : "false"} style={{ border: "0", background: "transparent", padding: "6px 0", marginRight: "22px", fontSize: "13px", cursor: "pointer", color: t.on ? "#1D1D1F" : "#5E6164", fontWeight: t.on ? "600" : "400", boxShadow: t.on ? "inset 0 -2px 0 #C9202D" : "none" }}>
+                  <button key={t.k} role="tab" onClick={t.go} aria-selected={t.on ? "true" : "false"} style={{ border: "0", background: "transparent", padding: "6px 0", marginRight: "22px", fontSize: "13px", cursor: "pointer", color: t.on ? "#202020" : "#5E6164", fontWeight: t.on ? "600" : "400", boxShadow: t.on ? "inset 0 -2px 0 #C9202D" : "none" }}>
                     {t.label}
                   </button>
                 ))}
               </div>
               {v.tb ? (
-                <section aria-label="Resolveram o problema, por tipo de serviço" style={{ flex: "1", minHeight: "0", overflowY: "auto", border: "1px solid #E9E9ED", borderRadius: "14px", padding: "20px 24px", boxSizing: "border-box" }}>
+                <section aria-label="Resolveram o problema, por tipo de serviço" style={{ flex: "1", minHeight: "0", overflowY: "auto", border: "1px solid #EDEFF1", borderRadius: "14px", padding: "20px 24px", boxSizing: "border-box" }}>
                   <div style={{ fontSize: "15px", fontWeight: "600", marginBottom: "16px" }}>
                     {"Resolveram o problema, por tipo de serviço"}
                   </div>
@@ -461,7 +461,7 @@ ResultsPage.prototype.template = function (v) {
                           <div style={{ width: b.w }}></div>
                         </div>
                         <span style={{ color: "#5E6164", textAlign: "right", fontVariantNumeric: "tabular-nums" }}>
-                          <b style={{ fontWeight: "600", color: "#1D1D1F" }}>
+                          <b style={{ fontWeight: "600", color: "#202020" }}>
                             {b.pct}
                           </b>
                           {" · " + b.n + " de " + b.d}
@@ -477,13 +477,13 @@ ResultsPage.prototype.template = function (v) {
               {v.tc ? (
                 <>
                   {" "}
-                  <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "0", alignItems: "stretch", border: "1px solid #E9E9ED", borderRadius: "14px", padding: "14px 16px", boxSizing: "border-box" }}>
+                  <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "0", alignItems: "stretch", border: "1px solid #EDEFF1", borderRadius: "14px", padding: "14px 16px", boxSizing: "border-box" }}>
                     {" "}
                     <div className="cl" style={{ flex: "0 0 330px", minHeight: "0", overflowY: "auto", paddingRight: "20px", boxSizing: "border-box" }}>
                       <ListaCasos casos={v.casos} />
                     </div>
                     {" "}
-                    <div className="fade" key={"c" + v.selKey} style={{ flex: "1", minWidth: "0", minHeight: "0", overflowY: "auto", borderLeft: "1px solid #E8E8EC", paddingLeft: "24px", boxSizing: "border-box" }}>
+                    <div className="fade" key={"c" + v.selKey} style={{ flex: "1", minWidth: "0", minHeight: "0", overflowY: "auto", borderLeft: "1px solid #EDEFF1", paddingLeft: "24px", boxSizing: "border-box" }}>
                       {" "}
                       {v.show0 ? (
                         <>
@@ -496,47 +496,47 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-112 em bbl por dia: real contra se nada fosse feito; ganho de 3,5 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="358.2,60.2 403.6,63.6 449.1,64.8 494.5,60.2 540.0,68.3 540.0,111.9 494.5,111.7 449.1,111.4 403.6,111.0 358.2,110.7" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="449.1" y1="20" x2="449.1" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="449.1" y1="20" x2="449.1" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="40.0,45.7 85.5,46.5 130.9,47.2 176.4,48.0 221.8,48.8 267.3,49.5 312.7,50.4 358.2,51.1 403.6,51.9 449.1,52.6 494.5,53.3 540.0,54.1" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,45.7 85.5,46.5 130.9,47.2 176.4,48.0 221.8,48.8 267.3,49.5 312.7,50.4 358.2,51.1 403.6,51.9 449.1,52.6 494.5,53.3 540.0,54.1" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="358.2,76.1 403.6,76.4 449.1,76.8 494.5,77.1 540.0,77.3" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="358.2,76.1 403.6,76.4 449.1,76.8 494.5,77.1 540.0,77.3" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="358.2,110.7 403.6,111.0 449.1,111.4 494.5,111.7 540.0,111.9" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="358.2,110.7 403.6,111.0 449.1,111.4 494.5,111.7 540.0,111.9" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,52.3 85.5,51.5 130.9,47.2 176.4,52.0 221.8,82.2 267.3,110.4 312.7,80.9 358.2,60.2 403.6,63.6 449.1,64.8 494.5,60.2 540.0,68.3" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="312.7" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="312.7" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="454.1" y="57.8" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"+3,5"}
                                 </text>
-                                <text x="454.1" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="454.1" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="454.1" y="90.8" fontSize="12" fill="#8E8E93">
+                                <text x="454.1" y="90.8" fontSize="12" fill="#686B6E">
                                   {"prometido 2,5"}
                                 </text>
                                 {" "}
                                 <text x="546.0" y="72.3" fontSize="12" fill={v.accent}>
                                   {"real"}
                                 </text>
-                                <text x="546.0" y="115.9" fontSize="12" fill="#8E8E93">
+                                <text x="546.0" y="115.9" fontSize="12" fill="#686B6E">
                                   {"se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"nov/25"}
                                 </text>
-                                <text x="300.7" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="300.7" y="168" fontSize="12" fill="#686B6E">
                                   {"mai/26"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"out/26"}
                                 </text>
                                 {" "}
@@ -564,30 +564,30 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-C-077 em bbl por dia: real contra se nada fosse feito; ganho de 0,0 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="390.0,145.2 440.0,145.4 490.0,145.4 540.0,145.4 540.0,145.4 490.0,145.4 440.0,145.4 390.0,145.2" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="490.0" y1="20" x2="490.0" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="490.0" y1="20" x2="490.0" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="40.0,45.7 90.0,47.1 140.0,48.3 190.0,49.5 240.0,50.6 290.0,51.8 340.0,53.2 390.0,54.4 440.0,55.4 490.0,56.6 540.0,57.8" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,45.7 90.0,47.1 140.0,48.3 190.0,49.5 240.0,50.6 290.0,51.8 340.0,53.2 390.0,54.4 440.0,55.4 490.0,56.6 540.0,57.8" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="390.0,93.8 440.0,94.0 490.0,94.0 540.0,94.0" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="390.0,93.8 440.0,94.0 490.0,94.0 540.0,94.0" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="390.0,145.2 440.0,145.4 490.0,145.4 540.0,145.4" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="390.0,145.2 440.0,145.4 490.0,145.4 540.0,145.4" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,49.7 90.0,51.0 140.0,51.8 190.0,74.0 240.0,113.6 290.0,145.2 340.0,146.8 390.0,145.2 440.0,145.4 490.0,145.4 540.0,145.4" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="340.0" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="340.0" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="495.0" y="138.4" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"+0,0"}
                                 </text>
-                                <text x="495.0" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="495.0" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="495.0" y="108.0" fontSize="12" fill="#8E8E93">
+                                <text x="495.0" y="108.0" fontSize="12" fill="#686B6E">
                                   {"prometido 2,6"}
                                 </text>
                                 {" "}
@@ -595,13 +595,13 @@ ResultsPage.prototype.template = function (v) {
                                   {"real ≈ se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"dez/25"}
                                 </text>
-                                <text x="328.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="328.0" y="168" fontSize="12" fill="#686B6E">
                                   {"jun/26"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"out/26"}
                                 </text>
                                 {" "}
@@ -629,52 +629,52 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-A-031 em bbl por dia: real contra se nada fosse feito; ganho de -0,8 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="358.2,75.7 403.6,81.8 449.1,77.6 494.5,76.8 540.0,84.8 540.0,72.7 494.5,71.5 449.1,70.3 403.6,69.1 358.2,67.9" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="449.1" y1="20" x2="449.1" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="449.1" y1="20" x2="449.1" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="358.2,68.0 403.6,69.2 449.1,70.5 494.5,71.7 540.0,72.9" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
-                                <text x="546.0" y="100.8" fontSize="12" fill="#AEAEB2">
+                                <polyline points="358.2,68.0 403.6,69.2 449.1,70.5 494.5,71.7 540.0,72.9" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
+                                <text x="546.0" y="100.8" fontSize="12" fill="#C7C9CB">
                                   {"90% da curva"}
                                 </text>
                                 {" "}
-                                <polyline points="40.0,48.4 85.5,50.0 130.9,51.6 176.4,53.1 221.8,54.5 267.3,56.0 312.7,57.4 358.2,58.9 403.6,60.2 449.1,61.7 494.5,63.0 540.0,64.3" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,48.4 85.5,50.0 130.9,51.6 176.4,53.1 221.8,54.5 267.3,56.0 312.7,57.4 358.2,58.9 403.6,60.2 449.1,61.7 494.5,63.0 540.0,64.3" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="358.2,51.0 403.6,52.2 449.1,53.4 494.5,54.6 540.0,55.8" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="358.2,51.0 403.6,52.2 449.1,53.4 494.5,54.6 540.0,55.8" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="358.2,67.9 403.6,69.1 449.1,70.3 494.5,71.5 540.0,72.7" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="358.2,67.9 403.6,69.1 449.1,70.3 494.5,71.5 540.0,72.7" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,45.7 85.5,53.3 130.9,56.5 176.4,56.8 221.8,55.8 267.3,66.5 312.7,79.0 358.2,75.7 403.6,81.8 449.1,77.6 494.5,76.8 540.0,84.8" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="312.7" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="312.7" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="454.1" y="70.6" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"-0,8"}
                                 </text>
-                                <text x="454.1" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="454.1" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="454.1" y="67.4" fontSize="12" fill="#8E8E93">
+                                <text x="454.1" y="67.4" fontSize="12" fill="#686B6E">
                                   {"prometido 1,4"}
                                 </text>
                                 {" "}
                                 <text x="546.0" y="88.8" fontSize="12" fill={v.accent}>
                                   {"real"}
                                 </text>
-                                <text x="546.0" y="76.7" fontSize="12" fill="#8E8E93">
+                                <text x="546.0" y="76.7" fontSize="12" fill="#686B6E">
                                   {"se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"nov/25"}
                                 </text>
-                                <text x="300.7" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="300.7" y="168" fontSize="12" fill="#686B6E">
                                   {"mai/26"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"out/26"}
                                 </text>
                                 {" "}
@@ -701,52 +701,52 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-029 em bbl por dia: real contra se nada fosse feito; ganho de 8,2 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="234.4,53.7 262.2,53.0 290.0,59.9 317.8,61.2 345.6,60.6 373.3,65.4 401.1,66.8 428.9,61.9 456.7,67.8 484.4,67.3 512.2,65.2 540.0,67.7 540.0,150.0 512.2,150.0 484.4,150.0 456.7,150.0 428.9,150.0 401.1,150.0 373.3,150.0 345.6,150.0 317.8,150.0 290.0,150.0 262.2,150.0 234.4,150.0" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="234.4,65.5 262.2,66.7 290.0,67.9 317.8,69.0 345.6,70.1 373.3,71.2 401.1,72.3 428.9,73.4 456.7,74.5 484.4,75.5 512.2,76.5 540.0,77.5" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
-                                <text x="546.0" y="166.0" fontSize="12" fill="#AEAEB2">
+                                <polyline points="234.4,65.5 262.2,66.7 290.0,67.9 317.8,69.0 345.6,70.1 373.3,71.2 401.1,72.3 428.9,73.4 456.7,74.5 484.4,75.5 512.2,76.5 540.0,77.5" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
+                                <text x="546.0" y="166.0" fontSize="12" fill="#C7C9CB">
                                   {"90% da curva"}
                                 </text>
                                 {" "}
-                                <polyline points="40.0,46.6 67.8,48.0 95.6,49.4 123.3,50.8 151.1,52.1 178.9,53.5 206.7,54.8 234.4,56.1 262.2,57.5 290.0,58.8 317.8,60.0 345.6,61.2 373.3,62.5 401.1,63.6 428.9,64.9 456.7,66.1 484.4,67.2 512.2,68.4 540.0,69.4" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,46.6 67.8,48.0 95.6,49.4 123.3,50.8 151.1,52.1 178.9,53.5 206.7,54.8 234.4,56.1 262.2,57.5 290.0,58.8 317.8,60.0 345.6,61.2 373.3,62.5 401.1,63.6 428.9,64.9 456.7,66.1 484.4,67.2 512.2,68.4 540.0,69.4" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,45.7 67.8,51.7 95.6,47.9 123.3,48.4 151.1,115.8 178.9,150.0 206.7,93.7 234.4,53.7 262.2,53.0 290.0,59.9 317.8,61.2 345.6,60.6 373.3,65.4 401.1,66.8 428.9,61.9 456.7,67.8 484.4,67.3 512.2,65.2 540.0,67.7" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="206.7" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="206.7" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="295.0" y="52.9" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"+8,2"}
                                 </text>
-                                <text x="295.0" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="295.0" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="295.0" y="164.0" fontSize="12" fill="#8E8E93">
+                                <text x="295.0" y="164.0" fontSize="12" fill="#686B6E">
                                   {"prometido —"}
                                 </text>
                                 {" "}
                                 <text x="546.0" y="71.7" fontSize="12" fill={v.accent}>
                                   {"real"}
                                 </text>
-                                <text x="546.0" y="154.0" fontSize="12" fill="#8E8E93">
+                                <text x="546.0" y="154.0" fontSize="12" fill="#686B6E">
                                   {"se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"jul/23"}
                                 </text>
-                                <text x="194.7" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="194.7" y="168" fontSize="12" fill="#686B6E">
                                   {"jan/24"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"jan/25"}
                                 </text>
                                 {" "}
@@ -773,52 +773,52 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-B-088 em bbl por dia: real contra se nada fosse feito; ganho de 4,0 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="234.4,62.3 262.2,56.1 290.0,62.9 317.8,91.3 345.6,121.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,126.7 484.4,111.2 512.2,108.1 540.0,112.6 540.0,150.0 512.2,150.0 484.4,150.0 456.7,150.0 428.9,150.0 401.1,150.0 373.3,150.0 345.6,150.0 317.8,150.0 290.0,150.0 262.2,150.0 234.4,150.0" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="234.4,64.7 262.2,65.9 290.0,67.1 317.8,68.2 345.6,69.2 373.3,70.4 401.1,71.6 428.9,72.6 456.7,73.6 484.4,74.8 512.2,75.8 540.0,76.8" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
-                                <text x="546.0" y="80.8" fontSize="12" fill="#AEAEB2">
+                                <polyline points="234.4,64.7 262.2,65.9 290.0,67.1 317.8,68.2 345.6,69.2 373.3,70.4 401.1,71.6 428.9,72.6 456.7,73.6 484.4,74.8 512.2,75.8 540.0,76.8" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
+                                <text x="546.0" y="80.8" fontSize="12" fill="#C7C9CB">
                                   {"90% da curva"}
                                 </text>
                                 {" "}
-                                <polyline points="40.0,45.7 67.8,47.0 95.6,48.5 123.3,49.9 151.1,51.2 178.9,52.5 206.7,53.8 234.4,55.2 262.2,56.5 290.0,57.8 317.8,59.2 345.6,60.3 373.3,61.6 401.1,62.9 428.9,64.0 456.7,65.1 484.4,66.5 512.2,67.6 540.0,68.7" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,45.7 67.8,47.0 95.6,48.5 123.3,49.9 151.1,51.2 178.9,52.5 206.7,53.8 234.4,55.2 262.2,56.5 290.0,57.8 317.8,59.2 345.6,60.3 373.3,61.6 401.1,62.9 428.9,64.0 456.7,65.1 484.4,66.5 512.2,67.6 540.0,68.7" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="234.4,150.0 262.2,150.0 290.0,150.0 317.8,150.0 345.6,150.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,150.0 484.4,150.0 512.2,150.0 540.0,150.0" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,47.6 67.8,48.5 95.6,52.1 123.3,46.3 151.1,124.1 178.9,150.0 206.7,114.8 234.4,62.3 262.2,56.1 290.0,62.9 317.8,91.3 345.6,121.0 373.3,150.0 401.1,150.0 428.9,150.0 456.7,126.7 484.4,111.2 512.2,108.1 540.0,112.6" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="206.7" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="206.7" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="295.0" y="55.9" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"+4,0"}
                                 </text>
-                                <text x="295.0" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="295.0" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="295.0" y="164.0" fontSize="12" fill="#8E8E93">
+                                <text x="295.0" y="164.0" fontSize="12" fill="#686B6E">
                                   {"prometido —"}
                                 </text>
                                 {" "}
                                 <text x="546.0" y="116.6" fontSize="12" fill={v.accent}>
                                   {"real"}
                                 </text>
-                                <text x="546.0" y="154.0" fontSize="12" fill="#8E8E93">
+                                <text x="546.0" y="154.0" fontSize="12" fill="#686B6E">
                                   {"se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"jul/23"}
                                 </text>
-                                <text x="194.7" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="194.7" y="168" fontSize="12" fill="#686B6E">
                                   {"jan/24"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"jan/25"}
                                 </text>
                                 {" "}
@@ -845,35 +845,35 @@ ResultsPage.prototype.template = function (v) {
                               {" "}
                               <svg width="100%" viewBox="0 0 720 180" role="img" style={{ display: "block", maxWidth: "820px" }} aria-label="Óleo do POÇO-C-011 em bbl por dia: real contra se nada fosse feito; ganho de -1,0 bbl por dia 3 meses depois">
                                 {" "}
-                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#F0F0F2"></path>
+                                <path d="M40 30H540M40 90H540M40 150H540" stroke="#EDEFF1"></path>
                                 {" "}
                                 <polygon points="234.4,92.6 262.2,93.1 290.0,90.7 317.8,90.2 345.6,93.0 373.3,94.9 401.1,94.9 428.9,96.5 456.7,99.9 484.4,94.8 512.2,98.6 540.0,101.7 540.0,90.3 512.2,89.8 484.4,89.3 456.7,88.8 428.9,88.2 401.1,87.7 373.3,87.2 345.6,86.6 317.8,86.1 290.0,85.6 262.2,85.0 234.4,84.5" fill={v.accent} opacity="0.10"></polygon>
                                 {" "}
-                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#E5E5EA"></line>
+                                <line x1="290.0" y1="20" x2="290.0" y2="150" stroke="#EDEFF1"></line>
                                 {" "}
-                                <polyline points="234.4,61.6 262.2,62.4 290.0,63.1 317.8,63.9 345.6,64.6 373.3,65.3 401.1,66.0 428.9,66.8 456.7,67.4 484.4,68.1 512.2,68.8 540.0,69.5" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
-                                <text x="546.0" y="73.5" fontSize="12" fill="#AEAEB2">
+                                <polyline points="234.4,61.6 262.2,62.4 290.0,63.1 317.8,63.9 345.6,64.6 373.3,65.3 401.1,66.0 428.9,66.8 456.7,67.4 484.4,68.1 512.2,68.8 540.0,69.5" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="1 3"></polyline>
+                                <text x="546.0" y="73.5" fontSize="12" fill="#C7C9CB">
                                   {"90% da curva"}
                                 </text>
                                 {" "}
-                                <polyline points="40.0,45.9 67.8,46.8 95.6,47.6 123.3,48.5 151.1,49.3 178.9,50.2 206.7,51.0 234.4,51.8 262.2,52.7 290.0,53.5 317.8,54.3 345.6,55.1 373.3,55.9 401.1,56.7 428.9,57.5 456.7,58.3 484.4,59.0 512.2,59.8 540.0,60.6" fill="none" stroke="#C7C7CC" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
+                                <polyline points="40.0,45.9 67.8,46.8 95.6,47.6 123.3,48.5 151.1,49.3 178.9,50.2 206.7,51.0 234.4,51.8 262.2,52.7 290.0,53.5 317.8,54.3 345.6,55.1 373.3,55.9 401.1,56.7 428.9,57.5 456.7,58.3 484.4,59.0 512.2,59.8 540.0,60.6" fill="none" stroke="#C7C9CB" strokeWidth="1.2" strokeDasharray="5 4"></polyline>
                                 {" "}
-                                <polyline points="234.4,84.5 262.2,85.0 290.0,85.6 317.8,86.1 345.6,86.6 373.3,87.2 401.1,87.7 428.9,88.2 456.7,88.8 484.4,89.3 512.2,89.8 540.0,90.3" fill="none" stroke="#8E8E93" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
+                                <polyline points="234.4,84.5 262.2,85.0 290.0,85.6 317.8,86.1 345.6,86.6 373.3,87.2 401.1,87.7 428.9,88.2 456.7,88.8 484.4,89.3 512.2,89.8 540.0,90.3" fill="none" stroke="#686B6E" strokeWidth="1.2" strokeDasharray="6 3"></polyline>
                                 {" "}
-                                <polyline points="234.4,84.5 262.2,85.0 290.0,85.6 317.8,86.1 345.6,86.6 373.3,87.2 401.1,87.7 428.9,88.2 456.7,88.8 484.4,89.3 512.2,89.8 540.0,90.3" fill="none" stroke="#8E8E93" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
+                                <polyline points="234.4,84.5 262.2,85.0 290.0,85.6 317.8,86.1 345.6,86.6 373.3,87.2 401.1,87.7 428.9,88.2 456.7,88.8 484.4,89.3 512.2,89.8 540.0,90.3" fill="none" stroke="#686B6E" strokeWidth="1.4" strokeDasharray="2 3"></polyline>
                                 {" "}
                                 <polyline points="40.0,53.8 67.8,45.7 95.6,51.5 123.3,59.7 151.1,66.9 178.9,83.9 206.7,100.6 234.4,92.6 262.2,93.1 290.0,90.7 317.8,90.2 345.6,93.0 373.3,94.9 401.1,94.9 428.9,96.5 456.7,99.9 484.4,94.8 512.2,98.6 540.0,101.7" fill="none" stroke={v.accent} strokeWidth="2"></polyline>
                                 {" "}
-                                <rect x="206.7" y="150" width="8.0" height="3" fill="#8E8E93"></rect>
+                                <rect x="206.7" y="150" width="8.0" height="3" fill="#686B6E"></rect>
                                 {" "}
                                 <text x="295.0" y="83.7" fontSize="12" fill={v.accent} fontWeight="600">
                                   {"-1,0"}
                                 </text>
-                                <text x="295.0" y="16" fontSize="12" fill="#AEAEB2">
+                                <text x="295.0" y="16" fontSize="12" fill="#C7C9CB">
                                   {"3 meses"}
                                 </text>
                                 {" "}
-                                <text x="295.0" y="99.6" fontSize="12" fill="#8E8E93">
+                                <text x="295.0" y="99.6" fontSize="12" fill="#686B6E">
                                   {"prometido —"}
                                 </text>
                                 {" "}
@@ -881,13 +881,13 @@ ResultsPage.prototype.template = function (v) {
                                   {"real ≈ se nada fosse feito"}
                                 </text>
                                 {" "}
-                                <text x="28.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="28.0" y="168" fontSize="12" fill="#686B6E">
                                   {"ago/23"}
                                 </text>
-                                <text x="194.7" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="194.7" y="168" fontSize="12" fill="#686B6E">
                                   {"fev/24"}
                                 </text>
-                                <text x="528.0" y="168" fontSize="12" fill="#6E6E73">
+                                <text x="528.0" y="168" fontSize="12" fill="#686B6E">
                                   {"fev/25"}
                                 </text>
                                 {" "}
@@ -913,131 +913,131 @@ ResultsPage.prototype.template = function (v) {
               {v.tr ? (
                 <>
                   {" "}
-                  <div className="kpis-r" style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center", border: "1px solid #E9E9ED", borderRadius: "14px", padding: "20px 24px" }}>
+                  <div className="kpis-r" style={{ display: "flex", flexWrap: "wrap", gap: "40px", alignItems: "center", border: "1px solid #EDEFF1", borderRadius: "14px", padding: "20px 24px" }}>
                     {" "}
                     <svg width="320" viewBox="0 0 260 220" role="img" aria-label="Ganho prometido contra ganho real, por intervenção, últimos 12 meses" style={{ flex: "0 0 320px" }}>
-                      <path d="M40 20V200H240" stroke="#D1D1D6" fill="none"></path>
-                      <line x1="40.0" y1="200.0" x2="240.0" y2="20.0" stroke="#C7C7CC" strokeDasharray="4 3"></line>
-                      <circle cx="102.3" cy="155.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="103.5" cy="147.1" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.4" cy="150.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.8" cy="126.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="102.7" cy="164.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="102.7" cy="149.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="108.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="130.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.6" cy="155.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.6" cy="153.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="130.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="102.2" cy="155.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="102.2" cy="162.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="131.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="98.7" cy="158.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="112.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.1" cy="124.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="101.4" cy="161.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="116.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="50.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="127.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="95.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="128.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.3" cy="151.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.6" cy="162.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="162.1" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="97.5" cy="135.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="149.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.2" cy="111.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="148.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.4" cy="118.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.0" cy="128.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.2" cy="115.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="135.7" cy="111.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.8" cy="142.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="135.7" cy="153.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="136.0" cy="125.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.5" cy="118.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="135.7" cy="136.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="135.1" cy="95.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.9" cy="131.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="135.1" cy="128.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.5" cy="121.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.2" cy="149.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="112.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="93.7" cy="164.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.5" cy="140.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="101.4" cy="154.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="101.4" cy="122.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="101.4" cy="162.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.3" cy="67.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.3" cy="116.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.5" cy="127.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.3" cy="131.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="118.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="111.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="133.7" cy="139.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="98.7" cy="162.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="161.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="98.7" cy="171.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="134.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="133.4" cy="74.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.9" cy="165.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="156.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="133.7" cy="111.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="32.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="132.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="162.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.5" cy="162.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="134.0" cy="136.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="133.7" cy="137.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.0" cy="141.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="133.4" cy="128.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.3" cy="200.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.0" cy="140.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.9" cy="162.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.9" cy="125.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.9" cy="138.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.6" cy="155.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.7" cy="134.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.6" cy="99.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="138.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.1" cy="133.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.6" cy="142.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="132.6" cy="135.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.2" cy="125.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="131.2" cy="139.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="131.2" cy="125.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.6" cy="167.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="130.7" cy="113.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="101.4" cy="162.0" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="96.3" cy="123.8" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.2" cy="164.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="130.8" cy="114.6" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.8" cy="150.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="91.1" cy="161.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="131.2" cy="141.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="90.9" cy="186.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.2" cy="145.5" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="130.8" cy="141.4" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="100.8" cy="162.1" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="92.6" cy="162.7" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="130.7" cy="126.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="130.7" cy="145.2" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="99.9" cy="147.9" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <circle cx="89.7" cy="153.3" r="3.2" fill="#2C2C2E" opacity="0.4"></circle>
-                      <text x="168" y="34" fontSize="11" fill="#8E8E93">
+                      <path d="M40 20V200H240" stroke="#C7C9CB" fill="none"></path>
+                      <line x1="40.0" y1="200.0" x2="240.0" y2="20.0" stroke="#C7C9CB" strokeDasharray="4 3"></line>
+                      <circle cx="102.3" cy="155.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="103.5" cy="147.1" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.4" cy="150.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.8" cy="126.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="102.7" cy="164.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="102.7" cy="149.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="108.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="130.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.6" cy="155.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.6" cy="153.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="130.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="102.2" cy="155.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="102.2" cy="162.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="131.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="98.7" cy="158.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="112.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.1" cy="124.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="101.4" cy="161.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="116.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="50.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="127.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="95.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="128.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.3" cy="151.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.6" cy="162.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="162.1" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="97.5" cy="135.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="149.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.2" cy="111.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="148.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.4" cy="118.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.0" cy="128.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.2" cy="115.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="135.7" cy="111.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.8" cy="142.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="135.7" cy="153.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="136.0" cy="125.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.5" cy="118.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="135.7" cy="136.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="135.1" cy="95.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.9" cy="131.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="135.1" cy="128.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.5" cy="121.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.2" cy="149.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="112.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="93.7" cy="164.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.5" cy="140.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="101.4" cy="154.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="101.4" cy="122.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="101.4" cy="162.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.3" cy="67.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.3" cy="116.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.5" cy="127.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.3" cy="131.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="118.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="111.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="133.7" cy="139.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="98.7" cy="162.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="161.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="98.7" cy="171.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="134.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="133.4" cy="74.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.9" cy="165.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="156.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="133.7" cy="111.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="32.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="132.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="162.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.5" cy="162.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="134.0" cy="136.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="133.7" cy="137.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.0" cy="141.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="133.4" cy="128.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.3" cy="200.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.0" cy="140.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.9" cy="162.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.9" cy="125.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.9" cy="138.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.6" cy="155.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.7" cy="134.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.6" cy="99.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="138.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.1" cy="133.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.6" cy="142.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="132.6" cy="135.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.2" cy="125.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="131.2" cy="139.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="131.2" cy="125.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.6" cy="167.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="130.7" cy="113.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="101.4" cy="162.0" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="96.3" cy="123.8" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.2" cy="164.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="130.8" cy="114.6" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.8" cy="150.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="91.1" cy="161.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="131.2" cy="141.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="90.9" cy="186.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.2" cy="145.5" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="130.8" cy="141.4" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="100.8" cy="162.1" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="92.6" cy="162.7" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="130.7" cy="126.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="130.7" cy="145.2" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="99.9" cy="147.9" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <circle cx="89.7" cy="153.3" r="3.2" fill="#202020" opacity="0.4"></circle>
+                      <text x="168" y="34" fontSize="11" fill="#686B6E">
                         {"real = prometido"}
                       </text>
-                      <text x="130" y="216" fontSize="11" fill="#6E6E73">
+                      <text x="130" y="216" fontSize="11" fill="#686B6E">
                         {"prometido"}
                       </text>
-                      <text x="4" y="14" fontSize="11" fill="#6E6E73">
+                      <text x="4" y="14" fontSize="11" fill="#686B6E">
                         {"real"}
                       </text>
                     </svg>
                     {" "}
                     <div style={{ display: "flex", gap: "40px" }}>
                       <div>
-                        <div style={{ fontSize: "12px", color: "#6E6E73" }}>
+                        <div style={{ fontSize: "12px", color: "#686B6E" }}>
                           {"Correlação"}<Selo id="simConfianca" />
                         </div>
                         <div style={{ fontSize: "24px", fontWeight: "600", marginTop: "2px" }}>
@@ -1045,7 +1045,7 @@ ResultsPage.prototype.template = function (v) {
                         </div>
                       </div>
                       <div>
-                        <div style={{ fontSize: "12px", color: "#6E6E73" }}>
+                        <div style={{ fontSize: "12px", color: "#686B6E" }}>
                           {"Erro mediano"}
                         </div>
                         <div style={{ fontSize: "24px", fontWeight: "600", marginTop: "2px" }}>
@@ -1056,7 +1056,7 @@ ResultsPage.prototype.template = function (v) {
                     {" "}
                   </div>
                   {" "}
-                  <div style={{ fontSize: "12px", color: "#6E6E73", marginTop: "8px" }}>
+                  <div style={{ fontSize: "12px", color: "#686B6E", marginTop: "8px" }}>
                     {"106 intervenções dos últimos 12 meses · ganho 3 meses depois"}
                   </div>
                   {" "}

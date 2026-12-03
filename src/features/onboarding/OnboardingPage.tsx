@@ -2,7 +2,8 @@ import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useQueryClient } from '@tanstack/react-query';
 import { origemANP } from '../../data/anpCache';
-import { OPERADORAS_SUGERIDAS, definirOperadora, preCarregarANP, mesCurto, useBuscaOperadoras, useOperadora, useResumoOperadora } from '../../data/anp';
+import { carregarRankingANP } from '../../data/anpRanking';
+import { OPERADORAS_SUGERIDAS, definirOperadora, preCarregarANP, mesCurto, useBuscaOperadoras, useIntervencoesOperadora, useOperadora, useResumoOperadora } from '../../data/anp';
 
 /* Paleta Revantis: Red #C9202D, Carbon #202020, Steel #686B6E, Concrete #C7C9CB, Clay #EDEFF1, Mineral White #F7F7F7 */
 const RED = '#C9202D', CARBON = '#202020', STEEL = '#686B6E', CONCRETE = '#C7C9CB', CLAY = '#EDEFF1', MINERAL = '#F7F7F7';
@@ -59,7 +60,7 @@ function LinhaOperadora({ nome, on, pick }: { nome: string; on: boolean; pick: (
         <b style={{ fontSize: '14px', fontWeight: 600, color: CARBON }}>
           {r.data ? r.data.pocos.toLocaleString('pt-BR') : '…'}
         </b>
-        {' poços'}
+        {' produtores'}
       </span>
     </button>
   );
@@ -83,12 +84,14 @@ export default function OnboardingPage() {
   const lista = (termo.length >= 2 ? busca.data || [] : sugeridas.includes(op) ? sugeridas : [op, ...sugeridas.slice(0, 2)]).slice(0, 3);
   const resumo = useResumoOperadora(op, true);
   const r = resumo.data;
+  const ints = useIntervencoesOperadora(op).data;
   const mesR = r?.ultimoMes ? mesCurto(r.ultimoMes) : '…';
   const qc = useQueryClient();
   const origem = origemANP({ temDado: !!r, atualizadoEm: resumo.dataUpdatedAt, atualizando: resumo.isFetching, falhou: resumo.isError });
   // Começa a buscar cronograma e casos da operadora já nesta tela, sem esperar o clique.
   useEffect(() => {
     preCarregarANP(qc, op);
+    carregarRankingANP(qc, op, false).catch(() => {});
   }, [qc, op]);
   const abrir = () => {
     preCarregarANP(qc, op);
@@ -173,9 +176,9 @@ export default function OnboardingPage() {
             <div key={op} className="ob-fade" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: CLAY, borderRadius: '12px', overflow: 'hidden' }}>
               {[
                 [r ? r.campos + (r.camposMais ? '+' : '') : '…', 'campos produzindo em ' + mesR],
-                [r ? r.produzindo.toLocaleString('pt-BR') : '…', 'poços com produção em ' + mesR],
-                [r ? r.pocos.toLocaleString('pt-BR') : '…', 'poços com prontuário na ANP'],
-                [r ? r.intervencoes.toLocaleString('pt-BR') : '…', 'intervenções registradas'],
+                [r ? r.produzindo.toLocaleString('pt-BR') + (r.camposMais ? '+' : '') : '…', 'poços com produção em ' + mesR],
+                [r ? r.pocos.toLocaleString('pt-BR') : '…', 'poços produtores em ' + (r?.ultimoMes || '').slice(0, 4)],
+                [ints ? ints.total.toLocaleString('pt-BR') + (ints.parcial ? '+' : '') : '…', 'intervenções registradas'],
               ].map(([n, l]) => (
                 <div key={l} style={{ background: '#FFFFFF', padding: '10px 16px', display: 'flex', flexDirection: 'column', gap: '2px' }}>
                   <span style={{ fontSize: '26px', fontWeight: 700, letterSpacing: '-0.6px', lineHeight: 1.1, color: r ? CARBON : CONCRETE }}>

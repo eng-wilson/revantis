@@ -7,6 +7,9 @@ import ChatIA from '../../assistant/ChatIA';
 import { Selo } from '../../app/Selo';
 import { slugPoco } from '../../data/pocos';
 import { DCLogic, s_ } from '../../app/dc';
+import { mesCurto, nf, useOperadora } from '../../data/anp';
+import { origemANP } from '../../data/anpCache';
+import { totalComQueda, useRankingANP, vizinhosDe } from '../../data/anpRanking';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -19,14 +22,21 @@ class RankingPage extends DCLogic {
     const below = rest > 6 ? Math.max(1, Math.ceil((rest - 6) / 48)) : 0;
     if (!this.state || below !== this.state.below) this.setState({ below });
   }
-  geo() {
-    if (this._geo) return this._geo;
+  geo(plateOf) {
+    const chave = JSON.stringify(plateOf);
+    if (this._geo && this._geoKey === chave) return this._geo;
+    this._geoKey = chave;
     const fields = [
       { name: 'Campo Norte', n: 18, poly: [[40,150],[110,60],[260,30],[470,40],[540,110],[520,230],[440,280],[260,285],[110,260]] },
       { name: 'Campo Sul', n: 16, poly: [[70,370],[150,320],[330,305],[520,320],[570,400],[530,500],[380,540],[200,530],[90,470]] },
       { name: 'Campo Leste', n: 16, poly: [[610,120],[720,70],[880,90],[970,180],[950,340],[880,450],[740,490],[640,420],[600,260]] }
     ];
-    const pos = { 'POÇO-A-077': [160,120], 'POÇO-B-075': [180,390], 'POÇO-C-069': [730,200], 'POÇO-A-080': [360,90], 'POÇO-A-073': [440,210], 'POÇO-A-019': [220,230], 'POÇO-B-043': [420,470], 'POÇO-B-036': [480,355] };
+    // Posições ilustrativas: cada placa é um campo real; os poços ocupam vagas fixas na placa.
+    const SLOTS = { n: [[160,120],[360,90],[440,210],[220,230],[290,150],[470,120]], s: [[180,390],[420,470],[480,355],[300,450],[230,470],[400,380]], l: [[730,200],[820,300],[700,380],[860,180],[780,420]] };
+    const usados = { n: 0, s: 0, l: 0 };
+    const pos = {};
+    Object.keys(plateOf).forEach((name) => { const k = plateOf[name]; const sl = SLOTS[k][usados[k]++]; if (sl) pos[name] = sl; });
+    const plateName = { n: 'Campo Norte', s: 'Campo Sul', l: 'Campo Leste' };
     const stations = [{ label: 'EC-01', x: 330, y: 170 }, { label: 'EC-02', x: 300, y: 430 }, { label: 'EC-03', x: 800, y: 300 }];
     let seed = 20261201;
     const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -57,7 +67,7 @@ class RankingPage extends DCLogic {
     const sims = {};
     Object.keys(pos).forEach((name) => {
       const p = pos[name];
-      const fld = name.indexOf('-A-') > 0 ? 'Campo Norte' : name.indexOf('-B-') > 0 ? 'Campo Sul' : 'Campo Leste';
+      const fld = plateName[plateOf[name]];
       sims[name] = bg.map((b, i) => ({ i, b, d: d2(p, [b.x, b.y]) })).filter((o) => o.b.field === fld && o.b.st !== 'semdados').sort((a, b) => a.d - b.d).slice(0, 6).map((o) => o.i);
     });
     let seed2 = 4417;
@@ -77,31 +87,29 @@ class RankingPage extends DCLogic {
     const accent = this.props.accent ?? '#202020';
     const st = this.state || {};
     const sel = st.picked != null ? st.picked : 0;
-    const base = [
-      {"name": "POÇO-A-077", "field": "Campo Norte", "gain": "9,9", "low": "8,4", "high": "11,0", "reason": "Parado desde jul/26: falha no bombeio", "conf": "Alta", "change": "Novo", "spark": "0,2.5 6,2.5 12,2.5 17,2.6 23,2.9 29,2.2 35,2.3 41,2.6 47,6.5 52,18.5 58,18.5 64,18.5", "arps": "0,2.0 6,2.3 12,2.6 17,2.9 23,3.2 29,3.5 35,3.8 41,4.1 47,4.4 52,4.6 58,4.9 64,5.2", "reasons": ["Tempo de produção zerado desde jul/26 (ANP)", "Antes da parada produzia 13,1 bbl/dia; a curva de Arps espera 11,0", "Segunda falha mecânica: a anterior foi em jul/24"]},
-      {"name": "POÇO-B-075", "field": "Campo Sul", "gain": "9,5", "low": "5,3", "high": "10,5", "reason": "Óleo abaixo da curva, histórico de areia", "conf": "Média", "change": "Novo", "spark": "0,10.8 6,9.3 12,10.0 17,10.2 23,10.1 29,9.8 35,10.2 41,10.1 47,10.0 52,10.4 58,10.0 64,10.6", "arps": "0,2.0 6,2.1 12,2.3 17,2.4 23,2.5 29,2.7 35,2.8 41,2.9 47,3.1 52,3.2 58,3.3 64,3.4", "reasons": ["Produz 11,5 bbl/dia contra 22,0 esperados pela curva de Arps (48% abaixo)", "Corte de água em 55% (54% há 9 meses)", "Controle de areia atingiu o objetivo em 18 de 32 casos"]},
-      {"name": "POÇO-C-069", "field": "Campo Leste", "gain": "9,4", "low": "5,3", "high": "10,5", "reason": "Óleo abaixo da curva, histórico de areia", "conf": "Média", "change": "Novo", "spark": "0,17.4 6,17.5 12,16.0 17,15.6 23,15.4 29,15.5 35,15.7 41,15.6 47,15.5 52,15.8 58,15.7 64,15.8", "arps": "0,2.0 6,2.3 12,2.5 17,2.8 23,3.1 29,3.3 35,3.6 41,3.8 47,4.1 52,4.3 58,4.6 64,4.8", "reasons": ["Produz 2,6 bbl/dia contra 13,1 esperados pela curva de Arps (80% abaixo)", "Corte de água em 87% (86% há 9 meses)", "Controle de areia atingiu o objetivo em 18 de 32 casos"]},
-      {"name": "POÇO-A-080", "field": "Campo Norte", "gain": "8,4", "low": "7,1", "high": "9,4", "reason": "Parado desde ago/26: falha no bombeio", "conf": "Alta", "change": "Novo", "spark": "0,2.6 6,2.6 12,2.8 17,2.7 23,2.0 29,3.3 35,2.9 41,4.2 47,3.9 52,5.2 58,18.5 64,18.5", "arps": "0,2.9 6,3.1 12,3.2 17,3.4 23,3.6 29,3.8 35,4.0 41,4.2 47,4.3 52,4.5 58,4.7 64,4.9", "reasons": ["Tempo de produção zerado desde ago/26 (ANP)", "Antes da parada produzia 10,0 bbl/dia; a curva de Arps espera 9,4", "Falha mecânica: a troca recolocou o poço na curva em 185 de 220 casos"]},
-      {"name": "POÇO-A-073", "field": "Campo Norte", "gain": "7,3", "low": "6,2", "high": "8,1", "reason": "Parado desde set/26: falha no bombeio", "conf": "Alta", "change": "Novo", "spark": "0,2.0 6,2.6 12,2.7 17,2.8 23,4.1 29,3.6 35,2.9 41,4.5 47,4.4 52,3.5 58,7.0 64,18.5", "arps": "0,2.5 6,2.8 12,3.0 17,3.2 23,3.4 29,3.6 35,3.8 41,4.0 47,4.2 52,4.4 58,4.6 64,4.8", "reasons": ["Tempo de produção zerado desde set/26 (ANP)", "Antes da parada produzia 8,9 bbl/dia; a curva de Arps espera 8,1", "Falha mecânica: a troca recolocou o poço na curva em 185 de 220 casos"]},
-      {"name": "POÇO-A-019", "field": "Campo Norte", "gain": "7,1", "low": "6,0", "high": "7,9", "reason": "Parado desde ago/26: falha no bombeio", "conf": "Alta", "change": "Novo", "spark": "0,2.0 6,2.8 12,3.8 17,3.0 23,3.5 29,3.3 35,4.2 41,5.1 47,7.2 52,18.2 58,18.5 64,18.5", "arps": "0,3.2 6,3.3 12,3.5 17,3.7 23,3.8 29,4.0 35,4.2 41,4.3 47,4.5 52,4.7 58,4.8 64,5.0", "reasons": ["Tempo de produção zerado desde ago/26 (ANP)", "Antes da parada produzia 6,6 bbl/dia; a curva de Arps espera 7,9", "Falha mecânica: a troca recolocou o poço na curva em 185 de 220 casos"]},
-      {"name": "POÇO-B-043", "field": "Campo Sul", "gain": "6,3", "low": "5,3", "high": "7,0", "reason": "Falha de bombeio e óleo abaixo da curva", "conf": "Alta", "change": "Novo", "spark": "0,15.1 6,15.3 12,15.1 17,15.2 23,15.4 29,15.5 35,15.7 41,15.9 47,16.0 52,16.1 58,15.9 64,16.1", "arps": "0,2.0 6,2.2 12,2.5 17,2.7 23,3.0 29,3.2 35,3.4 41,3.6 47,3.8 52,4.1 58,4.3 64,4.5", "reasons": ["Produz 1,5 bbl/dia contra 8,5 esperados pela curva de Arps (83% abaixo)", "Corte de água em 96% (96% há 9 meses)", "Troca da bomba atingiu o objetivo em 185 de 220 casos"]},
-      {"name": "POÇO-B-036", "field": "Campo Sul", "gain": "6,2", "low": "5,2", "high": "6,9", "reason": "Parado desde set/26: falha no bombeio", "conf": "Alta", "change": "Novo", "spark": "0,8.9 6,9.1 12,8.1 17,9.3 23,9.4 29,8.9 35,9.2 41,9.8 47,9.3 52,9.0 58,16.3 64,18.5", "arps": "0,2.0 6,2.3 12,2.6 17,2.9 23,3.2 29,3.4 35,3.7 41,4.0 47,4.2 52,4.5 58,4.7 64,5.0", "reasons": ["Tempo de produção zerado desde set/26 (ANP)", "Antes da parada produzia 4,8 bbl/dia; a curva de Arps espera 6,9", "Segunda falha mecânica: a anterior foi em ago/25"]}
-    ];
-    // Ordem da fila = índice de prioridade (40% ganho, 20% abaixo da própria curva, 20% abaixo dos vizinhos, 20% confiança)
-    const PRIO = { 'POÇO-A-077': 98, 'POÇO-A-080': 92, 'POÇO-A-073': 87, 'POÇO-A-019': 86, 'POÇO-C-069': 83, 'POÇO-B-036': 82, 'POÇO-B-043': 72, 'POÇO-B-075': 71 };
-    base.sort((a, b) => PRIO[b.name] - PRIO[a.name]);
-    const anpOf = {"POÇO-A-077": "Fechado", "POÇO-A-080": "Fechado", "POÇO-A-073": "Fechado", "POÇO-A-019": "Fechado", "POÇO-B-036": "Fechado"};
+    // Fila real: poços da operadora que mais perderam óleo contra a própria curva (ANP).
+    const rk = this.props.ranking;
+    const base = rk.linhas.map((l) => ({ ...l }));
+    const ultimoMes = rk.base ? rk.base.ultimoMes : '';
+    const maxGanho = Math.max(0.1, ...base.map((r) => r.ganho));
+    // Três campos com mais poços na fila viram as três placas do mapa.
+    const contaCampo = {};
+    base.forEach((r) => { contaCampo[r.field] = (contaCampo[r.field] || 0) + 1; });
+    const CAMPOS = Object.keys(contaCampo).sort((a, b) => contaCampo[b] - contaCampo[a]).slice(0, 3);
+    const PLACA = ['n', 's', 'l'];
+    const plateOf = {};
+    base.forEach((r) => { const k = CAMPOS.indexOf(r.field); if (k >= 0) plateOf[r.name] = PLACA[k]; });
     // Cor do status ANP: a mesma no ponto da lista, no número da fila e no alfinete do mapa
     const anpDot = (a) => a === 'Produzindo' ? '#248A3D' : a === 'Em intervenção' ? '#202020' : a === 'Fechado' ? '#686B6E' : '#C93400';
     const status = st.status || 'todos';
-    const stageOf = { 'POÇO-B-036': 'Em análise' };
+    const stageOf = {};
     const overrides = st.stages || {};
     const stIcons = { 'Novo': 'M6 2.5a3.5 3.5 0 1 1 0 7a3.5 3.5 0 1 1 0-7z', 'Em análise': 'M5.2 1.8a3.4 3.4 0 1 1 0 6.8a3.4 3.4 0 1 1 0-6.8zM7.7 7.7L10.5 10.5', 'Adiado': 'M6 1.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9zM6 3.5V6l1.8 1.2', 'Descartado': 'M6 1.5a4.5 4.5 0 1 1 0 9a4.5 4.5 0 1 1 0-9zM4.3 4.3l3.4 3.4M7.7 4.3l-3.4 3.4' };
     const stColors = { 'Novo': accent, 'Em análise': '#202020', 'Adiado': '#8A4B00', 'Descartado': '#686B6E' };
     const all = base.map((r, i) => {
-      const anp = anpOf[r.name] || 'Produzindo';
+      const anp = r.anp;
       const stage = overrides[r.name] || stageOf[r.name] || 'Novo';
-      const stopped = anp === 'Fechado';
+      const stopped = r.parado ?? anp === 'Fechado';
       return { ...r, idx: i, rank: i + 1, anp, stopped, anpDot: anpDot(anp), stage, stIcon: stIcons[stage], stColor: stColors[stage], dotFill: anpDot(anp), dotNum: '#FFFFFF' };
     });
     const campo = st.campo || 'todos';
@@ -128,7 +136,7 @@ class RankingPage extends DCLogic {
     });
     const s = all[selIdx];
 
-    const g = this.geo();
+    const g = this.geo(plateOf);
     // Projeção meio isométrica: gira o plano 25° e achata a altura (0,58)
     const ISO_C = Math.cos(25 * Math.PI / 180), ISO_S = Math.sin(25 * Math.PI / 180), ISO_K = 0.58;
     const P0 = (x, y) => { const dx = x - 500, dy = y - 280; return [dx * ISO_C - dy * ISO_S + 482, (dx * ISO_S + dy * ISO_C) * ISO_K + 261]; };
@@ -172,7 +180,8 @@ class RankingPage extends DCLogic {
       const s0 = this.state || {};
       const zz = s0.zoom || 1;
       if (zz <= 1) return {};
-      const p = this.geo().pos[name];
+      const p = this.geo(plateOf).pos[name];
+      if (!p) return {};
       const q = P0(p[0], p[1]);
       const c = clampPan(zz, -(q[0] - 490) * zz, -(q[1] - 237) * zz);
       return { panX: c[0], panY: c[1] };
@@ -205,10 +214,13 @@ class RankingPage extends DCLogic {
         });
       }
     });
-    const fieldLabels = [{ label: 'CAMPO NORTE', x: 250, y: -15 }, { label: 'CAMPO SUL', x: 60, y: 320 }, { label: 'CAMPO LESTE', x: 820, y: 40 }].map((f) => ({ ...pct(f.x, f.y), label: f.label }));
-    const num = (v) => parseFloat(String(v).replace(',', '.'));
+    const fieldLabels = [{ x: 250, y: -15 }, { x: 60, y: 320 }, { x: 820, y: 40 }].map((f, k) => ({ ...pct(f.x, f.y), label: (CAMPOS[k] || '').toUpperCase() })).filter((f) => f.label);
     const selVisible = visible.some((r) => r.idx === selIdx);
-    const simIdx = selVisible ? (g.sims[s.name] || []) : [];
+    const nbReal = rk.base ? vizinhosDe(rk.base, s.name) : [];
+    const simIdx = (selVisible ? (g.sims[s.name] || []) : []).slice(0, nbReal.length);
+    // Os vizinhos destacados no mapa recebem nome e variação reais (mesmo campo, produção parecida 6 meses antes).
+    const bgv = g.bg.slice();
+    simIdx.forEach((i, k) => { bgv[i] = { ...g.bg[i], name: nbReal[k].name, dev: nbReal[k].dev, curve: nbReal[k].curve }; });
     const simSet = {};
     simIdx.forEach((i) => { simSet[i] = true; });
     const hoverNb = (st.hoverNb != null && simSet[st.hoverNb]) ? st.hoverNb : null;
@@ -219,7 +231,7 @@ class RankingPage extends DCLogic {
       acima: { d: 'M7 1.6L12.4 11.4H1.6z', fill: '#1E8E3E', stroke: '#FFFFFF' }
     };
     const counts = { abaixo: 0, dentro: 0, acima: 0 };
-    const bgMarks = g.bg.map((b, i) => {
+    const bgMarks = bgv.map((b, i) => {
       const isSim = !!simSet[i];
       if (isSim) counts[b.curve]++;
       const sh = isSim ? shapes[b.curve] : shapes.other;
@@ -232,11 +244,11 @@ class RankingPage extends DCLogic {
     const tone = reservoir
       ? { fg: '#8A4B00', bg: '#FFF1DC', fill: 'rgba(194,65,12,0.05)', stroke: 'rgba(194,65,12,0.45)' }
       : { fg: '#C9202D', bg: '#FDECEA', fill: 'rgba(229,50,42,0.04)', stroke: 'rgba(229,50,42,0.4)' };
-    const selP = g.pos[s.name];
+    const selP = g.pos[s.name] || [500, 280];
     let maxD = 0;
     const selQ = P(selP[0], selP[1]);
     const simLines = simIdx.map((i) => {
-      const b = g.bg[i];
+      const b = bgv[i];
       const mdx = b.x - selP[0], mdy = b.y - selP[1];
       const mlen = Math.sqrt(mdx * mdx + mdy * mdy);
       if (mlen > maxD) maxD = mlen;
@@ -248,15 +260,16 @@ class RankingPage extends DCLogic {
     const R = maxD + 22;
     const bubble = { ...pct(selP[0], selP[1]), w: (2 * R * zoom / 9.8).toFixed(2) + '%', h: (2 * R * ISO_K * zoom / 4.74).toFixed(2) + '%', fill: tone.fill, stroke: tone.stroke };
 
-    const devOf = { 'POÇO-A-077': -100, 'POÇO-B-075': -48, 'POÇO-C-069': -80, 'POÇO-A-080': -100, 'POÇO-A-073': -100, 'POÇO-A-019': -100, 'POÇO-B-043': -83, 'POÇO-B-036': -100 };
+    const devOf = {};
+    all.forEach((r) => { devOf[r.name] = r.dev; });
     const fmtDev = (v) => (v > 0 ? '+' : v < 0 ? '−' : '') + Math.abs(v) + '%';
     const devColor = (c) => c === 'abaixo' ? '#A3360B' : c === 'acima' ? '#1E7B34' : '#3A3D40';
     const bar = (v) => v < 0
       ? { left: (80 - Math.min(-v, 100) * 0.8).toFixed(1) + '%', w: (Math.min(-v, 100) * 0.8).toFixed(1) + '%' }
       : { left: '80%', w: (Math.min(v, 25) / 25 * 20).toFixed(1) + '%' };
-    const devs = simIdx.map((i) => g.bg[i].dev).sort((a, b) => a - b);
+    const devs = simIdx.map((i) => bgv[i].dev).sort((a, b) => a - b);
     const med = devs.length ? Math.round(devs.length % 2 ? devs[(devs.length - 1) / 2] : (devs[devs.length / 2 - 1] + devs[devs.length / 2]) / 2) : 0;
-    const nbRows = simIdx.map((i) => g.bg[i]).map((b, k) => ({ b, i: simIdx[k] })).sort((a, b) => a.b.dev - b.b.dev).map(({ b, i }, k) => ({
+    const nbRows = simIdx.map((i) => bgv[i]).map((b, k) => ({ b, i: simIdx[k] })).sort((a, b) => a.b.dev - b.b.dev).map(({ b, i }, k) => ({
       x: ((Math.max(-100, Math.min(20, b.dev)) + 100) / 1.2).toFixed(1) + '%', y: (2 + (k % 3) * 8) + 'px', sz: i === hoverNb ? 16 : 12,
       name: b.name, dev: fmtDev(b.dev), color: devColor(b.curve), d: shapes[b.curve].d, fill: shapes[b.curve].fill, ...bar(b.dev),
       bg: i === hoverNb ? '#F1F1F4' : 'transparent',
@@ -264,17 +277,18 @@ class RankingPage extends DCLogic {
       leave: () => this.setState({ hoverNb: null })
     }));
     const nbTag = hoverNb != null
-      ? { show: true, ...pct(g.bg[hoverNb].x, g.bg[hoverNb].y), name: g.bg[hoverNb].name, dev: fmtDev(g.bg[hoverNb].dev), color: devColor(g.bg[hoverNb].curve) }
+      ? { show: true, ...pct(bgv[hoverNb].x, bgv[hoverNb].y), name: bgv[hoverNb].name, dev: fmtDev(bgv[hoverNb].dev), color: devColor(bgv[hoverNb].curve) }
       : { show: false, left: '0%', top: '0%', name: '', dev: '', color: '#202020' };
 
     // Método de elevação de cada poço → ícone 3D (mesmo estilo da Ficha do poço). a = ponto do chão (poço) no ícone; b = onde fica o número.
-    const LIFT = { 'POÇO-A-077': 'bm', 'POÇO-A-080': 'bm', 'POÇO-A-073': 'pcp', 'POÇO-A-019': 'bm', 'POÇO-C-069': 'pcp', 'POÇO-B-036': 'bm', 'POÇO-B-043': 'bcs', 'POÇO-B-075': 'surg' };
+    const LIFT = {};
+    all.forEach((r) => { LIFT[r.name] = r.lift; });
     const ICON = { bm: { a: [0.2074, 0.785], b: [0.3, 0.1], label: 'Bombeio mecânico' }, pcp: { a: [0.3512, 0.6703], b: [0.36, 0.08], label: 'Cavidades progressivas (PCP)' }, bcs: { a: [0.286, 0.5639], b: [0.24, 0.22], label: 'Bomba centrífuga submersa (BCS)' }, surg: { a: [0.4519, 0.6827], b: [0.45, 0.1], label: 'Surgente (árvore de natal)' } };
-    const mapWells = visible.map((r) => {
+    const mapWells = visible.filter((r) => g.pos[r.name]).map((r) => {
       const p = g.pos[r.name];
       const lk = LIFT[r.name] || 'bm', ic = ICON[lk];
       const isz = Math.round((lk === 'bm' ? 102 : 80) * zoom);
-      const liftFields = { method: ic.label, sz: isz, ax: (-ic.a[0] * 100).toFixed(1) + '%', ay: (-ic.a[1] * 100).toFixed(1) + '%',
+      const liftFields = { method: r.metodoTxt || ic.label, sz: isz, ax: (-ic.a[0] * 100).toFixed(1) + '%', ay: (-ic.a[1] * 100).toFixed(1) + '%',
         dBM: lk === 'bm' ? 'block' : 'none', dPCP: lk === 'pcp' ? 'block' : 'none', dBCS: lk === 'bcs' ? 'block' : 'none', dSURG: lk === 'surg' ? 'block' : 'none',
         bx: (ic.b[0] * 100) + '%', by: (ic.b[1] * 100) + '%', rw: Math.round(isz * 0.5), rh: Math.round(isz * 0.2), ringBg: r.dotFill + '33',
         gainTxt: '+' + r.gain + ' bbl/dia',
@@ -284,7 +298,7 @@ class RankingPage extends DCLogic {
           return { tagTf: P(p[0], p[1])[0] / 980 > 0.6 ? 'translate(calc(' + (dx - 16) + 'px - 100%), calc(' + dy + 'px - 50%))' : 'translate(' + (dx + 16) + 'px, calc(' + dy + 'px - 50%))' }; })() };
       const isSel = r.idx === selIdx;
       const isHover = r.idx === hoverWell && !isSel;
-      const d = Math.round(24 + (num(r.gain) - 6) * 4);
+      const d = Math.round(22 + (r.ganho / maxGanho) * 14);
       return {
         ...pct(p[0], p[1]),
         name: r.name, rank: r.rank, ...liftFields, icCls: 'ic-' + lk, hlD: isSel ? 'block' : 'none',
@@ -297,7 +311,7 @@ class RankingPage extends DCLogic {
         // Selecionado segue a profundidade (+1 no empate) para não cobrir o número de poços à frente.
         z: zOf(p[0], p[1]) + (isHover ? 50 : isSel ? 21 : 20),
         pressed: isSel ? 'true' : 'false',
-        aria: r.rank + 'º da fila, ' + r.name + ', ' + r.field + ', ' + ic.label + (r.stopped ? ', parado' : '') + ', ' + fmtDev(devOf[r.name]) + ' vs. a própria curva',
+        aria: r.rank + 'º da fila, ' + r.name + ', ' + r.field + ', ' + (r.metodoTxt || ic.label) + (r.stopped ? ', parado' : '') + ', ' + fmtDev(devOf[r.name]) + ' vs. a própria curva',
         pick: () => { if (this._moved) { this._moved = false; return; } this.setState({ picked: r.idx }); },
         enter: enterWell(r.idx),
         leave: leaveWell
@@ -312,9 +326,9 @@ class RankingPage extends DCLogic {
     else { verdict = 'Quase só este poço caiu'; verdictSub = 'A maioria dos vizinhos parecidos segue na curva. O problema provável está no próprio poço.'; }
 
     // Painel de contexto e triagem (WellContextPanel)
-    const primaryOf = { 'POÇO-A-077': 'Falha no conjunto de bombeio', 'POÇO-B-075': 'Produção de areia restringindo o fluxo', 'POÇO-C-069': 'Produção de areia restringindo o fluxo', 'POÇO-A-080': 'Falha no conjunto de bombeio', 'POÇO-A-073': 'Falha no conjunto de bombeio', 'POÇO-A-019': 'Falha no conjunto de bombeio', 'POÇO-B-043': 'Avanço de água na zona produtora', 'POÇO-B-036': 'Falha no conjunto de bombeio' };
-    const internalOf = { 'POÇO-A-077': '2ª falha mecânica; a anterior foi em jul/24', 'POÇO-B-075': 'Histórico de produção de areia', 'POÇO-C-069': 'Histórico de produção de areia', 'POÇO-A-080': 'Sem intervenção nos últimos 24 meses', 'POÇO-A-073': 'Sem intervenção nos últimos 24 meses', 'POÇO-A-019': 'Sem intervenção nos últimos 24 meses', 'POÇO-B-043': 'Corte de água acima de 90% há 9 meses', 'POÇO-B-036': '2ª falha mecânica; a anterior foi em ago/25' };
-    const scadaOn = s.field === 'Campo Norte';
+    const primaryOf = {}, internalOf = {};
+    all.forEach((r) => { primaryOf[r.name] = r.primary; internalOf[r.name] = r.internal; });
+    const scadaOn = false;
     const tagMain = { tagBg: '#202020', tagFg: '#FFFFFF' }, tagAlt = { tagBg: '#EDEFF1', tagFg: '#202020' };
     const selHyps = reservoir
       ? [{ t: primaryOf[s.name], why: 'Os vizinhos parecidos também caíram (mediana ' + fmtDev(med) + ').', tag: 'Mais provável', ...tagMain },
@@ -328,18 +342,19 @@ class RankingPage extends DCLogic {
       { src: 'SCADA', t: scadaOn ? (s.stopped ? 'Corrente do motor zerada desde a parada' : 'Pressão e corrente dentro do normal') : 'Ainda não integrado neste campo', dot: scadaOn ? '#248A3D' : '#C7C9CB', fg: scadaOn ? '#202020' : '#686B6E', line: '0' }
     ];
     const showNb = !!st.showNb;
-    const gainScore = Math.min(100, num(s.gain) / 9.9 * 100);
+    const gainScore = Math.min(100, s.ganho / maxGanho * 100);
     const curveScore = Math.min(100, Math.max(0, -devOf[s.name]));
     const nbScore = Math.max(0, Math.min(100, med - devOf[s.name]));
     const confScore = s.conf === 'Alta' ? 95 : s.conf === 'Média' ? 70 : 40;
     const prioIdx = Math.round(0.4 * gainScore + 0.2 * curveScore + 0.2 * nbScore + 0.2 * confScore);
-    const prioLvl = prioIdx >= 85 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#C9202D'] : prioIdx >= 70 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EDEFF1', '#3A3D40'];
+    // Nível pela posição na fila de ganho: 4 primeiros alta, 4 seguintes média.
+    const prioLvl = s.rank <= 4 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#C9202D'] : s.rank <= 8 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EDEFF1', '#3A3D40'];
     const since = (s.reason.match(/desde ([a-z]{3}\/\d{2})/) || [])[1];
     const sumA = s.stopped
       ? ('Está parado desde ' + (since || 'a última medição') + ', ' + fmtDev(devOf[s.name]) + ' em relação à própria curva de Arps, enquanto poços semelhantes variaram ' + fmtDev(med) + ' no mesmo período.')
       : ('Produz ' + Math.abs(devOf[s.name]) + '% abaixo da própria curva de Arps, enquanto poços semelhantes variaram ' + fmtDev(med) + ' no mesmo período.');
     const sumB = reservoir ? 'Os vizinhos caíram junto: o problema provável está no reservatório.' : (counts.abaixo === 0 ? 'Só ele caiu: o problema provável está no próprio poço.' : 'Quase só ele caiu: o problema provável está no próprio poço.');
-    const todoTxt = reservoir ? 'Os vizinhos também caíram. Avalie o reservatório antes de intervir no poço.' : ((s.stopped ? 'Parada confirmada' : 'Queda confirmada') + ' pela ANP e pelos dados internos. Investigue a causa na ficha do poço.');
+    const todoTxt = reservoir ? 'Os vizinhos também caíram. Avalie o reservatório antes de intervir no poço.' : ((s.stopped ? 'Parada confirmada' : 'Queda confirmada') + ' pela ANP. Investigue a causa na ficha do poço.');
     const toPts = (str) => str.split(' ').map((p) => p.split(',').map(Number));
     const gapArea = toPts(s.arps).map((p) => p.join(',')).concat(toPts(s.spark).reverse().map((p) => p.join(','))).join(' ');
 
@@ -358,18 +373,18 @@ class RankingPage extends DCLogic {
       selHypT: selHyps[0].t, selHypWhy: selHyps[0].why,
       selX: ((Math.max(-100, Math.min(20, devOf[s.name])) + 100) / 1.2).toFixed(1) + '%',
       medX: ((Math.max(-100, Math.min(25, med)) + 100) / 1.25).toFixed(1) + '%',
-      gainPct: Math.round(num(s.gain) / 9.9 * 100) + '%',
-      gainRankTxt: s.rank === 1 ? 'Maior ganho potencial entre os 71 poços da fila' : (s.rank + 'º maior ganho potencial entre os 71 poços da fila'),
+      gainPct: Math.round(s.ganho / maxGanho * 100) + '%',
+      gainRankTxt: (s.rank === 1 ? 'Maior ganho potencial' : (s.rank + 'º maior ganho potencial')) + ' entre os ' + (rk.base ? totalComQueda(rk.base) : base.length) + ' poços com queda',
       prov: [
-        { src: 'ANP', t: 'Produção de out/26', when: '28/nov', dot: '#248A3D' },
-        { src: 'Interno', t: 'Intervenções', when: '25/nov', dot: '#248A3D' },
+        { src: 'ANP', t: 'Produção de ' + mesCurto(ultimoMes), when: '', dot: '#248A3D' },
+        { src: 'ANP', t: 'Intervenções', when: '', dot: '#248A3D' },
         { src: 'SCADA', t: scadaOn ? 'Equipamento' : 'Não integrado', when: scadaOn ? 'há 5 min' : '—', dot: scadaOn ? '#248A3D' : '#C7C9CB' }
       ],
       confBars: [1, 2, 3].map((n) => ({ h: (4 + n * 4) + 'px', bg: n <= confN ? '#202020' : '#C7C9CB' })),
       selConfCap: s.conf,
       selSpark: s.spark, selArps: s.arps,
       selAnpTxt: s.anp,
-      selSrc: 'ANP (out/26) · base interna' + (scadaOn ? ' · SCADA' : ''),
+      selSrc: 'ANP (' + mesCurto(ultimoMes) + ')',
       nbToggle: () => this.setState({ showNb: !showNb }),
       nbExpanded: showNb ? 'true' : 'false',
       nbChevron: showNb ? 'rotate(90deg)' : 'rotate(0deg)',
@@ -385,11 +400,12 @@ class RankingPage extends DCLogic {
       zoomOut: () => zoomAt(1 / 1.4, 490, 237),
       zoomReset: () => this.setState({ zoom: 1, panX: 0, panY: 0 }),
       stop: (e) => e.stopPropagation(),
-      sumWells: ({ 'todos': 71, 'Campo Norte': 32, 'Campo Sul': 24, 'Campo Leste': 15 })[campo],
-      sumGain: ({ 'todos': '254,4', 'Campo Norte': '118,6', 'Campo Sul': '82,3', 'Campo Leste': '53,5' })[campo],
+      sumWells: all.filter((r) => campo === 'todos' || r.field === campo).length,
+      sumGain: nf(all.filter((r) => campo === 'todos' || r.field === campo).reduce((t, r) => t + r.ganho, 0)),
+      origem: origemANP({ temDado: base.length > 0, atualizadoEm: rk.atualizadoEm, atualizando: rk.atualizando, falhou: rk.falhou }),
       sumScope: campo === 'todos' ? 'em todos os campos' : ('no ' + campo),
-      fieldTabs: ['todos', 'Campo Norte', 'Campo Sul', 'Campo Leste'].map((f) => ({
-        label: f === 'todos' ? 'Todos os campos' : f.replace('Campo ', ''),
+      fieldTabs: ['todos', ...CAMPOS].map((f) => ({
+        label: f === 'todos' ? 'Todos os campos' : f,
         pressed: campo === f ? 'true' : 'false',
         bg: campo === f ? '#FFFFFF' : 'transparent',
         shadow: campo === f ? '0 1px 2px rgba(0,0,0,0.12), 0 0 0 0.5px rgba(0,0,0,0.06)' : 'none',
@@ -447,7 +463,7 @@ class RankingPage extends DCLogic {
         { label: 'Qualidade dos dados', max: 20, pts: Math.round(confScore * 0.2), w: confScore + '%' }
       ],
       nextTxt: reservoir ? 'Avaliar o reservatório antes de intervir no poço.' : ('Investigar a causa da ' + (s.stopped ? 'parada' : 'queda') + ' na ficha do poço.'),
-      nextWhy: reservoir ? 'Os vizinhos também caíram; intervir só no poço pode não recuperar a produção.' : ((s.stopped ? 'Parada confirmada' : 'Queda confirmada') + ' pela ANP e pelos dados internos.')
+      nextWhy: reservoir ? 'Os vizinhos também caíram; intervir só no poço pode não recuperar a produção.' : ((s.stopped ? 'Parada confirmada' : 'Queda confirmada') + ' pela ANP.')
     };
   }
 }
@@ -557,6 +573,10 @@ RankingPage.prototype.template = function (v) {
                 {" "}
                 <h1 style={{ margin: "0", fontSize: "26px", fontWeight: "700", letterSpacing: "-0.3px", flex: "1 1 auto", minWidth: "0", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
                   {"Ranking de Poços"}
+                  <span title={v.origem.dica} style={{ marginLeft: "12px", verticalAlign: "middle", height: "22px", display: "inline-flex", alignItems: "center", gap: "6px", padding: "0 9px", borderRadius: "999px", background: "#EDEFF1", color: "#202020", fontSize: "11.5px", fontWeight: "600", letterSpacing: "0" }}>
+                    <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: v.origem.cor }}></span>
+                    {v.origem.txt}
+                  </span>
                 </h1>
                 {" "}
                 <div role="group" aria-label="Filtrar por campo" style={{ display: "flex", alignItems: "center", gap: "2px", flex: "0 0 auto", background: "#EDEFF1", borderRadius: "8px", padding: "2px" }}>
@@ -835,7 +855,7 @@ RankingPage.prototype.template = function (v) {
                           {"Tendência"}
                         </span>
                         <span>
-                          {"Potencial"}<Selo id="iaFila" />
+                          {"Potencial"}<Selo id="calcFila" />
                           <br />
                         </span>
                         {" "}
@@ -956,7 +976,7 @@ RankingPage.prototype.template = function (v) {
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
                         {" "}
                         <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                          {"Ganho potencial estimado"}<Selo id="iaGanho" />
+                          {"Ganho potencial estimado"}<Selo id="calcGanho" />
                         </span>
                         {" "}
                         <div style={{ display: "flex", alignItems: "baseline", gap: "5px" }}>
@@ -1072,4 +1092,25 @@ RankingPage.prototype.template = function (v) {
   );
 };
 
-export default RankingPage;
+function RankingCarregando({ rk, op }) {
+  return (
+    <div style={{ height: '100vh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', fontFamily: '-apple-system, BlinkMacSystemFont, "Inter", "Helvetica Neue", sans-serif', color: rk.erro ? '#C9202D' : '#686B6E', fontSize: '13px' }}>
+      {rk.erro && !rk.base ? 'Não foi possível consultar a ANP agora. Recarregue a página em instantes.' : (
+        <>
+          <span style={{ width: '220px', height: '6px', borderRadius: '3px', background: '#EDEFF1', overflow: 'hidden' }}>
+            <span style={{ display: 'block', height: '6px', width: Math.max(6, rk.progresso * 100) + '%', background: '#C9202D', borderRadius: '3px', transition: 'width .3s' }}></span>
+          </span>
+          {'Montando a fila de ' + op + ' com a produção da ANP…'}
+        </>
+      )}
+    </div>
+  );
+}
+
+/** Liga o Ranking à fila real da operadora escolhida na configuração inicial. */
+export default function RankingRoute(props) {
+  const op = useOperadora();
+  const rk = useRankingANP(op);
+  if (!rk.linhas.length) return <RankingCarregando rk={rk} op={op} />;
+  return <RankingPage {...props} ranking={rk} op={op} />;
+}

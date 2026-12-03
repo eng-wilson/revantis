@@ -7,7 +7,7 @@ import { Selo } from '../../app/Selo';
 import { DCLogic, s_ } from '../../app/dc';
 import { pocoPorSlug } from '../../data/pocos';
 
-const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:8px;height:30px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
+const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:7px;height:26px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
 const MINI = {
   bomba: ['/blob/33ff2a1385dd76a59d6cfa444c4f3052.webp', 'Troca de bomba'],
@@ -18,13 +18,13 @@ const MINI = {
   coluna: ['/blob/f99f5879a8e39c9125d084cb89a65c03.webp', 'Coluna de produção']
 };
 const STG = {
-  inv: { label: 'Em investigação', short: 'Investigação', fg: '#2563A9', bg: '#EAF1F9', i: 0, tab: 'geral', journey: 'Investigar' },
+  inv: { label: 'Em investigação', short: 'Investigação', fg: '#686B6E', bg: '#EDEFF1', i: 0, tab: 'geral', journey: 'Investigar' },
   apr: { label: 'Aguardando aprovação', short: 'Aprovação', fg: '#A15C08', bg: '#FBF1E3', i: 2, tab: 'geral', journey: 'Acompanhar decisão' },
   son: { label: 'Aguardando sonda', short: 'Aguard. sonda', fg: '#5E6164', bg: '#EDEFF1', i: 3, tab: 'exec', journey: 'Validar planejamento' },
-  exe: { label: 'Em intervenção', short: 'Em intervenção', fg: '#202020', bg: '#E4E6E8', i: 4, tab: 'exec', journey: 'Registrar atualização' },
+  exe: { label: 'Em intervenção', short: 'Em intervenção', fg: '#FFFFFF', bg: '#202020', i: 4, tab: 'exec', journey: 'Registrar atualização' },
   val: { label: 'Em validação', short: 'Em validação', fg: '#217A43', bg: '#E9F4EC', i: 5, tab: 'res', journey: 'Avaliar resultado' }
 };
-const IND = [['att', 'Requer atenção', '#C9202D'], ['inv', 'Em investigação', '#2563A9'], ['apr', 'Aguardando aprovação', '#A15C08'], ['son', 'Aguardando sonda', '#74787C'], ['exe', 'Em intervenção', '#202020'], ['val', 'Em validação', '#217A43']];
+const IND = [['att', 'Requer atenção', '#C9202D'], ['inv', 'Em investigação', '#686B6E'], ['apr', 'Aguardando aprovação', '#A15C08'], ['son', 'Aguardando sonda', '#C7C9CB'], ['exe', 'Em intervenção', '#202020'], ['val', 'Em validação', '#217A43']];
 const TL = ['Investigação', 'Proposta', 'Aprovação', 'Programação', 'Execução', 'Validação', 'Encerramento'];
 const TL_DONE = [
   ['Anomalia confirmada e hipóteses registradas.', 'Carta dinamométrica, histórico ANP'],
@@ -187,7 +187,7 @@ class TrackingPage extends DCLogic {
 
     const segItem = (on) => ({ on: on ? 'true' : 'false', bg: on ? '#FFFFFF' : 'transparent', fw: on ? 600 : 400, sh: on ? '0 1px 2px rgba(0,0,0,0.12),0 0 0 0.5px rgba(0,0,0,0.06)' : 'none' });
     const scopes = [['mine', 'Meus poços'], ['all', 'Todos os ativos']].map(([k, label]) => Object.assign(segItem(st.scope === k), { label, pick: () => set({ scope: k }) }));
-    const views = [['list', 'Lista'], ['table', 'Tabela'], ['crono', 'Cronograma']].map(([k, label]) => Object.assign(segItem(st.view === k), { label, pick: () => set({ view: k, menu: null }) }));
+    const views = [['list', 'Lista'], ['crono', 'Cronograma']].map(([k, label]) => Object.assign(segItem(st.view === k), { label, pick: () => set({ view: k, menu: null }) }));
 
     // linhas da lista / tabela
     const list = rows.map((w) => {
@@ -198,7 +198,7 @@ class TrackingPage extends DCLogic {
         nextC: w.att ? '#C9202D' : '#3A3D40', nextW: w.att ? 600 : 400, nextDot: w.att ? '#C9202D' : '#C7C9CB',
         attDot: w.att ? '#C9202D' : 'transparent', st: w.st,
         prazoC: w.prazo === 'Atrasado' ? '#B42318' : '#3A3D40', prazoW: w.prazo === 'Atrasado' ? 600 : 400,
-        cur: cur ? 'true' : 'false', bg: cur ? '#EDEFF1' : 'transparent', sh: cur ? 'inset 0 0 0 1px #DCDEE0' : 'none', dot: IND.find((x) => x[0] === w.st)[2],
+        cur: cur ? 'true' : 'false', bg: cur ? 'rgba(201,32,45,0.06)' : 'transparent', sh: cur ? 'inset 3px 0 0 #C9202D' : 'none', dot: IND.find((x) => x[0] === w.st)[2],
         pick: () => pickWell(w.id), open: () => pickWell(w.id, { view: 'list' }) };
     });
 
@@ -273,7 +273,7 @@ class TrackingPage extends DCLogic {
       ivPrefix: w.st === 'inv' ? 'Investigação em curso' : w.st === 'apr' ? 'Intervenção proposta' : 'Intervenção',
       ivLower: w.iv.charAt(0).toLowerCase() + w.iv.slice(1), ivLong: w.ivLong, ivLongLower: w.ivLong.charAt(0).toLowerCase() + w.ivLong.slice(1),
       gainTxt: fmt(w.gain), cond: w.cond, condSub: w.condSub,
-      nextLong: w.nextLong || DEF_NEXT[w.st], nextBar: w.att ? '#C9202D' : '#202020', journey: sg.journey,
+      nextLong: w.nextLong || DEF_NEXT[w.st], nextBar: w.att ? '#C9202D' : sg.fg, nextBg: w.att ? 'rgba(201,32,45,0.05)' : sg.bg, journey: sg.journey,
       chance: ev[0], casos: ev[1], custo: ev[2], custoSub: ev[3],
       hyps: hypSrc.map(([t, s2]) => ({ t, st: s2, fg: HC[s2][0], bg: HC[s2][1] })),
       hasRisk: !!w.risk, risk: (w.risk || []).map((t) => ({ t })),
@@ -319,8 +319,8 @@ class TrackingPage extends DCLogic {
 
     const stepper = TL.map((label, i) => {
       const done = i < ci, now = i === ci;
-      return { label, now, mark: done ? '✓' : '', bg: done ? '#217A43' : '#FFFFFF', bd: done ? '0' : now ? '6px solid #202020' : '1.5px solid #9A9DA0',
-        fw: now ? 700 : 400, fg: done || now ? '#202020' : '#5E6164', lineC: i <= ci ? '#217A43' : '#DCDEE0' };
+      return { label, now, mark: done ? '✓' : '', bg: done ? '#202020' : '#FFFFFF', bd: done ? '0' : now ? '6px solid #C9202D' : '1.5px solid #C7C9CB',
+        fw: now ? 700 : 400, fg: done || now ? '#202020' : '#5E6164', lineC: i <= ci ? '#202020' : '#C7C9CB' };
     });
     const fichaTo = pocoPorSlug('POCO-' + w.id) ? '/pocos/POCO-' + w.id : null;
     const menuOpen = !!st.menu;
@@ -344,7 +344,7 @@ class TrackingPage extends DCLogic {
       goB036: () => pickWell('B-036', { view: 'list', scope: 'all', ind: null, f: {} }),
       goB118: () => pickWell('B-118', { view: 'list', scope: 'all', ind: null, f: {} }),
       goC061: () => pickWell('C-061', { view: 'list', scope: 'all', ind: null, f: {} }),
-      b36Bg: b36.st === 'son' ? '#E4E6E8' : '#FFFFFF', b36Bd: b36.st === 'son' ? '0' : '1.5px dashed #74787C',
+      b36Bg: b36.st === 'son' ? '#C7C9CB' : '#FFFFFF', b36Bd: b36.st === 'son' ? '0' : '1.5px dashed #686B6E',
       b36Txt: b36.st === 'son' ? 'programada' : b36.st === 'inv' ? 'rejeitada' : 'aguarda aprovação',
       primary, primaryLabel, primaryHint, primaryDis: dis ? 'true' : 'false',
       primaryBg: dis ? '#EDEFF1' : '#202020', primaryFg: dis ? '#9A9DA0' : '#FFFFFF', primaryCur: dis ? 'default' : 'pointer',
@@ -469,12 +469,205 @@ TrackingPage.prototype.template = function (v) {
                 </>
               ) : null}
               {" "}
-              <header style={{ display: "flex", alignItems: "center", gap: "10px", flex: "0 0 auto" }}>
+              <header style={{ display: "flex", alignItems: "baseline", gap: "10px", flex: "0 0 auto" }}>
                 <h1 style={{ margin: "0", lineHeight: "1.1" }}>
                   {"Acompanhamento"}
                 </h1>
                 <Selo id="simCarteira" />
               </header>
+              <section aria-label="Calendário das sondas" style={{ flex: "0 0 auto", border: "1px solid #E3E5E7", borderRadius: "14px", overflow: "hidden", background: "#FFFFFF" }}>
+                {" "}
+                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 16px", padding: "8px 14px", borderBottom: "1px solid #EDEFF1" }}>
+                  {" "}
+                  <span style={{ fontWeight: "600" }}>
+                    {"Sondas · próximas 2 semanas"}<Selo id="simSondas" />
+                  </span>
+                  {" "}
+                  <div aria-label="Legenda" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "11px", color: "#3A3D40" }}>
+                    {" "}
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                      <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#202020", display: "block" }}></span>
+                      {"Em andamento"}
+                    </span>
+                    {" "}
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                      <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#C7C9CB", display: "block" }}></span>
+                      {"Programada"}
+                    </span>
+                    {" "}
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                      <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#FFFFFF", border: "1px dashed #686B6E", boxSizing: "border-box", display: "block" }}></span>
+                      {"Aguardando aprovação"}
+                    </span>
+                    {" "}
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                      <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#C9202D", display: "block" }}></span>
+                      {"Acima do previsto"}
+                    </span>
+                    {" "}
+                    <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
+                      <span style={{ width: "2px", height: "10px", background: "#C9202D", display: "block" }}></span>
+                      {"Hoje"}
+                    </span>
+                    {" "}
+                  </div>
+                  {" "}
+                </div>
+                {" "}
+                <div style={{ overflowX: "auto" }}>
+                  {" "}
+                  <div style={{ minWidth: "860px" }}>
+                    {" "}
+                    <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", borderBottom: "1px solid #EDEFF1", fontSize: "11px", color: "#74787C", lineHeight: "1.3" }}>
+                      {" "}
+                      <span style={{ padding: "4px 14px", fontWeight: "600", color: "#686B6E" }}>
+                        {"Sonda"}
+                      </span>
+                      {" "}
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"qui"}
+                        <br />
+                        {"26"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"sex"}
+                        <br />
+                        {"27"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center", background: "#F7F7F7" }}>
+                        {"sáb"}
+                        <br />
+                        {"28"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center", background: "#F7F7F7" }}>
+                        {"dom"}
+                        <br />
+                        {"29"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center", color: "#C9202D", fontWeight: "700" }}>
+                        {"hoje"}
+                        <br />
+                        {"30"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"ter"}
+                        <br />
+                        {"1/12"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"qua"}
+                        <br />
+                        {"2"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"qui"}
+                        <br />
+                        {"3"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"sex"}
+                        <br />
+                        {"4"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center", background: "#F7F7F7" }}>
+                        {"sáb"}
+                        <br />
+                        {"5"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center", background: "#F7F7F7" }}>
+                        {"dom"}
+                        <br />
+                        {"6"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"seg"}
+                        <br />
+                        {"7"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"ter"}
+                        <br />
+                        {"8"}
+                      </span>
+                      <span style={{ padding: "4px 0", textAlign: "center" }}>
+                        {"qua"}
+                        <br />
+                        {"9"}
+                      </span>
+                      {" "}
+                    </div>
+                    {" "}
+                    <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", gridAutoRows: "34px", alignItems: "center", position: "relative" }}>
+                      {" "}
+                      <span aria-hidden="true" style={{ gridColumn: "4 / span 2", gridRow: "1 / span 4", alignSelf: "stretch", background: "#F7F7F7" }}></span>
+                      {" "}
+                      <span aria-hidden="true" style={{ gridColumn: "11 / span 2", gridRow: "1 / span 4", alignSelf: "stretch", background: "#F7F7F7" }}></span>
+                      {" "}
+                      <span aria-hidden="true" style={{ gridColumn: "6", gridRow: "1 / span 4", alignSelf: "stretch", background: "rgba(201,32,45,0.05)", borderLeft: "2px solid #C9202D" }}></span>
+                      {" "}
+                      <span style={{ gridColumn: "1", gridRow: "1", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
+                        <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#217A43" }}></span>
+                        {"Sonda 9001"}
+                      </span>
+                      {" "}
+                      <button type="button" onClick={v.goB118} className="bar" style={{ gridColumn: "2 / span 5", gridRow: "1", background: "#202020", color: "#FFFFFF", border: "0", fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
+                        {"POÇO-B-118 · troca da bomba · dia 2 de 4"}
+                      </button>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "8 / span 4", gridRow: "1", background: "#C7C9CB", color: "#202020" }}>
+                        {"POÇO-B-064 · troca da bomba"}
+                      </div>
+                      {" "}
+                      <span style={{ gridColumn: "1", gridRow: "2", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
+                        <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#A15C08" }}></span>
+                        {"Sonda 9002"}
+                      </span>
+                      {" "}
+                      <button type="button" onClick={v.goC061} className="bar" style={{ gridColumn: "2 / span 6", gridRow: "2", background: "#C9202D", color: "#FFFFFF", fontWeight: "600", border: "0", fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
+                        {"POÇO-C-061 · pescaria · dia 12"}
+                      </button>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "9 / span 7", gridRow: "2", background: "transparent", color: "#74787C", border: "1px dashed #C7C9CB" }}>
+                        {"Livre"}
+                      </div>
+                      {" "}
+                      <span style={{ gridColumn: "1", gridRow: "3", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
+                        <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#217A43" }}></span>
+                        {"Sonda 9003"}
+                      </span>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "2 / span 6", gridRow: "3", background: "#202020", color: "#FFFFFF" }}>
+                        {"POÇO-A-057 · vedação de água"}
+                      </div>
+                      {" "}
+                      <button type="button" onClick={v.goB036} className="bar" style={{ gridColumn: "9 / span 4", gridRow: "3", background: v.b36Bg, color: "#202020", fontWeight: "600", border: v.b36Bd, fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
+                        {"POÇO-B-036 · troca da bomba · "}{v.b36Txt}
+                      </button>
+                      {" "}
+                      <span style={{ gridColumn: "1", gridRow: "4", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
+                        <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#C7C9CB" }}></span>
+                        {"Sonda 9004"}
+                      </span>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "2 / span 5", gridRow: "4", background: "transparent", color: "#74787C", border: "1px dashed #C7C9CB" }}>
+                        {"Livre"}
+                      </div>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "7 / span 5", gridRow: "4", background: "#C7C9CB", color: "#202020" }}>
+                        {"POÇO-C-022 · controle de areia"}
+                      </div>
+                      {" "}
+                      <div className="bar" style={{ gridColumn: "13 / span 2", gridRow: "4", background: "#C7C9CB", color: "#202020" }}>
+                        {"POÇO-A-101 · limpeza"}
+                      </div>
+                      {" "}
+                    </div>
+                    {" "}
+                  </div>
+                  {" "}
+                </div>
+                {" "}
+              </section>
               <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px" }}>
                 <section aria-label="Carteira de intervenções" style={{ flex: "0 0 300px", minHeight: "0", overflowY: "auto", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "12px 8px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "4px" }}>
                   {[[ "Requer atenção", v.listAtt, "#C9202D" ], [ "Em andamento", v.listRest, "#5E6164" ]].map(([title, items, c]: any, g: number) => (
@@ -537,7 +730,7 @@ TrackingPage.prototype.template = function (v) {
                       </span>
                     </div>
                   </div>
-                  <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 16px", borderRadius: "10px", background: "#F7F7F7", borderLeft: `3px solid ${s_(v.s.nextBar)}` }}>
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 16px", borderRadius: "10px", background: v.s.nextBg, borderLeft: `3px solid ${s_(v.s.nextBar)}` }}>
                     <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "4px" }}>
                       <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: "#5E6164" }}>
                         {"Próximo passo"}
@@ -547,7 +740,7 @@ TrackingPage.prototype.template = function (v) {
                       </span>
                     </div>
                     <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: "6px", flex: "0 0 auto" }}>
-                      <button type="button" onClick={v.primary} style={{ height: "36px", padding: "0 16px", border: "0", borderRadius: "8px", background: "#202020", color: "#FFFFFF", fontSize: "13px", fontWeight: "600", cursor: "pointer", whiteSpace: "nowrap" }}>
+                      <button type="button" onClick={v.primary} style={{ height: "36px", padding: "0 16px", border: "0", borderRadius: "8px", background: "#C9202D", boxShadow: "0 2px 8px rgba(201,32,45,0.28)", color: "#FFFFFF", fontSize: "13px", fontWeight: "600", cursor: "pointer", whiteSpace: "nowrap" }}>
                         {v.primaryLabel}
                       </button>
                       {v.fichaTo ? (
@@ -570,7 +763,7 @@ TrackingPage.prototype.template = function (v) {
                       {(v.stepper || []).map((p: any, i: number) => (
                         <li key={i} aria-current={p.now ? "step" : undefined} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", textAlign: "center" }}>
                           {i > 0 ? <span aria-hidden="true" style={{ position: "absolute", top: "10px", right: "50%", width: "100%", height: "2px", background: p.lineC }}></span> : null}
-                          <span aria-hidden="true" style={{ position: "relative", width: "22px", height: "22px", boxSizing: "border-box", borderRadius: "50%", background: p.bg, border: p.bd, color: "#FFFFFF", fontSize: "11px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                          <span aria-hidden="true" style={{ position: "relative", zIndex: 1, width: "22px", height: "22px", boxSizing: "border-box", borderRadius: "50%", background: p.bg, border: p.bd, color: "#FFFFFF", fontSize: "11px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center" }}>
                             {p.mark}
                           </span>
                           <span style={{ fontSize: "12px", fontWeight: p.fw, color: p.fg }}>

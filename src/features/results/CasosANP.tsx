@@ -256,7 +256,8 @@ function leitura(c: CasoANP): string {
   const a = nf(c.antes), d = nf(c.depois);
   const base = 'Antes da sonda, ' + a + ' bbl/dia; depois, ' + d + ' bbl/dia (' + c.pctCurva + '% da curva).';
   let fim: string;
-  if (!c.res) fim = c.ganho > 0.05 ? ' Ganhou, mas abaixo da meta de 90%: a causa da queda pode não ter sido tratada.' : ' O serviço não trouxe ganho sobre o cenário sem sonda.';
+  if (!c.res && c.pctCurva >= PREMISSAS.meta * 100 && c.pct6 != null) fim = ' Chegou a ' + c.pctCurva + '% da curva em 3 meses, mas caiu para ' + c.pct6 + '% em 6 meses.';
+  else if (!c.res) fim = c.ganho > 0.05 ? ' Ganhou, mas abaixo da meta de 90%: a causa da queda pode não ter sido tratada.' : ' O serviço não trouxe ganho sobre o cenário sem sonda.';
   else if (c.rep) fim = ' Resolveu, mas o poço voltou à sonda em menos de 12 meses: a falha pode ser recorrente.';
   else if (c.pagou) fim = ' O ganho já pagou o custo estimado da sonda.';
   else fim = ' Resolveu; o custo ainda está sendo recuperado.';

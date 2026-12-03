@@ -193,6 +193,14 @@ export interface LinhaFila {
 const pontosSpark = (v: (number | null)[], max: number) =>
   v.map((o, i) => (o == null ? null : ((i * 64) / (v.length - 1)).toFixed(0) + ',' + (18.5 - (Math.max(0, o) / max) * 16.5).toFixed(1))).filter(Boolean).join(' ');
 
+/** Área entre a produção real e a curva no "Histórico de rendimento", só nos meses que têm curva. */
+export function areaEntre(real: string, curva: string): string {
+  if (!curva) return '';
+  const xs = new Set(curva.split(' ').map((p) => p.split(',')[0]));
+  const reais = real.split(' ').filter((p) => xs.has(p.split(',')[0]));
+  return curva.split(' ').concat(reais.reverse()).join(' ');
+}
+
 export function montarLinha(c: PocoFila, ultimoMes: string): LinhaFila {
   const ganho = Math.max(0, c.e - c.n);
   const dev = c.e > 0 ? Math.max(-100, Math.round((c.n / c.e - 1) * 100)) : 0;

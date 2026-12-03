@@ -6,6 +6,7 @@ import { useQueries, useQuery, type QueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
 import { ApiError, api } from '../api';
 import type { Intervencao, Producao } from '../api';
+import { avaliarRestauracao } from './avaliacao';
 
 // ---------- operadora escolhida (guardada no navegador) ----------
 
@@ -243,6 +244,8 @@ export interface CasoANP {
   depois: number;
   referencia: number;
   pctCurva: number;
+  /** % da curva na média dos 6 meses depois; null antes de 6 meses publicados. */
+  pct6: number | null;
   ganho: number;
   corteAntes: number | null;
   corteDepois: number | null;
@@ -261,9 +264,9 @@ export type IntervLeve = Pick<Intervencao, 'id' | 'nome_poco_anp' | 'campo' | 'o
 /** Um mês do poço; `esperado` é a curva de Arps do backend ajustada só com os meses antes da intervenção. */
 export type ProdLeve = Pick<Producao, 'nome_poco_anp' | 'periodo' | 'oleo_bbl_dia' | 'agua_bbl_dia'> & { horas?: number | null; esperado?: number | null };
 
-const media = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0);
 
-function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMes: string): CasoANP | null {
+/** `inicios`: início de todas as intervenções do poço (qualquer objetivo); a seguinte corta a janela, como na ficha. */
+export function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMes: string, inicios: string[] = []): CasoANP | null {
   const nome = it.nome_poco_anp!;
   const mapa = new Map<string, PontoMes>();
   for (const x of prod) {
@@ -279,17 +282,16 @@ function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMe
   const ponto = (ym: string) => mapa.get(ym) || { ym, oleo: 0, agua: 0 };
   const antesM = [1, 2, 3].map((k) => ponto(somaMeses(mIni, -k)));
   const depoisM = [1, 2, 3].map((k) => somaMeses(mFim, k)).filter((ym) => ym <= ultimoMes).map(ponto);
-  if (depoisM.length < 2) return null;
-  const histM = Array.from({ length: 9 }, (_, k) => ponto(somaMeses(mIni, -(k + 4)))).filter((p) => p.oleo > 0);
-  const antes = media(antesM.map((p) => p.oleo));
-  const depois = media(depoisM.map((p) => p.oleo));
-  // Referência: curva do backend ajustada antes da sonda (/pocos/{nome}/serie?ref=), nos meses depois do serviço.
-  // Sem curva (histórico curto), usa a média dos meses anteriores, como antes.
+  // Mesma avaliação da ficha do poço: 3 e 6 meses contra a curva do backend ajustada antes da sonda.
   const esp = new Map(prod.filter((x) => x.esperado != null).map((x) => [mes(x.periodo), x.esperado!]));
-  const espDepois = depoisM.map((p) => esp.get(p.ym)).filter((v): v is number => v != null);
-  const referencia = espDepois.length ? media(espDepois) : Math.max(media(histM.map((p) => p.oleo)), antes);
-  // Poço praticamente parado antes e depois: não diz nada sobre o serviço.
-  if (Math.max(referencia, depois) < 1) return null;
+  const av = avaliarRestauracao({
+    mesIni: mIni, mesFim: mFim, ultimoMes, proximaSonda: mes(inicios.filter((d) => d > it.data_inicio!).sort()[0]) || null,
+    inicioDados: [...mapa.keys()].sort()[0],
+    meses: [...mapa.values()].map((p) => ({ ym: p.ym, oleo: p.oleo, esperado: esp.get(p.ym) ?? null })),
+  });
+  // Sem janela ou poço praticamente parado antes e depois: não diz nada sobre o serviço.
+  if ((av.veredito !== 'resolveu' && av.veredito !== 'nao_resolveu') || !av.m3) return null;
+  const { antes, m3, m6 } = av;
   const corte = (ps: PontoMes[]) => {
     const o = ps.reduce((a, p) => a + p.oleo, 0), w = ps.reduce((a, p) => a + p.agua, 0);
     return o + w > 0 ? Math.round((w / (o + w)) * 100) : null;
@@ -306,14 +308,13 @@ function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMe
   const rep = todas.some((o) => o !== it && o.nome_poco_anp === nome && o.objetivo === 'Restauração' && o.data_inicio && Date.parse(o.data_inicio) > fimT && Date.parse(o.data_inicio) - fimT <= 365 * DIA);
   const serie: PontoMes[] = [];
   for (let ym = somaMeses(mIni, -12); ym <= ultimoMes; ym = somaMeses(ym, 1)) serie.push(ponto(ym));
-  const pctCurva = referencia > 0 ? Math.round((depois / referencia) * 100) : 100;
   return {
     id: String(it.id), poco: nome, campo: it.campo ? titulo(it.campo) : '', objetivo: it.objetivo || '', sonda: it.sonda || '',
     dataIni: it.data_inicio!, dataFim: it.data_termino || it.data_inicio!, dias, mesIni: mIni, mesFim: mFim, serie,
-    antes, depois, referencia, pctCurva, ganho: depois - antes, corteAntes: corte(antesM), corteDepois: corte(depoisM),
+    antes, depois: m3.depois, referencia: m3.referencia, pctCurva: m3.pct, pct6: m6 ? m6.pct : null, ganho: m3.delta,
+    corteAntes: corte(antesM), corteDepois: corte(depoisM),
     custo, receita, custoPct, mesesObs,
-    // compara o mesmo número que a tela mostra (arredondado)
-    res: referencia > 0 ? pctCurva >= PREMISSAS.meta * 100 : depois > antes,
+    res: av.veredito === 'resolveu',
     pagou: custoPct >= 100 ? true : mesesObs >= 12 ? false : null,
     rep, ateAgora: mesesObs < 12,
   };
@@ -341,16 +342,18 @@ const baseCasosQuery = (operadora: string) => ({
 
 export const producaoPocoQuery = (poco: string, ref: string) => ({
   queryKey: ['anp', 'producao-poco', poco, ref],
-  queryFn: async ({ signal }: { signal: AbortSignal }): Promise<{ items: ProdLeve[] }> => {
+  // `inicios` falta nas cópias guardadas antes dele; a consulta em segundo plano completa
+  queryFn: async ({ signal }: { signal: AbortSignal }): Promise<{ items: ProdLeve[]; inicios?: string[] }> => {
     // a série começa 13 meses antes da intervenção: cobre o gráfico e o histórico da referência
     let sr;
     try {
       sr = await api.pocos.serie(poco, { ref, de: somaMeses(ref, -13), horizonte: 0 }, { signal });
     } catch (e) {
-      if (e instanceof ApiError && e.status === 404) return { items: [] };
+      if (e instanceof ApiError && e.status === 404) return { items: [], inicios: [] };
       throw e;
     }
     return {
+      inicios: sr.eventos.filter((e) => e.tipo === 'intervencao' && e.inicio).map((e) => e.inicio!),
       items: sr.meses.map((x) => ({ nome_poco_anp: poco, periodo: x.mes + '-01', oleo_bbl_dia: x.oleo_bbl_dia ?? 0, agua_bbl_dia: x.agua_bbl_dia ?? 0, horas: x.horas_mes, esperado: x.esperado_bbl_dia })),
     };
   },
@@ -407,7 +410,7 @@ export function useCasosANP(operadora: string, nCandidatos = N_CASOS) {
   candidatos.forEach((c, i) => {
     const q = prods[i];
     if (!q?.data) return;
-    const caso = avaliar(c, q.data.items, base.data!.todas, ultimoMes);
+    const caso = avaliar(c, q.data.items, base.data!.todas, ultimoMes, q.data.inicios);
     if (caso) casos.push(caso);
   });
   return {

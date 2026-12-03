@@ -48,6 +48,10 @@ const SELOS = {
     tipo: 'ia', titulo: 'Ganho esperado', entrada: ENTRADA_MODELO,
     saida: 'ganho estimado pelo modelo para este poço, o mesmo do ranking.',
   },
+  iaResultado: {
+    tipo: 'ia', titulo: 'Resultado esperado da intervenção', entrada: ENTRADA_MODELO,
+    saida: 'ganho de produção, óleo a mais em 12 meses, chance de sucesso, prazo para se pagar e saldo em 12 meses da intervenção escolhida.',
+  },
 
   // Cálculo
   calcFila: {
@@ -93,8 +97,13 @@ const SELOS = {
   },
   calcSucesso: {
     tipo: 'calc', titulo: 'Como calculamos a taxa de sucesso',
-    texto: 'Tudo sai da produção mensal da ANP. Uma restauração conta como resolvida se a média de óleo nos 3 meses depois da sonda chega a pelo menos 90% da curva "se nada fosse feito": a curva de Arps que o backend ajusta só com os meses antes da sonda (/pocos/{nome}/serie?ref=), nos mesmos meses. Sem curva (histórico curto), vale a média dos meses com produção entre 4 e 12 meses antes. Ganho é a média depois menos a média dos 3 meses antes. Volta à sonda é outra restauração no mesmo poço em até 12 meses. Só entram serviços com pelo menos 2 meses de produção depois.',
-    formulas: ['resolveu = óleo depois ≥ 90% da curva de antes da sonda', 'ganho = óleo depois − óleo antes', 'taxa = resolvidas ÷ avaliadas'],
+    texto: 'Tudo sai da produção mensal da ANP. Uma restauração conta como resolvida se a média de óleo nos 3 meses depois da sonda chega a pelo menos 90% da curva "se nada fosse feito": a curva de Arps que o backend ajusta só com os meses antes da sonda (/pocos/{nome}/serie?ref=), nos mesmos meses. Quando já há 6 meses publicados, a média dos 6 também precisa chegar a 90%. Sem curva (histórico curto), vale a média dos meses com produção entre 4 e 12 meses antes. Ganho é a média depois menos a média dos 3 meses antes. Volta à sonda é outra restauração no mesmo poço em até 12 meses. Só entram serviços com pelo menos 2 meses de produção depois.',
+    formulas: ['resolveu = 3 meses ≥ 90% e 6 meses ≥ 90% da curva antes da sonda', 'ganho = óleo depois − óleo antes', 'taxa = resolvidas ÷ avaliadas'],
+  },
+  calcEvento: {
+    tipo: 'calc', titulo: 'Como avaliamos a intervenção',
+    texto: 'Comparamos o óleo médio 3 e 6 meses depois da sonda com a curva de Arps que o backend ajusta só com os meses antes dela (/pocos/{nome}/serie?ref=), a produção "se nada fosse feito". Resolveu quando chega a 90% da curva em 3 meses e, se já houver 6 meses publicados, também na média dos 6. Mês sem registro na ANP conta como zero, e a janela para na sonda seguinte. O delta é a diferença para a média dos 3 meses antes da sonda.',
+    formulas: ['resolveu = 3 meses ≥ 90% e 6 meses ≥ 90% da curva antes da sonda', 'delta = óleo depois − óleo antes', 'barris = delta × 30,4 dias × meses'],
   },
   calcCusto: {
     tipo: 'calc', titulo: 'Como calculamos o custo recuperado',

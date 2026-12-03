@@ -9,7 +9,7 @@ import { slugPoco } from '../../data/pocos';
 import { DCLogic, s_ } from '../../app/dc';
 import { mesCurto, nf, useOperadora } from '../../data/anp';
 import { origemANP } from '../../data/anpCache';
-import { totalComQueda, useRankingANP, vizinhosDe } from '../../data/anpRanking';
+import { areaEntre, totalComQueda, useRankingANP, vizinhosDe } from '../../data/anpRanking';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -355,8 +355,8 @@ class RankingPage extends DCLogic {
       : ('Produz ' + Math.abs(devOf[s.name]) + '% abaixo da própria curva de Arps, enquanto poços semelhantes variaram ' + fmtDev(med) + ' no mesmo período.');
     const sumB = reservoir ? 'Os vizinhos caíram junto: o problema provável está no reservatório.' : (counts.abaixo === 0 ? 'Só ele caiu: o problema provável está no próprio poço.' : 'Quase só ele caiu: o problema provável está no próprio poço.');
     const todoTxt = reservoir ? 'Os vizinhos também caíram. Avalie o reservatório antes de intervir no poço.' : ((s.stopped ? 'Parada confirmada' : 'Queda confirmada') + ' pela ANP. Investigue a causa na ficha do poço.');
-    const toPts = (str) => str.split(' ').map((p) => p.split(',').map(Number));
-    const gapArea = toPts(s.arps).map((p) => p.join(',')).concat(toPts(s.spark).reverse().map((p) => p.join(','))).join(' ');
+    // área entre real e curva só onde há curva (o ajuste pode começar no meio dos 12 meses)
+    const gapArea = areaEntre(s.spark, s.arps);
 
     return {
       selHyps: selHyps.slice(0, 1), signals, showNb,
@@ -855,7 +855,7 @@ RankingPage.prototype.template = function (v) {
                           {"Tendência"}
                         </span>
                         <span>
-                          {"Potencial"}<Selo id="calcFila" />
+                          {"Potencial"}<Selo id="iaFila" />
                           <br />
                         </span>
                         {" "}
@@ -976,7 +976,7 @@ RankingPage.prototype.template = function (v) {
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
                         {" "}
                         <span style={{ fontSize: "11px", color: "#686B6E" }}>
-                          {"Ganho potencial estimado"}<Selo id="calcGanho" />
+                          {"Ganho potencial estimado"}<Selo id="iaGanho" />
                         </span>
                         {" "}
                         <div style={{ display: "flex", alignItems: "baseline", gap: "5px" }}>

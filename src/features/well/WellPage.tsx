@@ -12,6 +12,7 @@ import { mesCurto, nf, somaMeses, useOperadora } from '../../data/anp';
 import { origemANP } from '../../data/anpCache';
 import { useRankingANP } from '../../data/anpRanking';
 import { montarFicha, useFichaANP } from '../../data/anpFicha';
+import { producaoSimulada } from './simulacao';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -54,11 +55,14 @@ class WellPage extends DCLogic {
     const nT = n + F;
     const DEC = 0.018;
     const s0 = (N - 1) + 0.5 + simDays / 30;
+    // simQ: óleo a mais (só o ganho), usado no caixa. simP: produção total no gráfico (atual + ganho, zero com a sonda no poço).
     const simQ = (t, mult) => t < s0 ? 0 : so.g * mult * Math.exp(-DEC * (t - s0));
+    const agoraOleo = DATA.oil[N - 1] || 0;
+    const simP = (t, mult) => producaoSimulada({ t, agora: agoraOleo, ganho: so.g, mult, inicioSonda: N - 1 + 0.5, fimSonda: s0, declinio: DEC });
     const X = (i) => 44 + 584 * (i - lo) / nT;
     const vals = [];
     for (let i = lo; i <= hi; i++) { if (DATA.arps[i] != null) vals.push(DATA.arps[i]); if (DATA.oil[i] != null) vals.push(DATA.oil[i]); if (DATA.b75[i] != null) vals.push(DATA.b75[i]); }
-    if (F) vals.push(so.g * 1.15);
+    if (F) vals.push(agoraOleo + so.g * 1.15);
     const top = Math.max(1, Math.ceil(Math.max(...vals) * 1.15));
     const Y = (v) => 190 - 166 * v / top;
     const f1 = (v) => (v == null ? '—' : v.toLocaleString('pt-BR', { maximumFractionDigits: 1 }));
@@ -75,9 +79,10 @@ class WellPage extends DCLogic {
       const r0 = X(N - 1 + 0.5), r1 = Math.max(X(s0), r0 + 3);
       simRig = 'M' + r0.toFixed(1) + ' 24H' + r1.toFixed(1) + 'V190H' + r0.toFixed(1) + 'Z';
       const ts = []; for (let t = s0; t <= N - 1 + F + 1e-6; t += 0.25) ts.push(t);
-      const ln = (m) => 'M' + xA.toFixed(1) + ' ' + Y(0).toFixed(1) + 'L' + X(s0).toFixed(1) + ' ' + Y(0).toFixed(1) + ts.map((t) => 'L' + X(t).toFixed(1) + ' ' + Y(simQ(t, m)).toFixed(1)).join('');
+      // da produção atual até a sonda, zero enquanto ela está no poço, depois a produção simulada
+      const ln = (m) => 'M' + xA.toFixed(1) + ' ' + Y(agoraOleo).toFixed(1) + 'L' + r0.toFixed(1) + ' ' + Y(agoraOleo).toFixed(1) + 'L' + r0.toFixed(1) + ' ' + Y(0).toFixed(1) + 'L' + X(s0).toFixed(1) + ' ' + Y(0).toFixed(1) + ts.map((t) => 'L' + X(t).toFixed(1) + ' ' + Y(simP(t, m)).toFixed(1)).join('');
       simLine = ln(1); simExp = ln(so.p);
-      simHigh = ts.map((t, k) => (k ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(simQ(t, 1.15)).toFixed(1)).join('') + ts.slice().reverse().map((t) => 'L' + X(t).toFixed(1) + ' ' + Y(simQ(t, 0.75)).toFixed(1)).join('') + 'Z';
+      simHigh = ts.map((t, k) => (k ? 'L' : 'M') + X(t).toFixed(1) + ' ' + Y(simP(t, 1.15)).toFixed(1)).join('') + ts.slice().reverse().map((t) => 'L' + X(t).toFixed(1) + ' ' + Y(simP(t, 0.75)).toFixed(1)).join('') + 'Z';
       simX0 = xA;
     }
     const pts = []; for (let i = lo; i <= hi; i++) if (DATA.oil[i] != null) pts.push([X(i), Y(DATA.oil[i])]);
@@ -968,9 +973,9 @@ WellPage.prototype.template = function (v) {
                       {" "}
                       <aside aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E5E7", borderRadius: "14px", background: "#F7F7F7", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
                         <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#686B6E" }}>
-                          {"Evento selecionado"}
+                          {"Evento selecionado"}<Selo id="calcEvento" />
                         </div>
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", alignContent: "flex-start", gap: "4px 8px", minHeight: "64px", boxSizing: "border-box", fontSize: "12px", color: "#202020", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", alignContent: "flex-start", gap: "4px 8px", flex: "0 0 auto", minHeight: "64px", boxSizing: "border-box", fontSize: "12px", color: "#202020", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
                             {" "}
                             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.ev.c, flex: "0 0 8px" }}></span>
                             {" "}
@@ -984,6 +989,11 @@ WellPage.prototype.template = function (v) {
                                 {v.ev.note}
                               </b>
                             </span>
+                            {(v.ev.det || []).map((l: string, i: number, ls: string[]) => (
+                              <span key={i} style={{ flexBasis: "100%", paddingLeft: "16px", fontSize: "11px", lineHeight: "1.45", fontVariantNumeric: "tabular-nums", color: i === ls.length - 1 ? v.ev.noteFg : "#686B6E", fontWeight: i === ls.length - 1 ? "600" : "400" }}>
+                                {l}
+                              </span>
+                            ))}
                             {" "}
                             <span style={{ flexBasis: "100%", paddingLeft: "16px", fontSize: "11px", color: "#686B6E" }}>
                               {"Fonte: "}{v.ev.src}
@@ -994,7 +1004,7 @@ WellPage.prototype.template = function (v) {
                         <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#686B6E", marginTop: "4px" }}>
                           {"Eventos do período"}
                         </div>
-                        <div role="list" style={{ display: "flex", flexDirection: "column", gap: "2px", flex: "1", minHeight: "0", overflowY: "auto" }}>
+                        <div role="list" style={{ display: "flex", flexDirection: "column", gap: "2px", flex: "0 0 auto" }}>
                           {(v.evList || []).map((e: any, $index: number) => (
                             <button key={$index} role="listitem" className="rv-ev" onClick={e.hov} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#202020", cursor: "pointer" }}>
                               <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: e.c, flex: "0 0 8px", transform: "translateY(-1px)" }}></span>
@@ -1013,7 +1023,7 @@ WellPage.prototype.template = function (v) {
                         {v.simOn ? (
                           <>
                             {" "}
-                            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "11.5px", color: "#686B6E", paddingTop: "12px", borderTop: "1px solid #EDEFF1" }}>
+                            <div aria-hidden="true" style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "11.5px", color: "#686B6E", flex: "0 0 auto", marginTop: "auto", paddingTop: "12px", borderTop: "1px solid #EDEFF1" }}>
                               {" "}
                               <span style={{ fontWeight: "600", color: "#3A3D40" }}>
                                 {"Simulação:"}<Selo id="simCenario" />
@@ -1499,7 +1509,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                               <span style={{ fontWeight: "600" }}>
-                                {"Resultado Esperado"}<Selo id="calcResultado" />
+                                {"Resultado Esperado"}<Selo id="iaResultado" />
                               </span>
                               {v.simIsPreview ? (
                                 <>
@@ -1748,7 +1758,9 @@ function FichaReal({ nome, rk }) {
   const linha = rk.linhas.find((l) => l.name === nome);
   const pos = linha ? rk.linhas.indexOf(linha) + 1 : null;
   const serie = f.serie.data;
-  const real = useMemo(() => (serie ? montarFicha(nome, serie, linha, pos) : null), [nome, serie, linha, pos]);
+  const chaveCurvas = JSON.stringify(f.curvasAntes);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  const real = useMemo(() => (serie ? montarFicha(nome, serie, linha, pos, f.curvasAntes) : null), [nome, serie, linha, pos, chaveCurvas]);
   // Guarda só poços que existem na ANP, para o atalho "Ficha do poço" não cair num nome inválido.
   useEffect(() => { if (real) try { localStorage.setItem(CHAVE_POCO, nome); } catch { /* sem armazenamento */ } }, [nome, real]);
   if (!real) {

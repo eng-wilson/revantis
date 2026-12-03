@@ -39,6 +39,20 @@ body{margin:0;font-family:${FONT};-webkit-font-smoothing:antialiased;background:
 @keyframes obSpin{to{transform:rotate(360deg)}}
 @keyframes obMsg{0%{opacity:0;transform:translateY(4px)}12%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.ob-fade{animation:none}.ob-msg{animation:none!important}}
+@media (max-width:1023.98px){
+.ob-colunas{grid-template-columns:minmax(0,1fr)!important}
+.ob-niveis{grid-template-columns:minmax(0,1fr)!important}
+.ob-abrindo-grade{grid-template-columns:minmax(0,420px)!important;justify-items:center;gap:28px!important}
+}
+@media (max-width:767.98px){
+.ob-topo{padding:12px 16px!important}
+.ob-topo-slogan{display:none!important}
+.ob-main{padding:16px 16px 24px!important}
+.ob-main h1{font-size:24px!important}
+.ob-abrindo{padding:24px 16px!important}
+.ob-abrindo-halo{width:220px!important;height:220px!important}
+.ob-abrindo-arte{width:220px!important}
+}
 `;
 // Função para exibir a marca da empresa
 export function Marca({ size = 24 }: { size?: number }) {

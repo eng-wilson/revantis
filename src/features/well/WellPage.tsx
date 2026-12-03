@@ -362,7 +362,7 @@ class WellPage extends DCLogic {
       const oil = daBM('oil', { modelo: MODELO_DA_LEITURA.oil });
       const POR = {
         pcp: [func,
-          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [474, 364], dest: 'equipamento', modelo: SUP, bad: false,
+          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [474, 344], dest: 'equipamento', modelo: SUP, bad: false,
             v: { hoje: ['180 rpm', 'set/26 · antes de fechar', '180 rpm'], durante: ['0 rpm', 'cabeçote desligado', '0 rpm'], depois: ['180 rpm', 'mesma rotação de antes', '180 rpm'] } },
           { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [472, 427], dest: 'equipamento', modelo: SUP, bad: true,
             v: { hoje: ['1.150 N·m · +30%', 'atrito alto ou bomba gasta', '1.150 N·m'], durante: ['0 N·m', 'hastes paradas', '0 N·m'], depois: ['820 N·m', 'dentro do normal', '820 N·m'] } },

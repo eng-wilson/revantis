@@ -23,6 +23,10 @@ export const TELAS: Tela[] = [
   { id: 'ficha-depois', rota: '/pocos/7-CAM-1432-RN', acao: clicarTexto('Depois') },
   // formulário da intervenção personalizada aberto
   { id: 'ficha-personalizada', rota: '/pocos/7-CAM-1432-RN', acao: clicarTexto('Registrar seu plano de intervenção') },
+  // os outros métodos de elevação: cena, leituras e painel do componente mudam por método
+  { id: 'ficha-bcp', rota: '/pocos/3-CAM-2-RN' },
+  { id: 'ficha-bcs', rota: '/pocos/3-AP-4-RN' },
+  { id: 'ficha-surgente', rota: '/pocos/3-MAG-7-RN' },
   // o nome de poço mais longo da cópia da ANP
   { id: 'ficha-nome-longo', rota: '/pocos/7-CAM-1532DA-RN' },
   { id: 'acompanhamento', rota: '/acompanhamento' },

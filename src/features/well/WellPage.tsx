@@ -1135,7 +1135,11 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
-                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
+                              {v.pMetodoK === 'pcp' && escolherModelo(['bcp-corte', 'bcp-externo']) ? (
+                                <Modelo3D candidatos={v.scn.ph === 'hoje' ? ['bcp-corte', 'bcp-externo'] : ['bcp-rotor', 'bcp-corte']} alt={v.scn.aria + " Ilustração: " + v.pMetodo} style={{ width: "100%", height: "100%" }} />
+                              ) : (
+                                <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
+                              )}
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>

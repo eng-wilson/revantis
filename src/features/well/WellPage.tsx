@@ -947,11 +947,11 @@ WellPage.prototype.template = function (v) {
                         {" "}
                       </div>
                       {" "}
-                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 300px", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E3E8", borderRadius: "14px", background: "#FBFBFC", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
+                      <aside aria-label="Eventos e legenda" style={{ flex: "0 0 clamp(300px, 22vw, 380px)", minHeight: "0", boxSizing: "border-box", border: "1px solid #E3E3E8", borderRadius: "14px", background: "#FBFBFC", padding: "16px", display: "flex", flexDirection: "column", gap: "12px", overflowY: "auto" }}>
                         <div style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.4px", textTransform: "uppercase", color: "#6E6E73" }}>
                           {"Evento selecionado"}
                         </div>
-                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", gap: "4px 8px", fontSize: "12px", color: "#1D1D1F", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
+                          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "baseline", alignContent: "flex-start", gap: "4px 8px", minHeight: "64px", boxSizing: "border-box", fontSize: "12px", color: "#1D1D1F", padding: "10px 12px", borderRadius: "10px", background: "#F7F7F7", border: "1px solid #EDEFF1" }}>
                             {" "}
                             <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: v.ev.c, flex: "0 0 8px" }}></span>
                             {" "}
@@ -966,7 +966,7 @@ WellPage.prototype.template = function (v) {
                               </b>
                             </span>
                             {" "}
-                            <span style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap" }}>
+                            <span style={{ flexBasis: "100%", paddingLeft: "16px", fontSize: "11px", color: "#6E6E73" }}>
                               {"Fonte: "}{v.ev.src}
                             </span>
                             {" "}
@@ -977,7 +977,7 @@ WellPage.prototype.template = function (v) {
                         </div>
                         <div role="list" style={{ display: "flex", flexDirection: "column", gap: "2px", flex: "1", minHeight: "0", overflowY: "auto" }}>
                           {(v.evList || []).map((e: any, $index: number) => (
-                            <button key={$index} role="listitem" onMouseEnter={e.hov} onFocus={e.hov} onClick={e.hov} onMouseLeave={v.unhover} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#1D1D1F", cursor: "pointer" }}>
+                            <button key={$index} role="listitem" className="rv-ev" onClick={e.hov} style={{ display: "flex", alignItems: "baseline", gap: "8px", textAlign: "left", border: "0", borderRadius: "8px", padding: "6px 8px", background: e.bg, fontFamily: "inherit", fontSize: "12px", color: "#1D1D1F", cursor: "pointer" }}>
                               <span aria-hidden="true" style={{ width: "8px", height: "8px", borderRadius: "50%", background: e.c, flex: "0 0 8px", transform: "translateY(-1px)" }}></span>
                               <span style={{ color: "#6E6E73", fontVariantNumeric: "tabular-nums", flex: "0 0 64px" }}>
                                 {e.d}

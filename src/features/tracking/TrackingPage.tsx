@@ -5,6 +5,7 @@ import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import { Selo } from '../../app/Selo';
 import { DCLogic, s_ } from '../../app/dc';
+import { pocoPorSlug } from '../../data/pocos';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:8px;height:30px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -191,7 +192,7 @@ class TrackingPage extends DCLogic {
     // linhas da lista / tabela
     const list = rows.map((w) => {
       const sg = STG[w.st], cur = w.id === selW.id;
-      return { id: w.id, campo: w.campo, iv: w.iv, when: w.when, prazo: w.prazo, pend: w.pend,
+      return { att: !!w.att, id: w.id, campo: w.campo, iv: w.iv, when: w.when, prazo: w.prazo, pend: w.pend,
         miniUrl: MINI[w.mini][0], gainTxt: fmt(w.gain), stBg: sg.bg, stFg: sg.fg, stShort: sg.label,
         next: w.next,
         nextC: w.att ? '#C9202D' : '#3A3D40', nextW: w.att ? 600 : 400, nextDot: w.att ? '#C9202D' : '#C7C9CB',
@@ -316,6 +317,12 @@ class TrackingPage extends DCLogic {
       result: ['Validar recuperação produtiva', 'Confirme se o ganho observado é estável o suficiente para encerrar a validação.', 'Validar', '#202020', 'Parecer técnico', 'Recuperação produtiva validada']};
     const sh = st.sheet ? SHEETS[st.sheet] : SHEETS.eval;
 
+    const stepper = TL.map((label, i) => {
+      const done = i < ci, now = i === ci;
+      return { label, now, mark: done ? '✓' : '', bg: done ? '#217A43' : '#FFFFFF', bd: done ? '0' : now ? '6px solid #202020' : '1.5px solid #9A9DA0',
+        fw: now ? 700 : 400, fg: done || now ? '#202020' : '#5E6164', lineC: i <= ci ? '#217A43' : '#DCDEE0' };
+    });
+    const fichaTo = pocoPorSlug('POCO-' + w.id) ? '/pocos/POCO-' + w.id : null;
     const menuOpen = !!st.menu;
     const b36 = all.find((x) => x.id === 'B-036');
     return {
@@ -329,7 +336,8 @@ class TrackingPage extends DCLogic {
       countTxt: rows.length + (rows.length === 1 ? ' poço' : ' poços') + (st.scope === 'mine' ? ' seus' : ' na carteira'),
       countShort: rows.length + (rows.length === 1 ? ' poço' : ' poços'),
       viewList: st.view === 'list', viewTable: st.view === 'table', viewCrono: st.view === 'crono',
-      list, listEmpty: rows.length === 0,
+      list, listEmpty: rows.length === 0, listAtt: list.filter((x) => x.att), listRest: list.filter((x) => !x.att),
+      stepper, curTxt: curLines.join(' '), prazo: w.prazo.toLowerCase(), fichaTo,
       s, wtabs, tl,
       tabGeral: tab === 'geral', tabEng: tab === 'eng', tabExec: tab === 'exec', tabRes: tab === 'res',
       goCrono: () => set({ view: 'crono' }),
@@ -364,9 +372,9 @@ TrackingPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
+      <div style={{ height: "100vh", minHeight: "600px", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ width: "100%", minHeight: "100vh", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px" }}>
+        <div style={{ width: "100%", height: "100%", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "30px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "18px" }}>
             {" "}
@@ -378,7 +386,7 @@ TrackingPage.prototype.template = function (v) {
             {" "}
           </div>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "stretch" }}>
+          <div style={{ flex: "1", minHeight: "0", display: "flex", alignItems: "stretch" }}>
             {" "}
             <nav aria-label="Navegação" style={{ flex: "0 0 220px", background: "#F7F7F7", borderRight: "1px solid #EDEFF1", padding: "14px 10px 12px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "2px" }}>
               {" "}
@@ -453,7 +461,7 @@ TrackingPage.prototype.template = function (v) {
               {" "}
             </nav>
             {" "}
-            <main style={{ flex: "999 1 560px", minWidth: "0", position: "relative", background: "#FFFFFF", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
+            <main style={{ flex: "999 1 560px", minWidth: "0", minHeight: "0", position: "relative", background: "#FFFFFF", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
               {" "}
               {v.menuOpen ? (
                 <>
@@ -461,1274 +469,171 @@ TrackingPage.prototype.template = function (v) {
                 </>
               ) : null}
               {" "}
-              <header style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "16px", flexWrap: "wrap" }}>
-                {" "}
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
-                  {" "}
-                  <h1 style={{ margin: "0", lineHeight: "1.1" }}>
-                    {"Acompanhamento"}
-                  </h1>
-                  {" "}
-                </div>
-                {" "}
-                <div className="seg" role="group" aria-label="Escopo" style={{ display: "none" }}>
-                  {" "}
-                  {(v.scopes || []).map((sc: any, $index: number) => (
-                    <Fragment key={$index}>
-                      <button type="button" className="segb" aria-pressed={sc.on} onClick={sc.pick} style={{ background: sc.bg, color: "#202020", fontWeight: sc.fw, boxShadow: sc.sh, display: "none" }}>
-                        {sc.label}
-                      </button>
-                    </Fragment>
-                  ))}
-                  {" "}
-                </div>
-                {" "}
+              <header style={{ display: "flex", alignItems: "center", gap: "10px", flex: "0 0 auto" }}>
+                <h1 style={{ margin: "0", lineHeight: "1.1" }}>
+                  {"Acompanhamento"}
+                </h1>
+                <Selo id="simCarteira" />
               </header>
-              {" "}
-              <div role="group" aria-label="Indicadores da carteira (funcionam como filtro)" style={{ display: "grid", gridTemplateColumns: "repeat(6,minmax(0,1fr))", gap: "8px" }}>
-                {" "}
-                {(v.inds || []).map((d: any, $index: number) => (
-                  <Fragment key={$index}>
-                    {" "}
-                    <button type="button" aria-pressed={d.on} onClick={d.pick} title="Filtrar a carteira. Os filtros podem se sobrepor." style={{ display: "flex", flexDirection: "column", alignItems: "flex-start", gap: "2px", padding: "9px 12px 10px", borderRadius: "10px", border: `1px solid ${s_(d.bd)}`, background: d.bg, cursor: "pointer", textAlign: "left", fontFamily: "inherit", transition: "background .15s,border-color .15s" }}>
-                      {" "}
-                      <span style={{ fontSize: "22px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.1", color: d.numC, fontVariantNumeric: "tabular-nums" }}>
-                        {d.n}
-                      </span>
-                      {" "}
-                      <span style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#3A3D40", whiteSpace: "nowrap" }}>
-                        <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: d.dot }}></span>
-                        {d.label}
-                      </span>
-                      {" "}
-                    </button>
-                    {" "}
-                  </Fragment>
-                ))}
-                {" "}
-              </div>
-              {" "}
-              <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
-                {" "}
-                {(v.filters || []).map((f: any, $index: number) => (
-                  <Fragment key={$index}>
-                    {" "}
-                    <div style={{ position: "relative" }}>
-                      {" "}
-                      <button type="button" onClick={f.toggle} aria-haspopup="menu" aria-expanded={f.exp} className="fpill" style={{ border: `1px solid ${s_(f.bd)}`, background: f.bg, color: "#202020" }}>
-                        <span style={{ color: "#74787C" }}>
-                          {f.label}
+              <div style={{ flex: "1", minHeight: "0", display: "flex", gap: "16px" }}>
+                <section aria-label="Carteira de intervenções" style={{ flex: "0 0 300px", minHeight: "0", overflowY: "auto", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "12px 8px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "4px" }}>
+                  {[[ "Requer atenção", v.listAtt, "#C9202D" ], [ "Em andamento", v.listRest, "#5E6164" ]].map(([title, items, c]: any, g: number) => (
+                    <Fragment key={g}>
+                      <div style={{ display: "flex", alignItems: "center", gap: "6px", padding: g ? "12px 10px 4px" : "2px 10px 4px", fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: c }}>
+                        {title}
+                        <span style={{ color: "#5E6164", fontWeight: "500" }}>
+                          {items.length}
                         </span>
-                        <span style={{ fontWeight: f.fw }}>
-                          {f.val}
-                        </span>
-                        <svg width="9" height="9" viewBox="0 0 10 10" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true">
-                          <path d="M2 3.5l3 3 3-3"></path>
-                        </svg>
-                      </button>
-                      {" "}
-                      <div role="menu" className="menu" style={{ display: f.menuD }}>
-                        {" "}
-                        {(f.opts || []).map((o: any, $index: number) => (
-                          <Fragment key={$index}>
-                            <button type="button" role="menuitemradio" aria-checked={o.chk} onClick={o.pick} className="mi">
-                              <span style={{ width: "12px", color: "#C9202D", fontWeight: "700" }}>
-                                {o.mark}
-                              </span>
-                              {o.label}
-                            </button>
-                          </Fragment>
-                        ))}
-                        {" "}
                       </div>
-                      {" "}
-                    </div>
-                    {" "}
-                  </Fragment>
-                ))}
-                {" "}
-                {v.anyFilter ? (
-                  <>
-                    <button type="button" onClick={v.clearFilters} style={{ border: "0", background: "transparent", fontSize: "12px", color: "#C9202D", fontWeight: "600", cursor: "pointer", padding: "0 6px" }}>
-                      {"Limpar filtros"}
-                    </button>
-                  </>
-                ) : null}
-                {" "}
-                <div style={{ flex: "1 1 20px" }}></div>
-                {" "}
-                <div className="seg" role="group" aria-label="Visualização">
-                  {" "}
-                  {(v.views || []).map((v: any, $index: number) => (
-                    <Fragment key={$index}>
-                      <button type="button" className="segb" aria-pressed={v.on} onClick={v.pick} style={{ background: v.bg, color: "#202020", fontWeight: v.fw, boxShadow: v.sh }}>
-                        {v.label}
-                      </button>
+                      {items.map((w: any) => (
+                        <button key={w.id} type="button" className="wi" aria-pressed={w.cur} onClick={w.pick} style={{ background: w.bg, boxShadow: w.sh, flexDirection: "column", gap: "2px" }}>
+                          <span style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px", width: "100%" }}>
+                            <span style={{ display: "flex", alignItems: "center", gap: "7px", fontWeight: "600", fontSize: "13px" }}>
+                              <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: w.dot, flex: "0 0 7px" }}></span>
+                              {"POÇO-" + w.id}
+                            </span>
+                            <span style={{ fontSize: "12px", fontWeight: "600", color: "#217A43", whiteSpace: "nowrap" }}>
+                              {w.gainTxt}{" bbl/d"}
+                            </span>
+                          </span>
+                          <span style={{ fontSize: "12px", color: "#5E6164", paddingLeft: "14px", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "100%" }}>
+                            {w.next}
+                          </span>
+                        </button>
+                      ))}
                     </Fragment>
                   ))}
-                  {" "}
-                </div>
-                {" "}
-              </div>
-              {" "}
-              {v.viewList ? (
-                <>
-                  {" "}
-                  <div style={{ display: "flex", border: "1px solid #E3E5E7", borderRadius: "10px", overflow: "hidden", minHeight: "620px", background: "#FFFFFF" }}>
-                    {" "}
-                    <aside aria-label="Carteira de intervenções" style={{ flex: "0 0 256px", borderRight: "1px solid #EDEFF1", background: "#FBFBFB", display: "flex", flexDirection: "column", minWidth: "0" }}>
-                      {" "}
-                      <div style={{ padding: "14px 14px 4px", fontSize: "13px", fontWeight: "600" }}>
-                        {"Carteira de intervenções"}<Selo id="simCarteira" />
+                </section>
+                <section aria-label="Intervenção do poço selecionado" className="fade" key={v.s.id} style={{ flex: "1", minWidth: "0", minHeight: "0", overflowY: "auto", border: "1px solid #E3E5E7", borderRadius: "14px", padding: "22px 26px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "22px" }}>
+                  <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "20px", flexWrap: "wrap" }}>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0" }}>
+                      <div style={{ fontSize: "12px", color: "#5E6164" }}>
+                        {v.s.campo}{" · "}{v.s.met}
                       </div>
-                      {" "}
-                      <div style={{ display: "flex", flexDirection: "column", gap: "1px", padding: "4px 6px 10px", overflowY: "auto", maxHeight: "680px" }}>
-                        {" "}
-                        {(v.list || []).map((w: any, $index: number) => (
-                          <Fragment key={$index}>
-                            {" "}
-                            <button type="button" className="wi" aria-current={w.cur} onClick={w.pick} title={w.stShort} style={{ background: w.bg, boxShadow: w.sh, flexDirection: "column", gap: "3px", padding: "10px 12px" }}>
-                              {" "}
-                              <span style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", width: "100%" }}>
-                                <span style={{ display: "flex", alignItems: "center", gap: "7px", minWidth: "0" }}>
-                                  <span aria-label={w.stShort} style={{ flex: "0 0 7px", width: "7px", height: "7px", borderRadius: "50%", background: w.dot }}></span>
-                                  <b style={{ fontWeight: "600", fontSize: "13px", whiteSpace: "nowrap" }}>
-                                    {"POÇO-"}{w.id}
-                                  </b>
-                                </span>
-                                <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#217A43", whiteSpace: "nowrap", fontVariantNumeric: "tabular-nums" }}>
-                                  {w.gainTxt}{" "}
-                                  <span style={{ fontSize: "11px", fontWeight: "500" }}>
-                                    {"bbl/d"}
-                                  </span>
-                                </span>
-                              </span>
-                              {" "}
-                              <span style={{ paddingLeft: "14px", fontSize: "12px", color: w.nextC, fontWeight: w.nextW, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis", maxWidth: "calc(100% - 14px)" }}>
-                                {w.next}
-                              </span>
-                              {" "}
-                            </button>
-                            {" "}
-                          </Fragment>
-                        ))}
-                        {" "}
-                        {v.listEmpty ? (
-                          <>
-                            {" "}
-                            <div style={{ padding: "24px 10px", textAlign: "center", fontSize: "12.5px", color: "#686B6E", display: "flex", flexDirection: "column", gap: "8px", alignItems: "center" }}>
-                              {"Nenhum poço com esses filtros."}
-                              <button type="button" onClick={v.clearFilters} style={{ border: "1px solid #DCDEE0", background: "#FFFFFF", borderRadius: "6px", height: "28px", padding: "0 10px", fontSize: "12px", cursor: "pointer" }}>
-                                {"Limpar filtros"}
-                              </button>
-                            </div>
-                            {" "}
-                          </>
-                        ) : null}
-                        {" "}
-                      </div>
-                      {" "}
-                    </aside>
-                    {" "}
-                    <section aria-label="Workspace técnico do poço" style={{ flex: "1 1 0", minWidth: "0", padding: "18px 22px 22px", display: "flex", flexDirection: "column", gap: "16px", width: "439px" }}>
-                      {" "}
-                      <header style={{ display: "flex", gap: "14px", alignItems: "center" }}>
-                        {" "}
-                        <span style={{ flex: "0 0 72px", width: "72px", height: "72px", borderRadius: "10px", background: "#EDEFF1", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden" }}>
-                          <img src={v.s.miniUrl} alt={v.s.miniAlt} style={{ width: "84px", height: "84px", objectFit: "contain" }} />
+                      <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
+                        <span style={{ fontSize: "22px", fontWeight: "700", letterSpacing: "-0.3px" }}>
+                          {"POÇO-" + v.s.id}
                         </span>
-                        {" "}
-                        <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                          {" "}
-                          <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                            {v.s.campo}{" · "}{v.s.met}
-                          </span>
-                          {" "}
-                          <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
-                            <h2 style={{ margin: "0", fontSize: "20px", fontWeight: "600", letterSpacing: "-0.3px" }}>
-                              {"POÇO-"}{v.s.id}
-                            </h2>
-                            <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px 0 7px", borderRadius: "999px", background: v.s.stBg, color: v.s.stFg, fontSize: "12px", fontWeight: "600", whiteSpace: "nowrap" }}>
-                              <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: "currentColor" }}></span>
-                              {v.s.stLabel}
-                            </span>
-                          </div>
-                          {" "}
-                          <span style={{ fontSize: "12.5px", color: "#3A3D40" }}>
-                            {v.s.ivPrefix}{": "}
-                            <b style={{ fontWeight: "600" }}>
-                              {v.s.ivLongLower}
-                            </b>
-                          </span>
-                          {" "}
-                        </div>
-                        {" "}
-                        <Link style={{ alignSelf: "flex-start", fontSize: "12px", fontWeight: "600", color: "#202020", whiteSpace: "nowrap", paddingTop: "4px" }} to="/pocos/POCO-B-036">
-                          {"Ficha do poço →"}
+                        <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "22px", padding: "0 9px", borderRadius: "999px", background: v.s.stBg, color: v.s.stFg, fontSize: "12px", fontWeight: "600" }}>
+                          {v.s.stLabel}
+                        </span>
+                      </div>
+                      <div style={{ fontSize: "13px", color: "#3A3D40" }}>
+                        {v.s.ivPrefix}{": "}
+                        <b style={{ fontWeight: "600", color: "#202020" }}>
+                          {v.s.ivLongLower}
+                        </b>
+                      </div>
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "4px" }}>
+                      <span style={{ display: "inline-flex", alignItems: "center", fontSize: "12px", color: "#5E6164" }}>
+                        {"Ganho esperado"}<Selo id="iaGanhoEsperado" />
+                      </span>
+                      <span style={{ fontSize: "26px", fontWeight: "600", color: "#217A43", letterSpacing: "-0.4px" }}>
+                        {v.s.gainTxt}
+                        <span style={{ fontSize: "13px", fontWeight: "400", marginLeft: "4px" }}>
+                          {"bbl/dia"}
+                        </span>
+                      </span>
+                    </div>
+                  </div>
+                  <div style={{ display: "flex", alignItems: "center", gap: "16px", padding: "14px 16px", borderRadius: "10px", background: "#F7F7F7", borderLeft: `3px solid ${s_(v.s.nextBar)}` }}>
+                    <div style={{ flex: "1", minWidth: "0", display: "flex", flexDirection: "column", gap: "4px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: "#5E6164" }}>
+                        {"Próximo passo"}
+                      </span>
+                      <span style={{ fontSize: "14px", lineHeight: "1.45", color: "#202020" }}>
+                        {v.s.nextLong}
+                      </span>
+                    </div>
+                    <div style={{ display: "flex", flexDirection: "column", alignItems: "stretch", gap: "6px", flex: "0 0 auto" }}>
+                      <button type="button" onClick={v.primary} style={{ height: "36px", padding: "0 16px", border: "0", borderRadius: "8px", background: "#202020", color: "#FFFFFF", fontSize: "13px", fontWeight: "600", cursor: "pointer", whiteSpace: "nowrap" }}>
+                        {v.primaryLabel}
+                      </button>
+                      {v.fichaTo ? (
+                        <Link to={v.fichaTo} style={{ fontSize: "12.5px", fontWeight: "600", textAlign: "center", color: "#202020" }}>
+                          {"Ver ficha do poço →"}
                         </Link>
-                        {" "}
-                      </header>
-                      {" "}
-                      <div className="seg" role="tablist" aria-label="Abas do workspace" style={{ alignSelf: "flex-start" }}>
-                        {" "}
-                        {(v.wtabs || []).map((t: any, $index: number) => (
-                          <Fragment key={$index}>
-                            <button type="button" role="tab" aria-selected={t.on} onClick={t.pick} className="segb" style={{ background: t.bg, color: "#202020", fontWeight: t.fw, boxShadow: t.sh, padding: "0 14px" }}>
-                              {t.label}
-                            </button>
-                          </Fragment>
-                        ))}
-                        {" "}
-                      </div>
-                      {" "}
-                      {v.tabGeral ? (
-                        <>
-                          {" "}
-                          <div className="fade" style={{ display: "flex", flexDirection: "column", gap: "18px" }}>
-                            {" "}
-                            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", borderTop: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
-                              {" "}
-                              <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Ganho produtivo esperado"}<Selo id="iaGanhoEsperado" />
-                                </span>
-                                <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", color: "#217A43", lineHeight: "1.15" }}>
-                                  {v.s.gainTxt}{" "}
-                                  <span style={{ fontSize: "13px", fontWeight: "500" }}>
-                                    {"bbl/d"}
-                                  </span>
-                                </span>
-                              </div>
-                              {" "}
-                              <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Condição registrada"}
-                                </span>
-                                <span style={{ fontSize: "14px", fontWeight: "600", lineHeight: "1.3" }}>
-                                  {v.s.cond}
-                                </span>
-                                <span style={{ fontSize: "11.5px", color: "#74787C", lineHeight: "1.35" }}>
-                                  {v.s.condSub}
-                                </span>
-                              </div>
-                              {" "}
-                            </div>
-                            {" "}
-                            <div style={{ display: "flex", gap: "12px", alignItems: "flex-start", padding: "12px 14px", borderRadius: "10px", background: "#F7F7F7" }}>
-                              {" "}
-                              <span aria-hidden="true" style={{ flex: "0 0 3px", alignSelf: "stretch", borderRadius: "2px", background: v.s.nextBar }}></span>
-                              {" "}
-                              <div style={{ flex: "1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                {" "}
-                                <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                                  {"Próxima atuação da engenharia"}
-                                </span>
-                                {" "}
-                                <span style={{ fontSize: "13px", lineHeight: "1.5", color: "#3A3D40" }}>
-                                  {v.s.nextLong}
-                                </span>
-                                {" "}
-                              </div>
-                              {" "}
-                            </div>
-                            {" "}
-                            <section aria-label="Progresso da intervenção" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                              {" "}
-                              <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Progresso da intervenção"}<Selo id="simProgresso" />
-                              </span>
-                              {" "}
-                              <div style={{ display: "flex", flexDirection: "column" }}>
-                                {" "}
-                                {(v.tl || []).map((t: any, $index: number) => (
-                                  <Fragment key={$index}>
-                                    {" "}
-                                    <div style={{ position: "relative", paddingLeft: "30px" }}>
-                                      {" "}
-                                      <span aria-hidden="true" style={{ position: "absolute", left: "8px", top: "26px", bottom: "-4px", width: "2px", borderRadius: "1px", background: t.line, display: t.lineD }}></span>
-                                      {" "}
-                                      <span aria-hidden="true" style={{ position: "absolute", left: "0", top: "8px", width: "18px", height: "18px", borderRadius: "50%", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", fontWeight: "700", color: "#FFFFFF", background: t.mBg, border: t.mBd }}>
-                                        {t.mark}
-                                      </span>
-                                      {" "}
-                                      <button type="button" onClick={t.toggle} aria-expanded={t.exp} style={{ width: "100%", display: "flex", alignItems: "center", gap: "8px", border: "0", background: "transparent", padding: "8px 0", textAlign: "left", cursor: "pointer", fontFamily: "inherit", color: "#202020" }}>
-                                        {" "}
-                                        <span style={{ flex: "1", fontSize: "13px", fontWeight: t.fw, color: t.fg }}>
-                                          {t.title}
-                                        </span>
-                                        {" "}
-                                        <span style={{ fontSize: "11.5px", color: "#74787C", fontVariantNumeric: "tabular-nums" }}>
-                                          {t.date}
-                                        </span>
-                                        {" "}
-                                        <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#74787C" strokeWidth="1.5" aria-hidden="true" style={{ transform: t.rot, transition: "transform .15s" }}>
-                                          <path d="M3.5 2l3 3-3 3"></path>
-                                        </svg>
-                                        {" "}
-                                      </button>
-                                      {" "}
-                                      {t.open ? (
-                                        <>
-                                          {" "}
-                                          <div className="fade" style={{ margin: "0 0 10px", padding: "10px 12px", borderRadius: "8px", background: t.boxBg, display: "flex", flexDirection: "column", gap: "5px" }}>
-                                            {" "}
-                                            {(t.lines || []).map((l: any, $index: number) => (
-                                              <Fragment key={$index}>
-                                                <span style={{ display: "flex", gap: "7px", fontSize: "12.5px", lineHeight: "1.45", color: "#3A3D40" }}>
-                                                  <span aria-hidden="true" style={{ flex: "0 0 4px", width: "4px", height: "4px", borderRadius: "50%", background: "#9A9DA0", marginTop: "7px" }}></span>
-                                                  {l.t}
-                                                </span>
-                                              </Fragment>
-                                            ))}
-                                            {" "}
-                                            <span style={{ fontSize: "11.5px", color: "#74787C", marginTop: "2px" }}>
-                                              {t.meta}
-                                            </span>
-                                            {" "}
-                                          </div>
-                                          {" "}
-                                        </>
-                                      ) : null}
-                                      {" "}
-                                    </div>
-                                    {" "}
-                                  </Fragment>
-                                ))}
-                                {" "}
-                              </div>
-                              {" "}
-                            </section>
-                            {" "}
-                          </div>
-                          {" "}
-                        </>
                       ) : null}
-                      {" "}
-                      {v.tabEng ? (
-                        <>
-                          {" "}
-                          <div className="fade" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                            {" "}
-                            <div style={{ display: "grid", gridTemplateColumns: "repeat(2,minmax(0,1fr))", borderTop: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
-                              {" "}
-                              <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Casos parecidos"}<Selo id="simCasos" />
-                                </span>
-                                <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15" }}>
-                                  {v.s.chance}{"% "}
-                                  <span style={{ fontSize: "12px", fontWeight: "500", color: "#686B6E" }}>
-                                    {"deram certo"}
-                                  </span>
-                                </span>
-                                <span aria-hidden="true" style={{ height: "4px", borderRadius: "2px", background: "#EDEFF1", position: "relative", overflow: "hidden", display: "block", margin: "2px 0" }}>
-                                  <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${s_(v.s.chance)}%`, background: "#217A43", display: "block" }}></span>
-                                </span>
-                                <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                  {v.s.casos}
-                                </span>
-                              </div>
-                              {" "}
-                              <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Custo típico (SOP)"}
-                                </span>
-                                <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15" }}>
-                                  {v.s.custo}
-                                </span>
-                                <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                  {v.s.custoSub}
-                                </span>
-                              </div>
-                              {" "}
-                            </div>
-                            {" "}
-                            <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                              {" "}
-                              <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Hipóteses da engenharia"}<Selo id="simHipoteses" />
-                              </span>
-                              {" "}
-                              {(v.s.hyps || []).map((h: any, $index: number) => (
-                                <Fragment key={$index}>
-                                  {" "}
-                                  <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "9px 0", borderBottom: "1px solid #EDEFF1" }}>
-                                    {" "}
-                                    <span style={{ flex: "1", fontSize: "13px", lineHeight: "1.4" }}>
-                                      {h.t}
-                                    </span>
-                                    {" "}
-                                    <span style={{ fontSize: "11.5px", fontWeight: "600", borderRadius: "999px", padding: "2px 8px", background: h.bg, color: h.fg, whiteSpace: "nowrap" }}>
-                                      {h.st}
-                                    </span>
-                                    {" "}
-                                  </div>
-                                  {" "}
-                                </Fragment>
-                              ))}
-                              {" "}
-                            </section>
-                            {" "}
-                            {v.s.hasRisk ? (
-                              <>
-                                {" "}
-                                <section aria-label="Riscos" style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "12px 14px", borderRadius: "10px", background: "#FBF4EA" }}>
-                                  {" "}
-                                  <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A15C08" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 16px", marginTop: "1px" }}>
-                                    <path d="M8 2l6.5 11.5h-13z"></path>
-                                    <path d="M8 6.5v3.2M8 11.6v.1"></path>
-                                  </svg>
-                                  {" "}
-                                  <div style={{ display: "flex", flexDirection: "column", gap: "5px" }}>
-                                    <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#A15C08" }}>
-                                      {"Riscos e o que ainda falta"}
-                                    </span>
-                                    {" "}
-                                    {(v.s.risk || []).map((r: any, $index: number) => (
-                                      <Fragment key={$index}>
-                                        <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#3A3D40" }}>
-                                          {r.t}
-                                        </span>
-                                      </Fragment>
-                                    ))}
-                                    {" "}
-                                  </div>
-                                  {" "}
-                                </section>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                          </div>
-                          {" "}
-                        </>
-                      ) : null}
-                      {" "}
-                      {v.tabExec ? (
-                        <>
-                          {" "}
-                          <div className="fade" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                            {" "}
-                            {v.s.hasExe ? (
-                              <>
-                                {" "}
-                                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", borderTop: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Tempo de intervenção"}
-                                    </span>
-                                    <span style={{ fontSize: "22px", fontWeight: "600", letterSpacing: "-0.3px", lineHeight: "1.15", color: v.s.dayC }}>
-                                      {"Dia "}{v.s.exDay}{" "}
-                                      <span style={{ fontSize: "13px", fontWeight: "500", color: "#686B6E" }}>
-                                        {"de "}{v.s.exTotal}
-                                      </span>
-                                    </span>
-                                    <span aria-hidden="true" style={{ height: "4px", borderRadius: "2px", background: "#EDEFF1", position: "relative", overflow: "hidden", display: "block", margin: "3px 0 1px" }}>
-                                      <span style={{ position: "absolute", left: "0", top: "0", bottom: "0", width: `${s_(v.s.exPct)}%`, background: v.s.dayBar, display: "block" }}></span>
-                                    </span>
-                                    <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                      {"Tempo decorrido frente ao prazo previsto"}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Sonda"}
-                                    </span>
-                                    <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                      {v.s.exSonda}
-                                    </span>
-                                    <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                      {v.s.exResp}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Custo previsto · realizado"}
-                                    </span>
-                                    <span style={{ fontSize: "15px", fontWeight: "600", fontVariantNumeric: "tabular-nums" }}>
-                                      {v.s.exPrev}
-                                    </span>
-                                    <span style={{ fontSize: "12.5px", fontWeight: "600", color: v.s.realC, fontVariantNumeric: "tabular-nums" }}>
-                                      {v.s.exReal}{" "}
-                                      <span style={{ fontWeight: "400", color: "#74787C" }}>
-                                        {v.s.exRealSub}
-                                      </span>
-                                    </span>
-                                  </div>
-                                  {" "}
-                                </div>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                            {v.s.noExe ? (
-                              <>
-                                {" "}
-                                <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                                  <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                    {"Programação proposta"}
-                                  </span>
-                                  <span style={{ fontSize: "12.5px", color: "#686B6E" }}>
-                                    {v.s.planNote}
-                                  </span>
-                                </div>
-                                {" "}
-                                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", borderTop: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Sonda"}
-                                    </span>
-                                    <span style={{ fontSize: "14px", fontWeight: "600" }}>
-                                      {v.s.plSonda}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Janela operacional"}
-                                    </span>
-                                    <span style={{ fontSize: "14px", fontWeight: "600" }}>
-                                      {v.s.plJanela}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Duração prevista"}
-                                    </span>
-                                    <span style={{ fontSize: "14px", fontWeight: "600" }}>
-                                      {v.s.plDias}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                </div>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                            <section aria-label="Etapas do serviço" style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                              {" "}
-                              <span style={{ fontSize: "15px", fontWeight: "600", marginBottom: "4px" }}>
-                                {v.s.stepsTitle}<Selo id="simEtapas" />
-                              </span>
-                              {" "}
-                              {(v.s.steps || []).map((p: any, $index: number) => (
-                                <Fragment key={$index}>
-                                  {" "}
-                                  <div style={{ display: "flex", alignItems: "center", gap: "10px", padding: "8px 0", borderBottom: "1px solid #EDEFF1" }}>
-                                    {" "}
-                                    <span aria-hidden="true" style={{ width: "18px", height: "18px", borderRadius: "50%", boxSizing: "border-box", flex: "0 0 18px", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "10px", fontWeight: "700", color: "#FFFFFF", background: p.bg, border: p.bd }}>
-                                      {p.mark}
-                                    </span>
-                                    {" "}
-                                    <span style={{ flex: "1", fontSize: "13px", fontWeight: p.fw, color: p.fg }}>
-                                      {p.label}
-                                    </span>
-                                    {" "}
-                                    <span style={{ fontSize: "11.5px", color: p.tagC, fontWeight: "600" }}>
-                                      {p.tag}
-                                    </span>
-                                    {" "}
-                                  </div>
-                                  {" "}
-                                </Fragment>
-                              ))}
-                              {" "}
-                            </section>
-                            {" "}
-                            {v.s.hasLog ? (
-                              <>
-                                {" "}
-                                <section aria-label="Ocorrências" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-                                  {" "}
-                                  <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                    {"Ocorrências de campo"}
-                                  </span>
-                                  {" "}
-                                  {(v.s.log || []).map((g: any, $index: number) => (
-                                    <Fragment key={$index}>
-                                      <div style={{ display: "flex", gap: "12px", fontSize: "12.5px", lineHeight: "1.45" }}>
-                                        <span style={{ flex: "0 0 84px", color: "#74787C", fontVariantNumeric: "tabular-nums" }}>
-                                          {g.when}
-                                        </span>
-                                        <span style={{ color: "#3A3D40" }}>
-                                          {g.t}
-                                        </span>
-                                      </div>
-                                    </Fragment>
-                                  ))}
-                                  {" "}
-                                </section>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                            <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-                              {" "}
-                              {v.s.hasExe ? (
-                                <>
-                                  <button type="button" onClick={v.openFieldNote} style={{ height: "32px", padding: "0 14px", border: "0", borderRadius: "6px", background: "#202020", color: "#FFFFFF", fontSize: "12.5px", fontWeight: "600", cursor: "pointer" }}>
-                                    {"Registrar atualização de campo"}
-                                  </button>
-                                </>
-                              ) : null}
-                              {" "}
-                              <button type="button" onClick={v.goCrono} style={{ height: "32px", padding: "0 14px", border: "1px solid #DCDEE0", borderRadius: "6px", background: "#FFFFFF", color: "#202020", fontSize: "12.5px", cursor: "pointer" }}>
-                                {"Ver no cronograma de sondas"}
-                              </button>
-                              {" "}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                        </>
-                      ) : null}
-                      {" "}
-                      {v.tabRes ? (
-                        <>
-                          {" "}
-                          <div className="fade" style={{ display: "flex", flexDirection: "column", gap: "16px" }}>
-                            {" "}
-                            <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
-                              <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Desempenho pós-intervenção"}<Selo id="simPos" />
-                              </span>
-                              <span style={{ display: v.s.resPillD, fontSize: "11.5px", fontWeight: "600", borderRadius: "999px", padding: "2px 8px", background: "#E9F4EC", color: "#217A43" }}>
-                                {"Em validação · dia "}{v.s.resDay}
-                              </span>
-                            </div>
-                            {" "}
-                            {v.s.hasRes ? (
-                              <>
-                                {" "}
-                                <div style={{ display: "grid", gridTemplateColumns: "repeat(3,minmax(0,1fr))", borderTop: "1px solid #EDEFF1", borderBottom: "1px solid #EDEFF1" }}>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Ganho previsto"}
-                                    </span>
-                                    <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15" }}>
-                                      {v.s.gainTxt}
-                                    </span>
-                                    <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                      {"bbl/dia"}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Ganho observado"}
-                                    </span>
-                                    <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15", color: "#217A43" }}>
-                                      {v.s.obsTxt}
-                                    </span>
-                                    <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                      {"bbl/dia"}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ padding: "12px 14px", borderLeft: "1px solid #EDEFF1", display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                      {"Atingimento"}
-                                    </span>
-                                    <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15" }}>
-                                      {v.s.pct}{"%"}
-                                    </span>
-                                    <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                      {"do ganho previsto"}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                </div>
-                                {" "}
-                                <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                                  {" "}
-                                  <div style={{ display: "flex", gap: "16px", fontSize: "11.5px", color: "#3A3D40" }}>
-                                    <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                                      <span style={{ width: "16px", height: "0", borderTop: "2px dashed #202020", display: "block" }}></span>
-                                      {"Produção esperada"}
-                                    </span>
-                                    <span style={{ display: "flex", alignItems: "center", gap: "6px" }}>
-                                      <span style={{ width: "16px", height: "2px", background: "#217A43", display: "block" }}></span>
-                                      {"Produção observada"}
-                                    </span>
-                                  </div>
-                                  {" "}
-                                  <div style={{ position: "relative", height: "150px", borderBottom: "1px solid #DCDEE0" }}>
-                                    {" "}
-                                    <svg viewBox="0 0 600 150" preserveAspectRatio="none" width="100%" height="150" aria-label="Produção esperada e observada" style={{ display: "block", overflow: "visible" }}>
-                                      {" "}
-                                      <line x1={v.s.x0} y1="0" x2={v.s.x0} y2="150" stroke="#C7C9CB" strokeDasharray="3 3" vectorEffect="non-scaling-stroke"></line>
-                                      {" "}
-                                      <polyline points={v.s.expPts} fill="none" stroke="#202020" strokeWidth="1.5" strokeDasharray="5 4" vectorEffect="non-scaling-stroke"></polyline>
-                                      {" "}
-                                      <polyline points={v.s.obsPts} fill="none" stroke="#217A43" strokeWidth="2" vectorEffect="non-scaling-stroke"></polyline>
-                                      {" "}
-                                    </svg>
-                                    {" "}
-                                  </div>
-                                  {" "}
-                                  <div style={{ position: "relative", height: "14px", fontSize: "11px", color: "#74787C" }}>
-                                    {" "}
-                                    {(v.s.ticks || []).map((k: any, $index: number) => (
-                                      <Fragment key={$index}>
-                                        <span style={{ position: "absolute", left: `${s_(k.left)}%`, transform: "translateX(-50%)", whiteSpace: "nowrap" }}>
-                                          {k.t}
-                                        </span>
-                                      </Fragment>
-                                    ))}
-                                    {" "}
-                                  </div>
-                                  {" "}
-                                </div>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                            {v.s.noRes ? (
-                              <>
-                                {" "}
-                                <div style={{ padding: "14px", borderRadius: "10px", background: "#F7F7F7", display: "flex", flexDirection: "column", gap: "4px" }}>
-                                  <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                                    {"Aguardando a partida do poço"}
-                                  </span>
-                                  <span style={{ fontSize: "12.5px", lineHeight: "1.5", color: "#3A3D40" }}>
-                                    {"A comparação entre produção esperada e observada aparece aqui quando o poço voltar a produzir."}
-                                  </span>
-                                </div>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                            <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
-                              {" "}
-                              <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                                {"Avaliações após a partida"}
-                              </span>
-                              {" "}
-                              <div style={{ display: "flex", gap: "6px", flexWrap: "wrap" }}>
-                                {" "}
-                                {(v.s.checks || []).map((c: any, $index: number) => (
-                                  <Fragment key={$index}>
-                                    <span style={{ display: "inline-flex", alignItems: "center", gap: "5px", height: "26px", padding: "0 10px", borderRadius: "6px", fontSize: "12px", background: c.bg, color: c.fg, fontWeight: c.fw }}>
-                                      {c.mark}{c.t}
-                                    </span>
-                                  </Fragment>
-                                ))}
-                                {" "}
-                              </div>
-                              {" "}
-                              <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                {"Períodos configuráveis por tipo de serviço. Os resultados alimentam a biblioteca de casos da Revantis."}
-                              </span>
-                              {" "}
-                            </section>
-                            {" "}
-                            {v.s.hasRes ? (
-                              <>
-                                {" "}
-                                <div style={{ display: "flex", gap: "12px", padding: "12px 14px", borderRadius: "10px", background: "#F7F7F7" }}>
-                                  <span aria-hidden="true" style={{ flex: "0 0 3px", alignSelf: "stretch", borderRadius: "2px", background: "#202020" }}></span>
-                                  <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                                    <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                                      {"Próximo passo"}
-                                    </span>
-                                    <span style={{ fontSize: "13px", lineHeight: "1.5", color: "#3A3D40" }}>
-                                      {v.s.nextLong}
-                                    </span>
-                                  </div>
-                                </div>
-                                {" "}
-                              </>
-                            ) : null}
-                            {" "}
-                          </div>
-                          {" "}
-                        </>
-                      ) : null}
-                      {" "}
-                    </section>
-                    {" "}
-                    <aside aria-label="Inspector" style={{ flex: "0 0 300px", borderLeft: "1px solid #EDEFF1", background: "#FBFBFB", padding: "16px 16px 18px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px", minWidth: "0" }}>
-                      {" "}
-                      <span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.2px" }}>
-                        {"O que precisa de atenção"}<Selo id="simPendencias" />
-                      </span>
-                      {" "}
-                      <section style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
-                        {" "}
-                        <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", marginBottom: "4px" }}>
-                          <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                            {"Pendências técnicas"}
-                          </span>
-                          <span style={{ fontSize: "11.5px", color: v.s.openC, fontWeight: "600" }}>
-                            {v.s.openTxt}
-                          </span>
-                        </div>
-                        {" "}
-                        {(v.s.pends || []).map((p: any, $index: number) => (
-                          <Fragment key={$index}>
-                            {" "}
-                            <button type="button" role="checkbox" aria-checked={p.chk} onClick={p.toggle} style={{ display: "flex", gap: "10px", alignItems: "flex-start", border: "0", background: "transparent", padding: "7px 0", textAlign: "left", cursor: "pointer", fontFamily: "inherit", color: "#202020" }}>
-                              {" "}
-                              <span aria-hidden="true" style={{ flex: "0 0 16px", width: "16px", height: "16px", marginTop: "1px", borderRadius: "4px", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", background: p.boxBg, border: p.boxBd }}>
-                                <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="#FFFFFF" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" style={{ display: p.tickD }}>
-                                  <path d="M2 5.2l2 2 4-4.4"></path>
-                                </svg>
-                              </span>
-                              {" "}
-                              <span style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-                                <span style={{ fontSize: "13px", color: p.fg }}>
-                                  {p.t}
-                                </span>
-                                <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                  {p.sub}
-                                </span>
-                              </span>
-                              {" "}
-                            </button>
-                            {" "}
-                          </Fragment>
-                        ))}
-                        {" "}
-                      </section>
-                      {" "}
-                      <section style={{ display: "flex", flexDirection: "column", gap: "2px", paddingTop: "12px", borderTop: "1px solid #EDEFF1" }}>
-                        {" "}
-                        <span style={{ fontSize: "13px", fontWeight: "600", marginBottom: "4px" }}>
-                          {"Dependências externas"}
-                        </span>
-                        {" "}
-                        {(v.s.deps || []).map((d: any, $index: number) => (
-                          <Fragment key={$index}>
-                            {" "}
-                            <div style={{ display: "flex", gap: "10px", alignItems: "flex-start", padding: "6px 0" }}>
-                              {" "}
-                              <span aria-hidden="true" style={{ flex: "0 0 8px", width: "8px", height: "8px", borderRadius: "50%", marginTop: "5px", background: d.c }}></span>
-                              {" "}
-                              <span style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
-                                <span style={{ fontSize: "13px" }}>
-                                  {d.t}
-                                </span>
-                                <span style={{ fontSize: "11.5px", color: "#74787C" }}>
-                                  {d.sub}{" · "}
-                                  <b style={{ fontWeight: "600", color: d.c }}>
-                                    {d.st}
-                                  </b>
-                                </span>
-                              </span>
-                              {" "}
-                            </div>
-                            {" "}
-                          </Fragment>
-                        ))}
-                        {" "}
-                      </section>
-                      {" "}
-                      <section style={{ display: "flex", flexDirection: "column", gap: "6px", paddingTop: "12px", borderTop: "1px solid #EDEFF1" }}>
-                        {" "}
-                        <span style={{ fontSize: "13px", fontWeight: "600" }}>
-                          {"Ações"}
-                        </span>
-                        {" "}
-                        <button type="button" onClick={v.primary} aria-disabled={v.primaryDis} style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: "6px", height: "36px", border: "0", borderRadius: "6px", background: v.primaryBg, color: v.primaryFg, fontSize: "13px", fontWeight: "600", cursor: v.primaryCur, marginTop: "2px" }}>
-                          {v.primaryLabel}
-                        </button>
-                        {" "}
-                        {v.primaryDis ? (
-                          <>
-                            <span style={{ fontSize: "11.5px", color: "#74787C", lineHeight: "1.4" }}>
-                              {v.primaryHint}
-                            </span>
-                          </>
-                        ) : null}
-                        {" "}
-                        <div style={{ display: "flex", flexDirection: "column", marginTop: "2px" }}>
-                          {" "}
-                          {v.showReject ? (
-                            <>
-                              <button type="button" className="act" onClick={v.openReject} style={{ color: "#B42318" }}>
-                                {"Rejeitar com motivo"}
-                              </button>
-                            </>
-                          ) : null}
-                          {" "}
-                          <button type="button" className="act" onClick={v.openInfo}>
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                              <path d="M2.5 4.5h11v7h-6l-3 2.5v-2.5h-2z"></path>
-                            </svg>
-                            {"Solicitar informações complementares"}
-                          </button>
-                          {" "}
-                          <Link className="act" to="/resultados">
-                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                              <path d="M3 3h4v10H3zM9 3h4v10H9z"></path>
-                            </svg>
-                            {"Consultar casos semelhantes"}
-                          </Link>
-                          {" "}
-                          {v.showSecondaryEval ? (
-                            <>
-                              <button type="button" className="act" onClick={v.openEval}>
-                                <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                                  <path d="M3 13l1-3.5L11 2.5l2.5 2.5-7 7z"></path>
-                                </svg>
-                                {"Registrar avaliação técnica"}
-                              </button>
-                            </>
-                          ) : null}
-                          {" "}
-                        </div>
-                        {" "}
-                        {v.hasToast ? (
-                          <>
-                            {" "}
-                            <div className="fade" style={{ display: "flex", gap: "8px", alignItems: "flex-start", padding: "9px 10px", borderRadius: "8px", background: "#E9F4EC", color: "#217A43", fontSize: "12.5px", lineHeight: "1.4" }}>
-                              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 14px", marginTop: "2px" }}>
-                                <circle cx="8" cy="8" r="6.5"></circle>
-                                <path d="M5.2 8.3l1.9 1.9 3.7-3.9"></path>
-                              </svg>
-                              {v.toast}
-                            </div>
-                            {" "}
-                          </>
-                        ) : null}
-                        {" "}
-                      </section>
-                      {" "}
-                    </aside>
-                    {" "}
+                    </div>
                   </div>
-                  {" "}
-                </>
-              ) : null}
-              {" "}
-              {v.viewTable ? (
-                <>
-                  {" "}
-                  <section aria-label="Carteira em tabela" className="fade" style={{ border: "1px solid #E3E5E7", borderRadius: "10px", overflow: "hidden", background: "#FFFFFF" }}>
-                    {" "}
-                    <div className="tr" style={{ height: "36px", background: "#F7F7F7", fontSize: "11.5px", fontWeight: "600", color: "#686B6E" }}>
-                      <span>
-                        {"Poço"}
-                      </span>
-                      <span>
-                        {"Campo"}
-                      </span>
-                      <span>
-                        {"Intervenção"}
-                      </span>
-                      <span>
-                        {"Etapa"}
-                      </span>
-                      <span>
-                        {"Pendência"}
-                      </span>
-                      <span>
-                        {"Prazo"}
-                      </span>
-                      <span style={{ textAlign: "right" }}>
-                        {"Potencial"}<Selo id="iaFila" />
+                  {v.hasToast ? (
+                    <div className="fade" role="status" style={{ padding: "9px 12px", borderRadius: "8px", background: "#E9F4EC", color: "#217A43", fontSize: "12.5px" }}>
+                      {v.toast}
+                    </div>
+                  ) : null}
+                  <div aria-label="Etapas da intervenção" style={{ display: "flex", flexDirection: "column", gap: "12px" }}>
+                    <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: "#5E6164" }}>
+                      {"Etapas"}
+                    </span>
+                    <ol style={{ listStyle: "none", margin: "0", padding: "0", display: "grid", gridTemplateColumns: "repeat(7, minmax(0,1fr))" }}>
+                      {(v.stepper || []).map((p: any, i: number) => (
+                        <li key={i} aria-current={p.now ? "step" : undefined} style={{ position: "relative", display: "flex", flexDirection: "column", alignItems: "center", gap: "6px", textAlign: "center" }}>
+                          {i > 0 ? <span aria-hidden="true" style={{ position: "absolute", top: "10px", right: "50%", width: "100%", height: "2px", background: p.lineC }}></span> : null}
+                          <span aria-hidden="true" style={{ position: "relative", width: "22px", height: "22px", boxSizing: "border-box", borderRadius: "50%", background: p.bg, border: p.bd, color: "#FFFFFF", fontSize: "11px", fontWeight: "700", display: "flex", alignItems: "center", justifyContent: "center" }}>
+                            {p.mark}
+                          </span>
+                          <span style={{ fontSize: "12px", fontWeight: p.fw, color: p.fg }}>
+                            {p.label}
+                          </span>
+                        </li>
+                      ))}
+                    </ol>
+                    <div style={{ fontSize: "12.5px", color: "#3A3D40", lineHeight: "1.5" }}>
+                      <b style={{ fontWeight: "600" }}>
+                        {"Agora: "}
+                      </b>
+                      {v.curTxt}
+                      <span style={{ color: "#5E6164" }}>
+                        {" · prazo: "}{v.prazo}
                       </span>
                     </div>
-                    {" "}
-                    {(v.list || []).map((w: any, $index: number) => (
-                      <Fragment key={$index}>
-                        {" "}
-                        <button type="button" className="tr trow" onClick={w.open}>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "6px", fontWeight: "600" }}>
-                            <span aria-hidden="true" style={{ width: "6px", height: "6px", borderRadius: "50%", background: w.attDot }}></span>
-                            {w.id}
-                          </span>
-                          {" "}
-                          <span style={{ color: "#686B6E" }}>
-                            {w.campo}
-                          </span>
-                          {" "}
-                          <span>
-                            {w.iv}
-                          </span>
-                          {" "}
-                          <span>
-                            <span style={{ fontSize: "11px", fontWeight: "600", borderRadius: "999px", padding: "2px 8px", background: w.stBg, color: w.stFg, whiteSpace: "nowrap" }}>
-                              {w.stShort}
-                            </span>
-                          </span>
-                          {" "}
-                          <span style={{ color: w.nextC, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>
-                            {w.pend}
-                          </span>
-                          {" "}
-                          <span style={{ color: w.prazoC, fontWeight: w.prazoW }}>
-                            {w.prazo}
-                          </span>
-                          {" "}
-                          <span style={{ textAlign: "right", fontWeight: "600", color: "#217A43", fontVariantNumeric: "tabular-nums" }}>
-                            {w.gainTxt}
-                          </span>
-                          {" "}
-                        </button>
-                        {" "}
-                      </Fragment>
-                    ))}
-                    {" "}
-                    <div style={{ padding: "10px 14px", fontSize: "11.5px", color: "#74787C", borderTop: "1px solid #EDEFF1" }}>
-                      {"Potencial em bbl/dia. Clique numa linha para abrir o workspace do poço."}
-                    </div>
-                    {" "}
-                  </section>
-                  {" "}
-                </>
-              ) : null}
-              {" "}
-              {v.viewCrono ? (
-                <>
-                  {" "}
-                  <div className="fade" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
-                    {" "}
-                    <div style={{ display: "flex", flexWrap: "wrap", gap: "12px" }}>
-                      {" "}
-                      <div style={{ flex: "1 1 320px", display: "flex", gap: "10px", alignItems: "flex-start", padding: "12px 14px", borderRadius: "10px", background: "#FBF4EA" }}>
-                        {" "}
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#A15C08" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 16px", marginTop: "1px" }}>
-                          <path d="M8 2l6.5 11.5h-13z"></path>
-                          <path d="M8 6.5v3.2M8 11.6v.1"></path>
-                        </svg>
-                        {" "}
-                        <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                          <span style={{ fontSize: "12.5px", fontWeight: "600", color: "#A15C08" }}>
-                            {"Pescaria longa na sonda 9002"}
-                          </span>
-                          <span style={{ fontSize: "12.5px", lineHeight: "1.45", color: "#3A3D40" }}>
-                            {"POÇO-C-061 está no 12º dia; 90% das trocas de bomba terminam em até 8. Custo acumulado US$ 89.064 contra US$ 45.490 de mediana."}
-                          </span>
-                        </div>
-                        {" "}
-                      </div>
-                      {" "}
-                      <div style={{ flex: "1 1 320px", display: "flex", gap: "10px", alignItems: "flex-start", padding: "12px 14px", borderRadius: "10px", background: "#F7F7F7" }}>
-                        {" "}
-                        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#202020" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flex: "0 0 16px", marginTop: "1px" }}>
-                          <rect x="2.5" y="3.5" width="11" height="10" rx="1.5"></rect>
-                          <path d="M2.5 6.5h11"></path>
-                        </svg>
-                        {" "}
-                        <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
-                          <span style={{ fontSize: "12.5px", fontWeight: "600" }}>
-                            {"Sonda 9004 livre até 4/12"}
-                          </span>
-                          <span style={{ fontSize: "12.5px", lineHeight: "1.45", color: "#3A3D40" }}>
-                            {"Janela suficiente para a limpeza do POÇO-A-101 (2 dias) antes do controle de areia do C-022."}
-                          </span>
-                        </div>
-                        {" "}
-                      </div>
-                      {" "}
-                    </div>
-                    {" "}
-                    <section aria-label="Calendário das sondas" style={{ border: "1px solid #E3E5E7", borderRadius: "10px", overflow: "hidden", background: "#FFFFFF" }}>
-                      {" "}
-                      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 16px", padding: "12px 14px", borderBottom: "1px solid #EDEFF1" }}>
-                        {" "}
-                        <span style={{ fontWeight: "600" }}>
-                          {"Próximas 2 semanas"}<Selo id="simSondas" />
-                        </span>
-                        {" "}
-                        <div aria-label="Legenda" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "11px", color: "#3A3D40" }}>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                            <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#202020", display: "block" }}></span>
-                            {"Em andamento"}
-                          </span>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                            <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#E4E6E8", display: "block" }}></span>
-                            {"Programada"}
-                          </span>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                            <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#FFFFFF", border: "1px dashed #74787C", boxSizing: "border-box", display: "block" }}></span>
-                            {"Aguardando aprovação"}
-                          </span>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                            <span style={{ width: "12px", height: "8px", borderRadius: "3px", background: "#F6E3C8", display: "block" }}></span>
-                            {"Acima do previsto"}
-                          </span>
-                          {" "}
-                          <span style={{ display: "flex", alignItems: "center", gap: "5px" }}>
-                            <span style={{ width: "2px", height: "10px", background: "#C9202D", display: "block" }}></span>
-                            {"Hoje"}
-                          </span>
-                          {" "}
-                        </div>
-                        {" "}
-                      </div>
-                      {" "}
-                      <div style={{ overflowX: "auto" }}>
-                        {" "}
-                        <div style={{ minWidth: "860px" }}>
-                          {" "}
-                          <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", borderBottom: "1px solid #EDEFF1", fontSize: "11px", color: "#74787C", lineHeight: "1.3" }}>
-                            {" "}
-                            <span style={{ padding: "8px 14px", fontWeight: "600", color: "#686B6E" }}>
-                              {"Sonda"}
-                            </span>
-                            {" "}
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"qui"}
-                              <br />
-                              {"26"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"sex"}
-                              <br />
-                              {"27"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center", background: "#FAFAFA" }}>
-                              {"sáb"}
-                              <br />
-                              {"28"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center", background: "#FAFAFA" }}>
-                              {"dom"}
-                              <br />
-                              {"29"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center", color: "#C9202D", fontWeight: "700" }}>
-                              {"hoje"}
-                              <br />
-                              {"30"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"ter"}
-                              <br />
-                              {"1/12"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"qua"}
-                              <br />
-                              {"2"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"qui"}
-                              <br />
-                              {"3"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"sex"}
-                              <br />
-                              {"4"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center", background: "#FAFAFA" }}>
-                              {"sáb"}
-                              <br />
-                              {"5"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center", background: "#FAFAFA" }}>
-                              {"dom"}
-                              <br />
-                              {"6"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"seg"}
-                              <br />
-                              {"7"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"ter"}
-                              <br />
-                              {"8"}
-                            </span>
-                            <span style={{ padding: "8px 0", textAlign: "center" }}>
-                              {"qua"}
-                              <br />
-                              {"9"}
-                            </span>
-                            {" "}
-                          </div>
-                          {" "}
-                          <div style={{ display: "grid", gridTemplateColumns: "132px repeat(14,minmax(0,1fr))", gridAutoRows: "48px", alignItems: "center", position: "relative" }}>
-                            {" "}
-                            <span aria-hidden="true" style={{ gridColumn: "4 / span 2", gridRow: "1 / span 4", alignSelf: "stretch", background: "#FAFAFA" }}></span>
-                            {" "}
-                            <span aria-hidden="true" style={{ gridColumn: "11 / span 2", gridRow: "1 / span 4", alignSelf: "stretch", background: "#FAFAFA" }}></span>
-                            {" "}
-                            <span aria-hidden="true" style={{ gridColumn: "6", gridRow: "1 / span 4", alignSelf: "stretch", background: "rgba(201,32,45,0.05)", borderLeft: "2px solid #C9202D" }}></span>
-                            {" "}
-                            <span style={{ gridColumn: "1", gridRow: "1", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
-                              <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#217A43" }}></span>
-                              {"Sonda 9001"}
-                            </span>
-                            {" "}
-                            <button type="button" onClick={v.goB118} className="bar" style={{ gridColumn: "2 / span 5", gridRow: "1", background: "#202020", color: "#FFFFFF", border: "0", fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
-                              {"POÇO-B-118 · troca da bomba · dia 2 de 4"}
-                            </button>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "8 / span 4", gridRow: "1", background: "#E4E6E8", color: "#202020" }}>
-                              {"POÇO-B-064 · troca da bomba"}
-                            </div>
-                            {" "}
-                            <span style={{ gridColumn: "1", gridRow: "2", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
-                              <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#A15C08" }}></span>
-                              {"Sonda 9002"}
-                            </span>
-                            {" "}
-                            <button type="button" onClick={v.goC061} className="bar" style={{ gridColumn: "2 / span 6", gridRow: "2", background: "#F6E3C8", color: "#A15C08", fontWeight: "600", border: "0", fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
-                              {"POÇO-C-061 · pescaria · dia 12"}
-                            </button>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "9 / span 7", gridRow: "2", background: "transparent", color: "#74787C", border: "1px dashed #DCDEE0" }}>
-                              {"Livre"}
-                            </div>
-                            {" "}
-                            <span style={{ gridColumn: "1", gridRow: "3", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
-                              <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#217A43" }}></span>
-                              {"Sonda 9003"}
-                            </span>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "2 / span 6", gridRow: "3", background: "#202020", color: "#FFFFFF" }}>
-                              {"POÇO-A-057 · vedação de água"}
-                            </div>
-                            {" "}
-                            <button type="button" onClick={v.goB036} className="bar" style={{ gridColumn: "9 / span 4", gridRow: "3", background: v.b36Bg, color: "#202020", border: v.b36Bd, fontFamily: "inherit", textAlign: "left", cursor: "pointer" }}>
-                              {"POÇO-B-036 · troca da bomba · "}{v.b36Txt}
-                            </button>
-                            {" "}
-                            <span style={{ gridColumn: "1", gridRow: "4", padding: "0 14px", display: "flex", alignItems: "center", gap: "7px", fontWeight: "600" }}>
-                              <span aria-hidden="true" style={{ width: "7px", height: "7px", borderRadius: "50%", background: "#C7C9CB" }}></span>
-                              {"Sonda 9004"}
-                            </span>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "2 / span 5", gridRow: "4", background: "transparent", color: "#74787C", border: "1px dashed #DCDEE0" }}>
-                              {"Livre"}
-                            </div>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "7 / span 5", gridRow: "4", background: "#E4E6E8", color: "#202020" }}>
-                              {"POÇO-C-022 · controle de areia"}
-                            </div>
-                            {" "}
-                            <div className="bar" style={{ gridColumn: "13 / span 2", gridRow: "4", background: "#E4E6E8", color: "#202020" }}>
-                              {"POÇO-A-101 · limpeza"}
-                            </div>
-                            {" "}
-                          </div>
-                          {" "}
-                        </div>
-                        {" "}
-                      </div>
-                      {" "}
-                    </section>
-                    {" "}
                   </div>
-                  {" "}
-                </>
-              ) : null}
+                  <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "22px" }}>
+                    <div aria-label="Pendências técnicas" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: "#5E6164" }}>
+                        {"Pendências · "}{v.s.openTxt}
+                      </span>
+                      {(v.s.pends || []).map((p: any, i: number) => (
+                        <button key={i} type="button" role="checkbox" aria-checked={p.chk} onClick={p.toggle} style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "8px 6px", border: "0", borderRadius: "8px", background: "transparent", textAlign: "left", cursor: "pointer", fontFamily: "inherit" }}>
+                          <span aria-hidden="true" style={{ flex: "0 0 18px", width: "18px", height: "18px", boxSizing: "border-box", borderRadius: "5px", background: p.boxBg, border: p.boxBd, color: "#FFFFFF", fontSize: "12px", display: "flex", alignItems: "center", justifyContent: "center", marginTop: "1px" }}>
+                            {p.chk === "true" ? "✓" : ""}
+                          </span>
+                          <span style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
+                            <span style={{ fontSize: "13px", color: p.fg }}>
+                              {p.t}
+                            </span>
+                            <span style={{ fontSize: "12px", color: "#5E6164" }}>
+                              {p.sub}
+                            </span>
+                          </span>
+                        </button>
+                      ))}
+                    </div>
+                    <div aria-label="Dependências externas" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
+                      <span style={{ fontSize: "11px", fontWeight: "600", letterSpacing: "0.5px", textTransform: "uppercase", color: "#5E6164" }}>
+                        {"Depende de"}
+                      </span>
+                      {(v.s.deps || []).map((d: any, i: number) => (
+                        <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "10px", padding: "8px 6px" }}>
+                          <span aria-hidden="true" style={{ flex: "0 0 8px", width: "8px", height: "8px", borderRadius: "50%", background: d.c, marginTop: "5px" }}></span>
+                          <span style={{ display: "flex", flexDirection: "column", gap: "1px" }}>
+                            <span style={{ fontSize: "13px" }}>
+                              {d.t}
+                            </span>
+                            <span style={{ fontSize: "12px", color: "#5E6164" }}>
+                              {d.sub}{" · "}
+                              <b style={{ fontWeight: "600", color: d.c }}>
+                                {d.st}
+                              </b>
+                            </span>
+                          </span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </section>
+              </div>
               {" "}
               {v.sheetOpen ? (
                 <>

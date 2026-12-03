@@ -357,7 +357,7 @@ class WellPage extends DCLogic {
     if (!isBM) {
       const daBM = (k, extra) => ({ ...SN.find((s) => s.k === k), ...extra });
       const SUP = { pcp: { nome: 'Cabeçote de acionamento do BCP', candidatos: ['bcp-acionamento-detalhe', 'bcp-acionamento'] }, surg: { nome: 'Linha e válvulas de superfície', candidatos: ['tubulacoes-valvulas-valvula-detalhe', 'tubulacoes-valvulas-externo'] } }[pw.metodo] || null;
-      const PCAB = { pcp: [472, 512], bcs: [473, 454], surg: [470, 470] }[pw.metodo] || [473, 454];
+      const PCAB = { pcp: [472, 512], bcs: [471, 516], surg: [472, 498] }[pw.metodo] || [473, 454];
       const func = daBM('func', { px: PCAB, dest: 'equipamento', modelo: SUP });
       const oil = daBM('oil', { modelo: MODELO_DA_LEITURA.oil });
       const POR = {
@@ -370,15 +370,15 @@ class WellPage extends DCLogic {
             v: { hoje: ['24,6 A · oscila ±18%', 'esforço irregular', '24,6 A'], durante: ['0 A', 'desligado', '0 A'], depois: ['19,8 A · ±4%', 'estável', '19,8 A'] } },
           oil, daBM('fluid', { modelo: { nome: 'Poço em corte com BCP', candidatos: ['bcp-corte-detalhe', 'bcp-corte'] } })],
         bcs: [func,
-          { k: 'hz', short: 'Frequência', label: 'Frequência do variador', src: 'SCADA', px: [591, 470], dest: 'equipamento', modelo: null, bad: false,
+          { k: 'hz', short: 'Frequência', label: 'Frequência do variador', src: 'SCADA', px: [644, 411], dest: 'equipamento', modelo: null, bad: false,
             v: { hoje: ['52 Hz', 'set/26 · antes de fechar', '52 Hz'], durante: ['0 Hz', 'variador desligado', '0 Hz'], depois: ['55 Hz', 'ajustada à vazão do poço', '55 Hz'] } },
           { k: 'motor', short: 'Motor de fundo', label: 'Corrente do motor de fundo', src: 'SCADA', px: [500, 836], hk: 'fill', modelo: null, bad: true,
             v: { hoje: ['38 A · +15%', 'carga acima do normal', '38 A'], durante: ['0 A', 'conjunto fora do poço', '0 A'], depois: ['31 A · estável', 'carga normal', '31 A'] } },
           oil, daBM('fluid', { modelo: null })],
         surg: [func,
-          { k: 'pcab', short: 'Pressão', label: 'Pressão na cabeça do poço', src: 'SCADA', px: [462, 228], dest: 'equipamento', modelo: SUP, bad: true,
+          { k: 'pcab', short: 'Pressão', label: 'Pressão na cabeça do poço', src: 'SCADA', px: [472, 302], dest: 'equipamento', modelo: SUP, bad: true,
             v: { hoje: ['12 kgf/cm² · −35%', 'a pressão do poço está caindo', '12 kgf/cm²'], durante: ['—', 'poço fechado para a sonda', '—'], depois: ['18 kgf/cm²', 'pressão recuperada', '18 kgf/cm²'] } },
-          { k: 'choke', short: 'Choke', label: 'Abertura do choke', src: 'SCADA', px: [510, 335], dest: 'equipamento', modelo: SUP, bad: false,
+          { k: 'choke', short: 'Choke', label: 'Abertura do choke', src: 'SCADA', px: [524, 394], dest: 'equipamento', modelo: SUP, bad: false,
             v: { hoje: ['32/64"', 'abertura de produção', '32/64"'], durante: ['fechado', 'poço fechado', 'fechado'], depois: ['24/64"', 'ajustada depois da intervenção', '24/64"'] } },
           oil],
       };

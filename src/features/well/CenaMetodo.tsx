@@ -26,9 +26,9 @@ const BASE: Record<FaseCena, string> = {
  *  escala = px da cena por px do ícone (padrão ESCALA, para os ícones 512 com placa). */
 const ICONE: Record<MetodoCena, { src: string; apoio: [number, number]; escala?: number; placa?: boolean }> = {
   bm: { src: '/modelos/unidade-bombeio-cena-1024.webp', apoio: [122.6, 941.7], escala: 0.49, placa: false },
-  bcs: { src: '/blob/54f1b407820227fb76b2c5c0ef0f4a02.webp', apoio: [154, 308] },
+  bcs: { src: '/modelos/bcs-cena-1024.webp', apoio: [144.8, 762.8], escala: 0.36, placa: false },
   pcp: { src: '/modelos/bcp-cena-1024.webp', apoio: [453.2, 876.6], escala: 0.28, placa: false },
-  surg: { src: '/blob/73278f13e90bb1038a04d5209e5e723b.webp', apoio: [241, 365] },
+  surg: { src: '/modelos/arvore-natal-cena-1024.webp', apoio: [303.6, 716.2], escala: 0.4, placa: false },
 };
 // Geometria da renderização base (px de 1600×1000).
 const TOPO = { L: [383, 523], B: [884, 266], R: [1220, 445], F: [719, 702] } as const;

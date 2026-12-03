@@ -130,8 +130,14 @@ function soEquipamento(img: HTMLImageElement) {
 const E1 = [TOPO.F[0] - TOPO.L[0], TOPO.F[1] - TOPO.L[1]] as const;
 const E2 = [TOPO.B[0] - TOPO.L[0], TOPO.B[1] - TOPO.L[1]] as const;
 const P = (s: number, t: number, h = 0): [number, number] => [TOPO.L[0] + s * E1[0] + t * E2[0], TOPO.L[1] + s * E1[1] + t * E2[1] - h];
-/** Duto: sai da cabeça do poço a 26 px do chão, corre ao longo de s, depois de t, até a entrada do tanque de óleo. */
-const DUTO = { s0: 0.25, s1: 0.48, s2: 0.52, t0: 0.03, t1: 0.857, h: 26 };
+/** Linha de produção: parte da ponta da linha de cada equipamento (px do render levados para a cena) e corre ao
+ *  longo de s e t, sobre suportes, até a parede do tanque da frente. Pontos em (s, t, altura em px). */
+const ROTA: Record<MetodoCena, [number, number, number][]> = {
+  bm: [[0.309, 0.026, 8], [0.73, 0.026, 8], [0.73, 0.026, 26], [0.73, 0.426, 26]],
+  pcp: [[0.21, 0.27, 59], [0.21, 0.3, 59], [0.21, 0.3, 26], [0.73, 0.3, 26], [0.73, 0.426, 26]],
+  bcs: [[0.57, 0.028, 20], [0.73, 0.028, 20], [0.73, 0.028, 26], [0.73, 0.426, 26]],
+  surg: [[0.824, 0.062, 24], [0.824, 0.45, 24]],
+};
 
 const linha = (x: CanvasRenderingContext2D, p: [number, number], q: [number, number], w: number, cor: string) => {
   x.beginPath();
@@ -156,23 +162,37 @@ function tubo(x: CanvasRenderingContext2D, rota: [number, number][]) {
   }
 }
 
-function desenharDuto(x: CanvasRenderingContext2D) {
-  const { s0, s1, s2, t0, t1, h } = DUTO;
-  for (const [s, t] of [[0.36, t0], [s1, 0.25], [s1, 0.5], [s1, 0.72]]) {
-    linha(x, P(s, t), P(s, t, h - 4), 3, '#9EA1A4');
-    linha(x, P(s - 0.012, t), P(s + 0.012, t), 3, '#9EA1A4');
-  }
-  tubo(x, [P(s0, t0, h), P(s1, t0, h), P(s1, t1, h), P(s2, t1, h * 0.55)]);
-  // válvula de bloqueio com volante
-  const c = P(0.42, t0, h);
-  x.fillStyle = '#7E8185';
-  x.fillRect(c[0] - 6, c[1] - 7, 12, 14);
-  linha(x, [c[0], c[1] - 7], [c[0], c[1] - 18], 2, '#6E7175');
+function desenharDuto(x: CanvasRenderingContext2D, metodo: MetodoCena) {
+  const rota = ROTA[metodo];
+  const pts = rota.map(([s, t, h]) => P(s, t, h));
+  // sombra no chão, deslocada como a das peças
+  x.save();
+  x.filter = 'blur(5px)';
+  x.globalAlpha = 0.18;
   x.beginPath();
-  x.ellipse(c[0], c[1] - 19, 9, 4.5, 0.49, 0, Math.PI * 2);
-  x.strokeStyle = '#6E7175';
-  x.lineWidth = 2.6;
+  rota.forEach(([s, t], k) => { const [px, py] = P(s, t); if (k) x.lineTo(px + 8, py + 4); else x.moveTo(px + 8, py + 4); });
+  x.strokeStyle = '#000';
+  x.lineWidth = 9;
   x.stroke();
+  x.restore();
+  // suportes a cada ~0,12 nos trechos horizontais elevados
+  for (let k = 1; k < rota.length; k++) {
+    const [s0, t0, h0] = rota[k - 1], [s1, t1, h1] = rota[k];
+    if (h0 !== h1 || h0 < 14) continue;
+    const n = Math.floor(Math.hypot(s1 - s0, t1 - t0) / 0.12);
+    for (let i = 1; i <= n; i++) {
+      const f = i / (n + 1), s = s0 + (s1 - s0) * f, t = t0 + (t1 - t0) * f;
+      linha(x, P(s, t), P(s, t, h0 - 5), 3, '#9EA1A4');
+      linha(x, P(s - 0.014, t), P(s + 0.014, t), 3.4, '#8D9094');
+    }
+  }
+  tubo(x, pts);
+  // flange na chegada ao tanque
+  const [fx, fy] = pts[pts.length - 1];
+  x.beginPath();
+  x.ellipse(fx, fy, 8, 5, -0.47, 0, Math.PI * 2);
+  x.fillStyle = '#9A9DA1';
+  x.fill();
 }
 
 const caminhoTopo = (x: CanvasRenderingContext2D, d = 0) => {
@@ -196,7 +216,7 @@ const url = async (c: HTMLCanvasElement, tipo: string) => {
 
 /** Render da biblioteca 3D: o ponto apoio (px do render) vai em onde (px da cena), com escala px da cena por px do render. */
 type Peca = { src: string; apoio: [number, number]; escala: number; onde: [number, number] };
-const TANQUES: Peca = { src: '/modelos/tanques-cena-1024.webp', apoio: [512, 653.5], escala: 0.34, onde: P(0.76, 0.71) };
+const TANQUES: Peca = { src: '/modelos/tanques-cena-1024.webp', apoio: [512, 653.5], escala: 0.4, onde: P(0.73, 0.655) };
 const SONDA: Peca = { src: '/modelos/sonda-cena-1024.webp', apoio: [379.1, 809.1], escala: 0.685, onde: FLANGE };
 
 async function compor(metodo: MetodoCena, fase: FaseCena): Promise<Cena> {
@@ -206,7 +226,7 @@ async function compor(metodo: MetodoCena, fase: FaseCena): Promise<Cena> {
   x.drawImage(base, 0, 0);
   limparSuperficie(x);
   const m: [PecaCena, HTMLCanvasElement][] = [['tanque', assentar(x, tanques, TANQUES)]];
-  desenharDuto(x);
+  desenharDuto(x, metodo);
   const eq = ic.placa === false ? icone : soEquipamento(icone);
   m.push(['equipamento', assentar(x, eq, { src: ic.src, apoio: ic.apoio, escala: ic.escala || ESCALA, onde: FLANGE })]);
   if (sonda) m.push(['sonda', assentar(x, sonda, SONDA)]);

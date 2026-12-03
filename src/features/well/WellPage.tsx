@@ -352,7 +352,7 @@ class WellPage extends DCLogic {
     // Maquinário da cena (renders da biblioteca 3D): px = marcador na cena (px de 1600×1000),
     // dest = peça destacada em vermelho; hk = máscara da renderização base (poço e bomba de fundo).
     const AJ = { func: { px: [474, 530], dest: 'equipamento' }, cpm: { px: [687, 157], dest: 'equipamento' }, motor: { px: [810, 334], dest: 'equipamento' },
-      oil: { px: [994, 374], dest: 'tanque' }, fluid: { hk: 'fluid' }, fill: { hk: 'fill' } };
+      oil: { px: [1043, 365], dest: 'tanque' }, fluid: { hk: 'fluid' }, fill: { hk: 'fill' } };
     SN.forEach((s) => Object.assign(s, AJ[s.k]));
     if (!isBM) {
       const daBM = (k, extra) => ({ ...SN.find((s) => s.k === k), ...extra });

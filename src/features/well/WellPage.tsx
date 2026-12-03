@@ -608,7 +608,7 @@ WellPage.prototype.template = function (v) {
                 {" "}
               </header>
               {" "}
-              <div role="tablist" aria-label="Seções da ficha" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E3E5E7" }}>
+              <div role="tablist" aria-label="Seções da ficha" className="rv-ficha-abas" style={{ display: "flex", gap: "4px", borderBottom: "1px solid #E3E5E7" }}>
                 {" "}
                 {(v.tabs || []).map((t: any, $index: number) => (
                   <Fragment key={$index}>

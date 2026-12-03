@@ -12,7 +12,8 @@ export type Tela = 'ranking' | 'ficha' | 'acompanhamento' | 'resultados';
  * Larguras (ver src/styles/responsivo.css):
  *   ≥ 1280  menu de 220 px, como no design
  *   1024–1279  menu só com ícones (64 px)
- *   < 1024  menu em gaveta, aberta pelo ☰ da barra de título
+ *   768–1023  menu em gaveta, aberta pelo ☰ da barra de título
+ *   < 768  barra de abas no rodapé (AbasCelular), ao alcance do polegar; sem ☰
  */
 export function Estrutura({ ativo, nAcompanhamento = '3', children }: { ativo: Tela; nAcompanhamento?: ReactNode; children: ReactNode }) {
   const largura = useLargura();
@@ -43,6 +44,7 @@ export function Estrutura({ ativo, nAcompanhamento = '3', children }: { ativo: T
         {visivel ? <div className="rv-veu" aria-hidden="true" onClick={fechar}></div> : null}
         {children}
       </div>
+      <AbasCelular ativo={ativo} nAcompanhamento={nAcompanhamento} />
     </>
   );
 }
@@ -104,6 +106,33 @@ export function MenuFluxo({ ativo, nAcompanhamento = '3', aberto = false, onFech
         );
       })}
       <div style={{ flex: '1', minHeight: '24px' }}></div>
+    </nav>
+  );
+}
+
+/**
+ * Barra de abas do celular (< 768 px): as 4 telas do Fluxo no rodapé, ao alcance do polegar.
+ * Em telas maiores fica escondida pelo CSS (src/styles/responsivo.css, .rv-abas).
+ */
+export function AbasCelular({ ativo, nAcompanhamento = '3' }: { ativo: Tela; nAcompanhamento?: ReactNode }) {
+  const CURTO: Record<Tela, string> = { ranking: 'Ranking', ficha: 'Ficha', acompanhamento: 'Acompanhar', resultados: 'Resultados' };
+  return (
+    <nav className="rv-abas" aria-label="Navegação principal" style={{ display: 'none' }}>
+      {ITENS.map((it) => {
+        const on = it.tela === ativo;
+        const num = it.num === 'acompanhamento' ? nAcompanhamento : null;
+        return (
+          <Link key={it.tela} to={it.to} className="rv-aba" aria-current={on ? 'page' : undefined} aria-label={it.rotulo}>
+            <span className="rv-aba-icone">
+              <svg width="20" height="20" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
+                {it.icone}
+              </svg>
+              {num != null ? <span className="rv-aba-num">{num}</span> : null}
+            </span>
+            <span className="rv-aba-txt">{CURTO[it.tela]}</span>
+          </Link>
+        );
+      })}
     </nav>
   );
 }

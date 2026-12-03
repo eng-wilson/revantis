@@ -563,3 +563,99 @@
     transition: none !important;
   }
 }
+
+/* ---------- celular: navegação de app ----------
+ * Barra de abas no rodapé (AbasCelular em src/app/Estrutura.tsx) no lugar do ☰; abas da ficha
+ * presas no topo ao rolar; "↑ Voltar à fila" na triagem do Ranking. Acima de 768 px nada muda. */
+@media (max-width: 767.98px) {
+  .rv-menu-abrir {
+    display: none !important;
+  }
+  .rv-abas {
+    display: flex !important;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 900;
+    padding: 4px 6px env(safe-area-inset-bottom);
+    background: #FFFFFF;
+    border-top: 1px solid #E3E5E7;
+    box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.05);
+  }
+  .rv-aba {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: 52px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    border-radius: 10px;
+    color: #686B6E;
+    text-decoration: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .rv-aba[aria-current="page"] {
+    color: #C9202D;
+  }
+  .rv-aba[aria-current="page"] .rv-aba-txt {
+    font-weight: 700;
+  }
+  .rv-aba:active {
+    background: #F2F3F5;
+  }
+  .rv-aba-icone {
+    position: relative;
+    display: inline-flex;
+  }
+  .rv-aba-num {
+    position: absolute;
+    top: -5px;
+    left: 13px;
+    min-width: 16px;
+    height: 16px;
+    padding: 0 4px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: #C9202D;
+    color: #FFFFFF;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 16px;
+    text-align: center;
+  }
+  .rv-aba-txt {
+    font-size: 11px;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+  /* o conteúdo e os botões flutuantes ficam acima da barra (56 px + área segura) */
+  .rv-main {
+    padding-bottom: calc(76px + env(safe-area-inset-bottom)) !important;
+  }
+  .rv-chat-botao {
+    bottom: calc(70px + env(safe-area-inset-bottom)) !important;
+  }
+  .rv-sim-acoes {
+    bottom: calc(57px + env(safe-area-inset-bottom)) !important;
+    padding-bottom: 10px !important;
+    border-bottom: 1px solid #E3E5E7;
+  }
+  .rv-sim-palco .rv-chat-botao {
+    bottom: calc(132px + env(safe-area-inset-bottom)) !important;
+  }
+  /* ficha: Simulador / Histórico ficam presos no topo ao rolar */
+  .rv-ficha-abas {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    background: #FFFFFF;
+    margin: 0 -14px !important;
+    padding: 0 14px;
+  }
+  .rv-so-celular {
+    display: inline-flex !important;
+  }
+}

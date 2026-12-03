@@ -862,6 +862,9 @@ RankingPage.prototype.template = function (v) {
                 {" "}
                 <aside className="rv-rank-triagem" aria-label="Resumo de triagem do poço" style={{ position: "absolute", top: "14px", right: "14px", bottom: "14px", width: "330px", zIndex: "20", overflow: "hidden", border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", background: "rgba(251,251,252,0.92)", backdropFilter: "blur(16px)", WebkitBackdropFilter: "blur(16px)", boxShadow: "0 10px 30px rgba(0,0,0,0.10)", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
                   {" "}
+                  <button type="button" className="rv-voltar rv-so-celular" onClick={() => document.querySelector('.rv-rank-linha[aria-pressed="true"]')?.scrollIntoView({ block: 'center' })} style={{ display: "none" }}>
+                    {"↑ Voltar à fila"}
+                  </button>
                   <div aria-label="Urgência" style={{ padding: "16px 18px 14px", borderBottom: "1px solid #EDEFF1", display: "flex", flexDirection: "row", gap: "8px", flex: "0 0 auto" }}>
                     {" "}
                     <div style={{ display: "flex", flexDirection: "column", gap: "2px", justifyContent: "center" }}>

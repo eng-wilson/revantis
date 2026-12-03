@@ -26,7 +26,7 @@ const BASE: Record<FaseCena, string> = {
  *  escala = px da cena por px do ícone (padrão ESCALA, para os ícones 512 com placa). */
 const ICONE: Record<MetodoCena, { src: string; apoio: [number, number]; escala?: number; placa?: boolean }> = {
   bm: { src: '/modelos/unidade-bombeio-cena-1024.webp', apoio: [122.6, 941.7], escala: 0.49, placa: false },
-  bcs: { src: '/modelos/bcs-cena-1024.webp', apoio: [144.8, 762.8], escala: 0.36, placa: false },
+  bcs: { src: '/modelos/bcs-cena-1024.webp', apoio: [147.5, 767.7], escala: 0.351, placa: false },
   pcp: { src: '/modelos/bcp-cena-1024.webp', apoio: [453.2, 876.6], escala: 0.28, placa: false },
   surg: { src: '/modelos/arvore-natal-cena-1024.webp', apoio: [303.6, 716.2], escala: 0.4, placa: false },
 };
@@ -135,7 +135,7 @@ const P = (s: number, t: number, h = 0): [number, number] => [TOPO.L[0] + s * E1
 const ROTA: Record<MetodoCena, [number, number, number][]> = {
   bm: [[0.309, 0.026, 8], [0.73, 0.026, 8], [0.73, 0.026, 26], [0.73, 0.426, 26]],
   pcp: [[0.21, 0.27, 59], [0.21, 0.3, 59], [0.21, 0.3, 26], [0.73, 0.3, 26], [0.73, 0.426, 26]],
-  bcs: [[0.57, 0.028, 20], [0.73, 0.028, 20], [0.73, 0.028, 26], [0.73, 0.426, 26]],
+  bcs: [[0.554, 0.029, 22], [0.73, 0.029, 22], [0.73, 0.029, 26], [0.73, 0.426, 26]],
   surg: [[0.824, 0.062, 24], [0.824, 0.45, 24]],
 };
 

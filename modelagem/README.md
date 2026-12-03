@@ -70,3 +70,18 @@ Estratos geológicos: `revantis3d.ESTRATOS` (tons minerais neutros). Não criar 
 | Sonda de intervenção (transporte e mobilizada) | `sonda.py` | P0 |
 | Separador trifásico e tanques de óleo e água | `separador_tanques.py` | P1 |
 | Bombeio por cavidades progressivas (BCP) | `bcp.py` | P1 |
+| Superfície do BCS: cabeça do poço, cabo, caixa de junção, variador e transformador | `bcs.py` | P1 |
+| Árvore de natal de poço surgente, com choke e linha | `arvore_natal.py` | P1 |
+
+## Cena do simulador (ficha do poço)
+
+A cena mantém o terreno da renderização base e troca todo o maquinário por renders `<nome>-cena-1024.webp`:
+só o que fica acima do chão, sem placa nem sombra, câmera a ~31° (a elevação da renderização base).
+`cena.py` faz esse render a partir do `.blend` de cada equipamento e imprime o ponto de apoio e a escala,
+que vão para `src/features/well/CenaMetodo.tsx`:
+
+```powershell
+& "C:Program FilesBlender FoundationBlender 5.2lender.exe" -b modelagem/blend/<blend>.blend --factory-startup -P modelagem/cena.py -- <peça>
+```
+
+Peças: `ub`, `sonda`, `tanques`, `bcs`, `arvore` (o BCP usa `bcp.py -- cena`).

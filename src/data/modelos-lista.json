@@ -15,11 +15,15 @@
   "bcp-transparencia-detalhe",
   "bomba-fundo-corte",
   "bomba-fundo-corte-detalhe",
+  "bomba-fundo-valvulas",
+  "bomba-fundo-valvulas-detalhe",
   "cabeca-poco-externo",
   "cabeca-poco-linha-producao",
   "cabeca-poco-linha-producao-detalhe",
   "cabeca-poco-stuffing-box",
   "cabeca-poco-stuffing-box-detalhe",
+  "motor-redutor",
+  "motor-redutor-detalhe",
   "poco-corte-bomba",
   "poco-corte-bomba-detalhe",
   "poco-corte-corte",
@@ -54,11 +58,16 @@
  ],
  "1024": [
   "bomba-fundo-corte",
+  "bomba-fundo-corte-detalhe",
+  "bomba-fundo-valvulas",
+  "bomba-fundo-valvulas-detalhe",
   "cabeca-poco-externo",
   "cabeca-poco-linha-producao",
   "cabeca-poco-linha-producao-detalhe",
   "cabeca-poco-stuffing-box",
   "cabeca-poco-stuffing-box-detalhe",
+  "motor-redutor",
+  "motor-redutor-detalhe",
   "poco-corte-bomba",
   "poco-corte-bomba-detalhe",
   "poco-corte-corte",
@@ -86,6 +95,8 @@
   "tubulacoes-valvulas-externo",
   "tubulacoes-valvulas-valvula",
   "tubulacoes-valvulas-valvula-detalhe",
-  "unidade-bombeio-externo"
+  "unidade-bombeio-externo",
+  "unidade-bombeio-motor-redutor",
+  "unidade-bombeio-motor-redutor-detalhe"
  ]
 }

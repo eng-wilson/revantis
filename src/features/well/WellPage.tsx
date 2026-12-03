@@ -381,7 +381,8 @@ class WellPage extends DCLogic {
     const scn = {
       hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, marks: isBM ? smarks : [], tip,
       // Componente da leitura selecionada, com textura (estilo detalhe da biblioteca 3D).
-      comp: isBM && MODELO_DA_LEITURA[actK] && escolherModelo(MODELO_DA_LEITURA[actK].candidatos) ? MODELO_DA_LEITURA[actK] : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
+      comp: isBM && MODELO_DA_LEITURA[actK] && escolherModelo(MODELO_DA_LEITURA[actK].candidatos) ? MODELO_DA_LEITURA[actK]
+        : pw.metodo === 'pcp' && escolherModelo(['bcp-rotor-detalhe', 'bcp-corte-detalhe']) ? { nome: 'Bomba de cavidades progressivas', candidatos: ['bcp-rotor-detalhe', 'bcp-corte-detalhe'] } : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
       when: isHoje ? 'última leitura: ' + agMes : isDur ? proxM + ' · ' + simDays + ' dias' : 'de ' + proxM + ' em diante · simulado',
       cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
@@ -1135,11 +1136,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
-                              {v.pMetodoK === 'pcp' && escolherModelo(['bcp-corte', 'bcp-externo']) ? (
-                                <Modelo3D candidatos={v.scn.ph === 'hoje' ? ['bcp-corte', 'bcp-externo'] : ['bcp-rotor', 'bcp-corte']} alt={v.scn.aria + " Ilustração: " + v.pMetodo} style={{ width: "100%", height: "100%" }} />
-                              ) : (
-                                <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
-                              )}
+                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>

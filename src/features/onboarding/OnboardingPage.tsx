@@ -40,7 +40,7 @@ body{margin:0;font-family:${FONT};-webkit-font-smoothing:antialiased;background:
 @keyframes obMsg{0%{opacity:0;transform:translateY(4px)}12%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.ob-fade{animation:none}.ob-msg{animation:none!important}}
 `;
-
+// Função para exibir a marca da empresa
 export function Marca({ size = 24 }: { size?: number }) {
   return (
     <span

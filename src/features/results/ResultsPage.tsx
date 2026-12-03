@@ -2,6 +2,7 @@
 /* Gerado a partir do protótipo (canvas "Maple", Resultado.dc.html) e ajustado à mão.
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
 import { Link } from 'react-router-dom';
+import { Selo } from '../../app/Selo';
 import { DCLogic } from '../../app/dc';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n.kpis>div{background:#F7F7F9;border-radius:12px;padding:14px}\n.kpis>div>div:nth-child(2){font-size:26px!important;font-weight:700!important;letter-spacing:-0.5px;line-height:1.15}\n.kpis>div:nth-child(2)>div:nth-child(2){color:#217A43}\n.bars [role=img]{height:8px!important;background:#EDEDF0!important;border-radius:4px!important;overflow:hidden}\n.bars [role=img]>div{height:8px!important;background:#217A43!important;border-radius:4px!important}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
@@ -49,23 +50,13 @@ ResultsPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ minHeight: "100vh", background: "#EDEFF1", padding: "24px", boxSizing: "border-box" }}>
+      <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ maxWidth: "1392px", margin: "0 auto", background: "#FFFFFF", borderRadius: "12px", border: "1px solid rgba(0,0,0,0.14)", boxShadow: "0 24px 60px rgba(0,0,0,0.18)", overflow: "hidden", color: "#1D1D1F", fontSize: "13px" }}>
+        <div style={{ width: "100%", minHeight: "100vh", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px" }}>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "52px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8" }}>
             {" "}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }} aria-hidden="true">
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FF5F57", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FEBC2E", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#28C840", display: "block" }}></span>
-              {" "}
-            </div>
-            {" "}
-            <span style={{ paddingLeft: "12px", fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
             </span>
             {" "}
@@ -158,19 +149,6 @@ ResultsPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "14px 8px 4px" }}>
-                {"Carteira"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 3h4v10H3zM9 3h4v10H9z"></path>
-                </svg>
-                <span>
-                  {"Biblioteca de casos"}
-                </span>
-              </Link>
-              {" "}
             </nav>
             {" "}
             <main style={{ flex: "999 1 560px", minWidth: "0", padding: "20px 24px 24px", boxSizing: "border-box", display: "flex", flexDirection: "column", background: "#FFFFFF" }}>
@@ -181,7 +159,7 @@ ResultsPage.prototype.template = function (v) {
                     {"Resultados e aprendizado"}
                   </h1>
                   <span style={{ fontSize: "12px", color: "#6E6E73" }}>
-                    {"O que as intervenções fechadas ensinaram · produção da ANP até out/26"}
+                    {"O que as intervenções fechadas ensinaram · produção da ANP até out/26"}<Selo id="simBase" />
                   </span>
                 </div>
                 <button onClick={v.toggleHow} aria-expanded={v.howAria} style={{ display: "flex", alignItems: "center", gap: "4px", border: "0", background: "transparent", padding: "2px 0", fontSize: "12px", color: "#0A64D6", cursor: "pointer" }}>
@@ -278,7 +256,7 @@ ResultsPage.prototype.template = function (v) {
                   {" "}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "12px" }}>
                     <div style={{ fontSize: "15px", fontWeight: "600" }}>
-                      {"Resolveram o problema, por tipo e causa"}
+                      {"Resolveram o problema, por tipo e causa"}<Selo id="calcSucesso" />
                     </div>
                     <div style={{ fontSize: "12px", color: "#6E6E73" }}>
                       {"70 de 106"}
@@ -442,7 +420,7 @@ ResultsPage.prototype.template = function (v) {
                   {" "}
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: "12px" }}>
                     <div style={{ fontSize: "15px", fontWeight: "600" }}>
-                      {"Resolveram o problema, por tipo e causa"}
+                      {"Resolveram o problema, por tipo e causa"}<Selo id="calcSucesso" />
                     </div>
                     <div style={{ fontSize: "12px", color: "#6E6E73" }}>
                       {"268 de 376"}
@@ -962,7 +940,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" Fechamento de água funciona quando a perfilagem mostra um intervalo dominante."}
                             </div>
@@ -1214,7 +1192,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" Exigir intervalo dominante antes de sugerir fechamento de água."}
                             </div>
@@ -1443,7 +1421,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" A limpeza não tratou a causa da queda."}
                             </div>
@@ -1669,7 +1647,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" Troca de bomba com causa clara voltou à curva e se pagou rápido."}
                             </div>
@@ -1897,7 +1875,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" Falha repetida por areia pede controle de areia, não outra troca de bomba."}
                             </div>
@@ -2137,7 +2115,7 @@ ResultsPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ background: "#F5F5F7", borderRadius: "6px", padding: "10px 12px", fontSize: "13px" }}>
                               <span style={{ color: "#6E6E73" }}>
-                                {"Lição ·"}
+                                {"Lição ·"}<Selo id="simLicao" />
                               </span>
                               {" A estimulação não trouxe ganho sobre o cenário sem serviço."}
                             </div>
@@ -2351,7 +2329,7 @@ ResultsPage.prototype.template = function (v) {
                     <div style={{ display: "flex", gap: "40px" }}>
                       <div>
                         <div style={{ fontSize: "12px", color: "#6E6E73" }}>
-                          {"Correlação"}
+                          {"Correlação"}<Selo id="simConfianca" />
                         </div>
                         <div style={{ fontSize: "24px", fontWeight: "600", marginTop: "2px" }}>
                           {"0,57"}

@@ -3,6 +3,7 @@
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
+import { Selo } from '../../app/Selo';
 import { DCLogic, s_ } from '../../app/dc';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,textarea,select{font-family:inherit}\n.bar{margin:0 3px;border-radius:8px;height:30px;box-sizing:border-box;padding:0 10px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:6px}\n.lbl{font-size:11px;font-weight:600;color:#74787C;letter-spacing:0.5px;text-transform:uppercase}\n.seg{display:flex;align-items:center;gap:2px;background:#EDEFF1;border-radius:7px;padding:2px}\n.segb{border:0;border-radius:5px;height:24px;padding:0 11px;font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;white-space:nowrap}\n.fpill{display:inline-flex;align-items:center;gap:5px;height:28px;padding:0 10px;border-radius:6px;font-size:12px;cursor:pointer;white-space:nowrap}\n.menu{position:absolute;top:calc(100% + 4px);left:0;z-index:60;min-width:200px;background:rgba(255,255,255,0.98);border:1px solid rgba(0,0,0,0.1);border-radius:10px;box-shadow:0 12px 32px rgba(0,0,0,0.16);padding:5px;flex-direction:column;gap:1px}\n.mi{display:flex;align-items:center;gap:8px;border:0;background:transparent;text-align:left;border-radius:6px;padding:6px 8px;font-size:12.5px;color:#202020;cursor:pointer}\n.mi:hover{background:#EDEFF1}\n.wi{display:flex;gap:10px;align-items:flex-start;width:100%;text-align:left;border:0;border-radius:8px;padding:10px;cursor:pointer;font-family:inherit;color:#202020}\n.wi:hover{background:#F4F5F6}\n.fade{animation:rvFade .2s ease-out}\n@keyframes rvFade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}\n.tr{display:grid;grid-template-columns:84px 110px minmax(0,1.2fr) 170px minmax(0,1.4fr) 100px 72px;gap:10px;align-items:center;padding:0 14px}\n.trow{height:44px;border-top:1px solid #EDEFF1;cursor:pointer;width:100%;border-left:0;border-right:0;border-bottom:0;background:#FFFFFF;text-align:left;font-family:inherit;font-size:12.5px;color:#202020}\n.trow:hover{background:#F7F7F7}\n.act{display:flex;align-items:center;gap:8px;border:0;background:transparent;padding:7px 0;font-size:13px;color:#202020;cursor:pointer;text-align:left;font-family:inherit}\n.act:hover{color:#C9202D}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
@@ -363,31 +364,17 @@ TrackingPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ minHeight: "100vh", background: "#EDEFF1", padding: "24px", boxSizing: "border-box" }}>
+      <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ maxWidth: "1392px", margin: "0 auto", background: "#FFFFFF", borderRadius: "12px", border: "1px solid rgba(0,0,0,0.14)", boxShadow: "0 24px 60px rgba(0,0,0,0.18)", overflow: "hidden", color: "#202020", fontSize: "13px" }}>
+        <div style={{ width: "100%", minHeight: "100vh", background: "#FFFFFF", overflow: "hidden", color: "#202020", fontSize: "13px" }}>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "30px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "18px" }}>
             {" "}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }} aria-hidden="true">
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FF5F57", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FEBC2E", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#28C840", display: "block" }}></span>
-              {" "}
-            </div>
-            {" "}
-            <span style={{ paddingLeft: "12px", fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
             </span>
             {" "}
             <div style={{ flex: "1 1 40px" }}></div>
-            {" "}
-            <span style={{ fontSize: "11px", color: "#8A4B00", background: "#FFF3DC", border: "1px solid #F5D9A8", padding: "3px 8px", borderRadius: "999px" }}>
-              {"Dados ilustrativos"}
-            </span>
             {" "}
           </div>
           {" "}
@@ -461,19 +448,6 @@ TrackingPage.prototype.template = function (v) {
                 {" "}
                 <span style={{ flex: "1" }}>
                   {"Resultados"}
-                </span>
-              </Link>
-              {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "14px 8px 4px" }}>
-                {"Carteira"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 3h4v10H3zM9 3h4v10H9z"></path>
-                </svg>
-                <span>
-                  {"Biblioteca de casos"}
                 </span>
               </Link>
               {" "}
@@ -605,7 +579,7 @@ TrackingPage.prototype.template = function (v) {
                     <aside aria-label="Carteira de intervenções" style={{ flex: "0 0 256px", borderRight: "1px solid #EDEFF1", background: "#FBFBFB", display: "flex", flexDirection: "column", minWidth: "0" }}>
                       {" "}
                       <div style={{ padding: "14px 14px 4px", fontSize: "13px", fontWeight: "600" }}>
-                        {"Carteira de intervenções"}
+                        {"Carteira de intervenções"}<Selo id="simCarteira" />
                       </div>
                       {" "}
                       <div style={{ display: "flex", flexDirection: "column", gap: "1px", padding: "4px 6px 10px", overflowY: "auto", maxHeight: "680px" }}>
@@ -716,7 +690,7 @@ TrackingPage.prototype.template = function (v) {
                               {" "}
                               <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "3px" }}>
                                 <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Ganho produtivo esperado"}
+                                  {"Ganho produtivo esperado"}<Selo id="iaGanhoEsperado" />
                                 </span>
                                 <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", color: "#217A43", lineHeight: "1.15" }}>
                                   {v.s.gainTxt}{" "}
@@ -761,7 +735,7 @@ TrackingPage.prototype.template = function (v) {
                             <section aria-label="Progresso da intervenção" style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
                               {" "}
                               <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Progresso da intervenção"}
+                                {"Progresso da intervenção"}<Selo id="simProgresso" />
                               </span>
                               {" "}
                               <div style={{ display: "flex", flexDirection: "column" }}>
@@ -839,7 +813,7 @@ TrackingPage.prototype.template = function (v) {
                               {" "}
                               <div style={{ padding: "12px 14px 12px 0", display: "flex", flexDirection: "column", gap: "4px" }}>
                                 <span style={{ fontSize: "11.5px", color: "#686B6E" }}>
-                                  {"Casos parecidos"}
+                                  {"Casos parecidos"}<Selo id="simCasos" />
                                 </span>
                                 <span style={{ fontSize: "24px", fontWeight: "600", letterSpacing: "-0.4px", lineHeight: "1.15" }}>
                                   {v.s.chance}{"% "}
@@ -872,7 +846,7 @@ TrackingPage.prototype.template = function (v) {
                             <section style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
                               {" "}
                               <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Hipóteses da engenharia"}
+                                {"Hipóteses da engenharia"}<Selo id="simHipoteses" />
                               </span>
                               {" "}
                               {(v.s.hyps || []).map((h: any, $index: number) => (
@@ -1039,7 +1013,7 @@ TrackingPage.prototype.template = function (v) {
                             <section aria-label="Etapas do serviço" style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
                               {" "}
                               <span style={{ fontSize: "15px", fontWeight: "600", marginBottom: "4px" }}>
-                                {v.s.stepsTitle}
+                                {v.s.stepsTitle}<Selo id="simEtapas" />
                               </span>
                               {" "}
                               {(v.s.steps || []).map((p: any, $index: number) => (
@@ -1121,7 +1095,7 @@ TrackingPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ display: "flex", alignItems: "center", gap: "8px" }}>
                               <span style={{ fontSize: "15px", fontWeight: "600" }}>
-                                {"Desempenho pós-intervenção"}
+                                {"Desempenho pós-intervenção"}<Selo id="simPos" />
                               </span>
                               <span style={{ display: v.s.resPillD, fontSize: "11.5px", fontWeight: "600", borderRadius: "999px", padding: "2px 8px", background: "#E9F4EC", color: "#217A43" }}>
                                 {"Em validação · dia "}{v.s.resDay}
@@ -1282,7 +1256,7 @@ TrackingPage.prototype.template = function (v) {
                     <aside aria-label="Inspector" style={{ flex: "0 0 300px", borderLeft: "1px solid #EDEFF1", background: "#FBFBFB", padding: "16px 16px 18px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "16px", minWidth: "0" }}>
                       {" "}
                       <span style={{ fontSize: "17px", fontWeight: "600", letterSpacing: "-0.2px" }}>
-                        {"O que precisa de atenção"}
+                        {"O que precisa de atenção"}<Selo id="simPendencias" />
                       </span>
                       {" "}
                       <section style={{ display: "flex", flexDirection: "column", gap: "2px" }}>
@@ -1458,7 +1432,7 @@ TrackingPage.prototype.template = function (v) {
                         {"Prazo"}
                       </span>
                       <span style={{ textAlign: "right" }}>
-                        {"Potencial"}
+                        {"Potencial"}<Selo id="iaFila" />
                       </span>
                     </div>
                     {" "}
@@ -1562,7 +1536,7 @@ TrackingPage.prototype.template = function (v) {
                       <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", justifyContent: "space-between", gap: "8px 16px", padding: "12px 14px", borderBottom: "1px solid #EDEFF1" }}>
                         {" "}
                         <span style={{ fontWeight: "600" }}>
-                          {"Próximas 2 semanas"}
+                          {"Próximas 2 semanas"}<Selo id="simSondas" />
                         </span>
                         {" "}
                         <div aria-label="Legenda" style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", fontSize: "11px", color: "#3A3D40" }}>

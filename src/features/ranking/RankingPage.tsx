@@ -4,6 +4,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
+import { Selo } from '../../app/Selo';
 import { DCLogic, s_ } from '../../app/dc';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
@@ -453,25 +454,15 @@ RankingPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ height: "100vh", background: "#EDEFF1", padding: "24px", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
+      <div style={{ height: "100vh", background: "#FFFFFF", boxSizing: "border-box", display: "flex", flexDirection: "column" }}>
         {" "}
         <ChatIA ctx={"fila"} floating={true} open={v.chatOpen} onOpen={v.openChat} onClose={v.closeChat} well={v.chatWell} />
         {" "}
-        <div style={{ flex: "1", minHeight: "0", width: "1531px", maxWidth: "1392px", margin: "0 auto", background: "#FFFFFF", borderRadius: "12px", border: "1px solid rgba(0,0,0,0.14)", boxShadow: "0 24px 60px rgba(0,0,0,0.18)", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", display: "flex", flexDirection: "column", height: "831px" }}>
+        <div style={{ flex: "1", minHeight: "0", width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", display: "flex", flexDirection: "column" }}>
           {" "}
-          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", width: "1360px", height: "25px" }}>
+          <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "25px" }}>
             {" "}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }} aria-hidden="true">
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FF5F57", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FEBC2E", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#28C840", display: "block" }}></span>
-              {" "}
-            </div>
-            {" "}
-            <span style={{ paddingLeft: "12px", fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
             </span>
             {" "}
@@ -840,7 +831,7 @@ RankingPage.prototype.template = function (v) {
                           {"Tendência"}
                         </span>
                         <span>
-                          {"Potencial"}
+                          {"Potencial"}<Selo id="iaFila" />
                           <br />
                         </span>
                         {" "}
@@ -963,7 +954,7 @@ RankingPage.prototype.template = function (v) {
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px", minWidth: "0" }}>
                         {" "}
                         <span style={{ fontSize: "11px", color: "#6E6E73" }}>
-                          {"Ganho potencial estimado"}
+                          {"Ganho potencial estimado"}<Selo id="iaGanho" />
                         </span>
                         {" "}
                         <div style={{ display: "flex", alignItems: "baseline", gap: "5px" }}>
@@ -986,7 +977,7 @@ RankingPage.prototype.template = function (v) {
                     <div aria-label="Motivo principal" style={{ display: "flex", flexDirection: "column", gap: "4px", paddingLeft: "12px", borderLeft: `3px solid ${s_(v.prioFg)}` }}>
                       {" "}
                       <span style={{ fontSize: "11px", fontWeight: "600", color: "#8E8E93", letterSpacing: "0.4px", textTransform: "uppercase" }}>
-                        {"Motivo principal"}
+                        {"Motivo principal"}<Selo id="calcMotivo" />
                       </span>
                       {" "}
                       <span style={{ fontSize: "16px", fontWeight: "700", letterSpacing: "-0.2px", color: "#1D1D1F" }}>
@@ -1009,7 +1000,7 @@ RankingPage.prototype.template = function (v) {
                         {" "}
                         <div style={{ display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px" }}>
                           <span style={{ fontSize: "12px", fontWeight: "600", color: "#1D1D1F" }}>
-                            {"Histórico de rendimento"}
+                            {"Histórico de rendimento"}<Selo id="calcCurva" />
                           </span>
                           <span style={{ fontSize: "11px", fontWeight: "600", color: "#B42318" }}>
                             {v.curveTag}
@@ -1039,7 +1030,7 @@ RankingPage.prototype.template = function (v) {
                       <div style={{ display: "flex", flexDirection: "column", gap: "3px" }}>
                         {" "}
                         <span style={{ fontSize: "12px", fontWeight: "700", color: "#202020" }}>
-                          {"Próximo passo sugerido"}
+                          {"Próximo passo sugerido"}<Selo id="calcProxPasso" />
                         </span>
                         {" "}
                         <span style={{ fontSize: "13px", fontWeight: "600", lineHeight: "1.35", color: "#1D1D1F" }}>
@@ -1067,7 +1058,7 @@ RankingPage.prototype.template = function (v) {
                         <svg width="12" height="12" viewBox="0 0 16 16" fill="#6255B8" aria-hidden="true">
                           <path d="M8 1.5l1.3 3.6 3.7 1.3-3.7 1.3L8 11.3 6.7 7.7 3 6.4l3.7-1.3z"></path>
                         </svg>
-                        {"Perguntar à IA"}
+                        {"Perguntar à IA"}<Selo id="simAssistente" />
                       </button>
                       {" "}
                     </div>

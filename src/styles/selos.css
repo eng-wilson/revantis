@@ -1,0 +1,16 @@
+/* Selos IA / Cálculo / Simulação, iguais aos do protótipo no canvas. */
+.rv-help{position:relative;display:inline-flex;vertical-align:middle;outline:none;text-transform:none;letter-spacing:0;font-weight:400;font-style:normal}
+.rv-tg{display:inline-flex;align-items:center;height:18px;box-sizing:border-box;padding:0 6px;margin-left:6px;border-radius:5px;font-size:10.5px;font-weight:600;letter-spacing:0.2px;line-height:1;text-transform:none;vertical-align:middle;white-space:nowrap;font-style:normal;cursor:help;flex:0 0 auto}
+.rv-tg-ia{background:#6255B8;color:#FFFFFF;border:1px solid #6255B8}
+.rv-tg-calc{background:#FFFFFF;color:#3A3D40;border:1px solid #9A9DA0}
+.rv-tg-sim{background:#FBF1E3;color:#8A4B00;border:1px dashed #C98A3A}
+.rv-fx{font-family:Georgia,'Times New Roman',serif;font-style:italic;font-weight:700;font-size:11px;margin-right:3px}
+.rv-help:focus-visible .rv-tg{box-shadow:0 0 0 2px #202020}
+
+/* O balão é renderizado no <body> (portal), com posição calculada pelo componente. */
+.rv-pop{position:fixed;z-index:2000;display:block;width:288px;max-width:calc(100vw - 16px);max-height:calc(100vh - 16px);overflow-y:auto;box-sizing:border-box;padding:12px 14px;border-radius:10px;background:#202020;color:#E9EAEB;font:400 12px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Helvetica Neue",sans-serif;letter-spacing:0;text-transform:none;white-space:normal;text-align:left;box-shadow:0 14px 34px rgba(0,0,0,0.24);pointer-events:none}
+.rv-pop b{display:block;font-size:12.5px;font-weight:600;margin-bottom:5px;color:#FFFFFF}
+.rv-pop i{font-style:italic}
+.rv-pop .rv-k{display:block;margin-top:7px;font-size:10px;font-weight:600;letter-spacing:0.5px;text-transform:uppercase;color:#9A9DA0}
+.rv-pop .rv-f{display:block;margin-top:8px;padding:6px 8px;border-radius:6px;background:rgba(255,255,255,0.09);color:#FFFFFF;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11.5px;line-height:1.45}
+.rv-pop .rv-note{display:block;margin-top:9px;padding-top:8px;border-top:1px solid rgba(255,255,255,0.14);color:#B8BBBE;font-size:11.5px}

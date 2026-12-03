@@ -4,6 +4,7 @@
 import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import ChatIA from '../../assistant/ChatIA';
+import { Selo } from '../../app/Selo';
 import { DCLogic, s_, css_ } from '../../app/dc';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton,input{font-family:inherit}\n@keyframes mpBeam{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(7deg)}}\n@keyframes mpRod{0%,100%{transform:translateY(7px)}50%{transform:translateY(-7px)}}\n@keyframes mpCrank{to{transform:rotate(360deg)}}\n@keyframes mpFlow{to{stroke-dashoffset:-20}}\n@media (prefers-reduced-motion:reduce){.mp-anim{animation:none!important}}\n.hlv,.hlr{position:absolute;inset:0;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;transition:opacity .2s}\n.hlv{display:none}\n.hlr{background:#C9202D;mix-blend-mode:multiply;opacity:0.85}\n.hk-none .hlv,.hk-none .hlr{opacity:0}\n.hk-hoje-func .hlr{-webkit-mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp);mask-image:linear-gradient(#000,#000),url(/blob/15ce2faf4373c9cd2a624c5647b3ea88.webp)}\n.hk-hoje-cpm .hlr{-webkit-mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp);mask-image:linear-gradient(#000,#000),url(/blob/2ff9a99e39601239f27dcdae18852148.webp)}\n.hk-hoje-motor .hlr{-webkit-mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp);mask-image:linear-gradient(#000,#000),url(/blob/899d4322ae3de819a031a3a381a08199.webp)}\n.hk-hoje-oil .hlr{-webkit-mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp);mask-image:linear-gradient(#000,#000),url(/blob/739a2720b4b0d244454223bba96563d1.webp)}\n.hk-hoje-fluid .hlr{-webkit-mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp);mask-image:linear-gradient(#000,#000),url(/blob/2c5810d68622b9130766aa0caa8efc51.webp)}\n.hk-hoje-fill .hlr{-webkit-mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-hoje-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp);mask-image:linear-gradient(#000,#000),url(/blob/202f313b48fab6a96fc355ad8c4e13aa.webp)}\n.hk-durante-func .hlr{-webkit-mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp);mask-image:linear-gradient(#000,#000),url(/blob/158f2df72174a4821bdc7cd596a1cb05.webp)}\n.hk-durante-cpm .hlr{-webkit-mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp);mask-image:linear-gradient(#000,#000),url(/blob/860b1123099c66dccb8833ec8791e5ad.webp)}\n.hk-durante-motor .hlr{-webkit-mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp);mask-image:linear-gradient(#000,#000),url(/blob/a8598af03c978b305f93918434cda94b.webp)}\n.hk-durante-oil .hlr{-webkit-mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp);mask-image:linear-gradient(#000,#000),url(/blob/7561cd784b1896c4cdc6f45db93f5c17.webp)}\n.hk-durante-fluid .hlr{-webkit-mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp);mask-image:linear-gradient(#000,#000),url(/blob/83f05aef26686c61555460f0754c0532.webp)}\n.hk-durante-rig .hlr{-webkit-mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-durante-rig .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp);mask-image:linear-gradient(#000,#000),url(/blob/915357fa0af5283c9d779c96cb6d2dda.webp)}\n.hk-depois-func .hlr{-webkit-mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-func .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp);mask-image:linear-gradient(#000,#000),url(/blob/7ba7e0ed6e0752fb968c29a6d1ce528a.webp)}\n.hk-depois-cpm .hlr{-webkit-mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-cpm .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp);mask-image:linear-gradient(#000,#000),url(/blob/27240ad75821ab5f615a4c49e4bad32d.webp)}\n.hk-depois-motor .hlr{-webkit-mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-motor .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp);mask-image:linear-gradient(#000,#000),url(/blob/7c30bafd871f6867e7fa680b375afe2e.webp)}\n.hk-depois-oil .hlr{-webkit-mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-oil .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp);mask-image:linear-gradient(#000,#000),url(/blob/c7b68ac545d59b4a58acb1b5dd161a79.webp)}\n.hk-depois-fluid .hlr{-webkit-mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fluid .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp);mask-image:linear-gradient(#000,#000),url(/blob/60db05eab25b32f4491daa060f966547.webp)}\n.hk-depois-fill .hlr{-webkit-mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n.hk-depois-fill .hlv{-webkit-mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp);mask-image:linear-gradient(#000,#000),url(/blob/22a04767e5fc7b0be5f46b2a28c20de3.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#B42318!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#2563A9!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
@@ -442,31 +443,17 @@ WellPage.prototype.template = function (v) {
       <style>{css}</style>
       {" "}
       {" "}
-      <div style={{ minHeight: "100vh", background: "#EDEFF1", padding: "24px", boxSizing: "border-box" }}>
+      <div style={{ minHeight: "100vh", background: "#FFFFFF", boxSizing: "border-box" }}>
         {" "}
-        <div style={{ maxWidth: "1392px", margin: "0 auto", background: "#FFFFFF", borderRadius: "12px", border: "1px solid rgba(0,0,0,0.14)", boxShadow: "0 24px 60px rgba(0,0,0,0.18)", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", height: "854px" }}>
+        <div style={{ width: "100%", background: "#FFFFFF", overflow: "hidden", color: "#1D1D1F", fontSize: "13px", height: "100vh", minHeight: "854px" }}>
           {" "}
           <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "12px", minHeight: "20px", padding: "8px 16px", borderBottom: "1px solid #E3E3E8", background: "#F6F6F8", height: "20px" }}>
             {" "}
-            <div style={{ display: "flex", gap: "8px", alignItems: "center" }} aria-hidden="true">
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FF5F57", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#FEBC2E", display: "block" }}></span>
-              {" "}
-              <span style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#28C840", display: "block" }}></span>
-              {" "}
-            </div>
-            {" "}
-            <span style={{ paddingLeft: "12px", fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
+            <span style={{ fontSize: "10.5px", fontWeight: "600", letterSpacing: "2.2px", textTransform: "uppercase", color: "#686B6E", whiteSpace: "nowrap" }}>
               {"Inteligência para campos maduros"}
             </span>
             {" "}
             <div style={{ flex: "1 1 40px" }}></div>
-            {" "}
-            <span style={{ fontSize: "11px", color: "#8A4B00", background: "#FFF3DC", border: "1px solid #F5D9A8", padding: "3px 8px", borderRadius: "999px" }}>
-              {"Dados ilustrativos"}
-            </span>
             {" "}
           </div>
           {" "}
@@ -543,26 +530,13 @@ WellPage.prototype.template = function (v) {
                 </span>
               </Link>
               {" "}
-              <div style={{ fontSize: "11px", fontWeight: "600", color: "#6E6E73", padding: "14px 8px 4px" }}>
-                {"Carteira"}
-              </div>
-              {" "}
-              <Link style={{ display: "flex", alignItems: "center", gap: "8px", padding: "6px 8px", borderRadius: "6px", color: "#1D1D1F" }} to="/resultados">
-                <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.4" aria-hidden="true">
-                  <path d="M3 3h4v10H3zM9 3h4v10H9z"></path>
-                </svg>
-                <span>
-                  {"Biblioteca de casos"}
-                </span>
-              </Link>
-              {" "}
             </nav>
             {" "}
             <main style={{ flex: "999 1 560px", minWidth: "0", padding: "24px 28px 32px", boxSizing: "border-box", display: "flex", flexDirection: "column", gap: "14px" }}>
               {" "}
               <header style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-end", justifyContent: "space-between", gap: "16px 40px" }}>
                 {" "}
-                <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0", width: "1109px" }}>
+                <div style={{ display: "flex", flexDirection: "column", gap: "6px", minWidth: "0", width: "100%" }}>
                   {" "}
                   <nav aria-label="Caminho" style={{ display: "flex", alignItems: "center", gap: "6px", fontSize: "12px", color: "#8E8E93" }}>
                     <Link style={{ color: "#6E6E73" }} to="/ranking">
@@ -576,7 +550,7 @@ WellPage.prototype.template = function (v) {
                     </span>
                   </nav>
                   {" "}
-                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px", width: "1093px" }}>
+                  <div style={{ display: "flex", alignItems: "center", flexWrap: "wrap", gap: "10px", width: "100%" }}>
                     {" "}
                     <h1 style={{ margin: "0", fontSize: "26px", fontWeight: "700", letterSpacing: "-0.4px", lineHeight: "1.1" }}>
                       {"POÇO-B-036"}
@@ -595,7 +569,7 @@ WellPage.prototype.template = function (v) {
                       <b style={{ fontWeight: "700", color: "#1E8E3E" }}>
                         {"+6,2 bbl/dia"}
                       </b>
-                    </span>
+                    </span><Selo id="iaPosicao" />
                     {" "}
                   </div>
                   {" "}
@@ -660,7 +634,7 @@ WellPage.prototype.template = function (v) {
                                 {v.headVal}
                               </span>
                               <span style={{ fontSize: "12px", color: "#6E6E73" }}>
-                                {v.headSub}
+                                {v.headSub}<Selo id="calcArps" />
                               </span>
                             </div>
                             {" "}
@@ -908,7 +882,7 @@ WellPage.prototype.template = function (v) {
                               <div aria-hidden="true" style={{ display: "flex", flexWrap: "wrap", gap: "4px 14px", fontSize: "11px", color: "#6E6E73", paddingTop: "2px" }}>
                                 {" "}
                                 <span style={{ fontWeight: "600", color: "#48484D" }}>
-                                  {"Simulação:"}
+                                  {"Simulação:"}<Selo id="simCenario" />
                                 </span>
                                 {" "}
                                 <span style={{ display: "flex", alignItems: "center", gap: "4px" }}>
@@ -1382,14 +1356,14 @@ WellPage.prototype.template = function (v) {
                                 </Fragment>
                               ))}
                               {" "}
-                            </div>
+                            </div><Selo id="simScada" />
                             {" "}
                           </div>
                           <div style={{ border: "1px solid rgba(255,255,255,0.8)", borderRadius: "14px", overflow: "hidden", background: "rgba(255,255,255,0.86)", backdropFilter: "blur(14px)", WebkitBackdropFilter: "blur(14px)", boxShadow: "0 8px 24px rgba(0,0,0,0.08)", flex: "0 0 auto" }}>
                             {" "}
                             <div style={{ padding: "10px 14px", borderBottom: "1px solid rgba(0,0,0,0.06)", display: "flex", alignItems: "baseline", justifyContent: "space-between", gap: "8px" }}>
                               <span style={{ fontWeight: "600" }}>
-                                {"Intervenções"}
+                                {"Intervenções"}<Selo id="simOpcoes" />
                               </span>
                               <span style={{ fontSize: "11px", color: "#8E8E93" }}>
                                 {"passe o mouse para comparar"}
@@ -1496,7 +1470,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ display: "flex", alignItems: "center", gap: "6px", flexWrap: "wrap" }}>
                               <span style={{ fontWeight: "600" }}>
-                                {"Resultado Esperado"}
+                                {"Resultado Esperado"}<Selo id="calcResultado" />
                               </span>
                               {v.simIsPreview ? (
                                 <>

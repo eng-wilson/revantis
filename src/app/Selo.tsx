@@ -1,0 +1,282 @@
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { createPortal } from 'react-dom';
+import '../styles/selos.css';
+
+/**
+ * Selos de transparência, os mesmos do protótipo no canvas.
+ *
+ * - IA (roxo, ✦): número que vem do modelo de triagem.
+ * - Cálculo (branco, ƒ): regra fixa, explicada no balão "Como calculamos".
+ * - Simulação (âmbar tracejado): dado de exemplo, com "Nesta demonstração" e "Na versão real".
+ *
+ * O balão abre ao passar o mouse, ao focar o selo (Tab) ou ao tocar nele.
+ */
+
+type Tipo = 'ia' | 'calc' | 'sim';
+
+type Def = {
+  tipo: Tipo;
+  titulo: string;
+  entrada?: string;
+  saida?: string;
+  texto?: ReactNode;
+  formulas?: string[];
+  demo?: string;
+  real?: string;
+  nota?: string;
+};
+
+const ENTRADA_MODELO =
+  'produção mensal da ANP, curva de declínio do próprio poço, poços semelhantes e histórico de intervenções.';
+const NOTA_IA = 'Nesta demonstração os números são de exemplo; na entrega, vêm da saída do modelo.';
+
+const SELOS = {
+  // IA
+  iaFila: {
+    tipo: 'ia', titulo: 'Ordem da fila e potencial', entrada: ENTRADA_MODELO,
+    saida: 'ganho de produção estimado e prioridade de cada poço; a fila mostra os poços do maior para o menor.',
+  },
+  iaGanho: {
+    tipo: 'ia', titulo: 'Como a IA estima o ganho', entrada: ENTRADA_MODELO,
+    saida: 'quanto óleo o poço volta a produzir se a causa for resolvida, com a faixa provável do cenário pessimista ao otimista.',
+  },
+  iaPosicao: {
+    tipo: 'ia', titulo: 'Posição na fila e ganho', entrada: ENTRADA_MODELO,
+    saida: 'ganho estimado para este poço, com faixa provável, e a posição dele na fila de prioridade.',
+  },
+  iaGanhoEsperado: {
+    tipo: 'ia', titulo: 'Ganho esperado', entrada: ENTRADA_MODELO,
+    saida: 'ganho estimado pelo modelo para este poço, o mesmo do ranking.',
+  },
+
+  // Cálculo
+  calcMotivo: {
+    tipo: 'calc', titulo: 'Como calculamos o motivo',
+    texto: (
+      <>
+        Comparamos a última produção mensal da ANP com a curva de Arps do próprio poço. Se a ANP marca o poço como
+        fechado, o motivo é <i>produção interrompida</i>; se produz abaixo da curva, <i>produção abaixo da curva</i>.
+        Depois olhamos os poços semelhantes do mesmo campo: se metade ou mais também está abaixo da própria curva, o
+        motivo vira <i>queda também nos vizinhos</i>, sinal de problema no reservatório e não no poço.
+      </>
+    ),
+    formulas: ['desvio = (produção real − curva) ÷ curva'],
+  },
+  calcCurva: {
+    tipo: 'calc', titulo: 'Como calculamos a curva',
+    texto: 'Linha cheia: produção mensal de óleo declarada à ANP. Linha tracejada: curva de declínio de Arps, ajustada ao histórico do poço antes do problema. A distância entre as duas é a produção que está faltando.',
+    formulas: ['q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)'],
+  },
+  calcProxPasso: {
+    tipo: 'calc', titulo: 'Como escolhemos o próximo passo',
+    texto: 'Regra fixa a partir do motivo: se os poços semelhantes caíram junto, a sugestão é avaliar o reservatório antes de intervir no poço. Caso contrário, investigar a causa da parada ou da queda na ficha do poço.',
+  },
+  calcArps: {
+    tipo: 'calc', titulo: 'Como calculamos a curva de Arps',
+    texto: 'É o declínio que o poço teria sem o problema, ajustado ao histórico de produção da ANP antes da queda, com declínio de 19,5% ao ano. A faixa cinza é a metade central dos poços vizinhos no mesmo mês. A diferença mostrada no gráfico é a produção real menos a curva.',
+    formulas: ['q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)', 'diferença = real − curva'],
+  },
+  calcResultado: {
+    tipo: 'calc', titulo: 'Como calculamos o resultado',
+    texto: 'Ganho: ganho se der certo × chance de sucesso. Óleo em 12 meses: produção recuperada mês a mês, com declínio de 19,5% ao ano e zero nos dias de sonda, × chance. Saldo: óleo × preço do barril (premissa US$ 70) − custo da intervenção. Se paga em: mês em que o saldo acumulado passa de zero.',
+    formulas: ['saldo = Σ (óleo do mês × chance × US$ 70) − custo'],
+  },
+  calcSucesso: {
+    tipo: 'calc', titulo: 'Como calculamos a taxa de sucesso',
+    texto: 'Uma intervenção conta como resolvida se, 3 meses depois, o óleo voltou a pelo menos 90% da curva de antes do problema. Em serviços de água, se o corte de água caiu 5 pontos. Só entram intervenções com pelo menos 3 meses de produção depois.',
+    formulas: ['taxa = resolvidas ÷ avaliadas'],
+  },
+
+  // Simulação
+  simAssistente: {
+    tipo: 'sim', titulo: 'Assistente',
+    demo: 'respostas prontas, escolhidas por palavras-chave da pergunta.',
+    real: 'um modelo de linguagem que consulta os dados do poço e cita as fontes.',
+  },
+  simCenario: {
+    tipo: 'sim', titulo: 'Cenário da intervenção',
+    demo: 'a curva projetada usa ganho, chance e dias de sonda de uma base de casos fictícia.',
+    real: 'medianas das intervenções do mesmo tipo nos relatórios da operadora.',
+  },
+  simScada: {
+    tipo: 'sim', titulo: 'Leituras de SCADA',
+    demo: 'nível do fluido, enchimento da bomba e corrente do motor são valores de exemplo.',
+    real: 'leituras do SCADA da operadora a cada 15 minutos, depois da integração.',
+  },
+  simOpcoes: {
+    tipo: 'sim', titulo: 'Opções de intervenção',
+    demo: 'ganho, chance, custo e dias de sonda vêm de uma base de casos fictícia.',
+    real: 'medianas das intervenções do mesmo tipo nos relatórios da operadora.',
+    nota: 'O cálculo de payback e saldo é real; só as entradas são de exemplo.',
+  },
+  simCarteira: {
+    tipo: 'sim', titulo: 'Carteira de intervenções',
+    demo: 'poços, etapas, prazos e próximas ações são de exemplo.',
+    real: 'integração com o sistema de ordens de serviço da operadora. O ganho de cada poço vem do modelo de triagem.',
+  },
+  simProgresso: {
+    tipo: 'sim', titulo: 'Progresso da intervenção',
+    demo: 'etapas, datas e documentos são de exemplo.',
+    real: 'histórico de cada etapa registrado pela equipe.',
+  },
+  simCasos: {
+    tipo: 'sim', titulo: 'Casos parecidos',
+    demo: 'taxa de sucesso e custo calculados sobre uma base fictícia.',
+    real: 'intervenções do mesmo tipo nos relatórios da operadora.',
+  },
+  simHipoteses: {
+    tipo: 'sim', titulo: 'Hipóteses',
+    demo: 'hipóteses escritas para a demonstração.',
+    real: 'registradas pela engenharia durante a investigação.',
+  },
+  simEtapas: {
+    tipo: 'sim', titulo: 'Etapas do serviço',
+    demo: 'andamento, custos e ocorrências são de exemplo.',
+    real: 'boletins diários da sonda e da prestadora.',
+  },
+  simPos: {
+    tipo: 'sim', titulo: 'Desempenho pós-intervenção',
+    demo: 'a curva observada foi gerada para a demonstração.',
+    real: 'produção medida depois da partida (teste de produção e ANP).',
+  },
+  simPendencias: {
+    tipo: 'sim', titulo: 'Pendências e dependências',
+    demo: 'listas de exemplo; marcar uma pendência só muda a tela.',
+    real: 'tarefas e aprovações do fluxo da operadora.',
+  },
+  simSondas: {
+    tipo: 'sim', titulo: 'Cronograma de sondas',
+    demo: 'frota e programação de exemplo.',
+    real: 'programação de sondas da operadora.',
+  },
+  simBase: {
+    tipo: 'sim', titulo: 'Base histórica',
+    demo: 'as intervenções e os resultados desta tela são fictícios.',
+    real: 'relatórios de intervenção da operadora cruzados com a produção da ANP.',
+  },
+  simLicao: {
+    tipo: 'sim', titulo: 'Lição do caso',
+    demo: 'texto escrito para a demonstração.',
+    real: 'lição registrada pela engenharia ao encerrar o caso.',
+  },
+  simConfianca: {
+    tipo: 'sim', titulo: 'Confiança do ranking',
+    demo: 'correlação e erro são valores de exemplo.',
+    real: 'teste retroativo do modelo: ganho previsto contra o ganho real 3 meses depois da intervenção.',
+  },
+} satisfies Record<string, Def>;
+
+export type SeloId = keyof typeof SELOS;
+
+const NOME: Record<Tipo, string> = { ia: 'IA', calc: 'Cálculo', sim: 'Simulação' };
+
+function Icone({ tipo }: { tipo: Tipo }) {
+  if (tipo === 'calc') {
+    return (
+      <span aria-hidden="true" className="rv-fx">
+        ƒ
+      </span>
+    );
+  }
+  if (tipo === 'ia') {
+    return (
+      <svg width="10" height="10" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true" style={{ marginRight: 3 }}>
+        <path d="M8 1l1.7 4.6L14 7.3l-4.3 1.7L8 13.6 6.3 9 2 7.3l4.3-1.7z" />
+      </svg>
+    );
+  }
+  return null;
+}
+
+const LARGURA = 288;
+const MARGEM = 8;
+
+/**
+ * O balão vai para o <body> (portal) com position:fixed. Assim nenhum cartão com
+ * overflow:hidden, transform ou backdrop-filter corta o balão. Abre embaixo do selo e
+ * sobe quando falta espaço; fica sempre dentro da janela.
+ */
+export function Selo({ id }: { id: SeloId }) {
+  const d: Def = SELOS[id];
+  const ref = useRef<HTMLSpanElement>(null);
+  const popRef = useRef<HTMLSpanElement>(null);
+  const [aberto, setAberto] = useState(false);
+  const [lugar, setLugar] = useState<{ top: number; left: number } | null>(null);
+
+  const posicionar = () => {
+    if (!ref.current || !popRef.current) return;
+    const a = ref.current.getBoundingClientRect();
+    const h = popRef.current.offsetHeight;
+    const left = Math.min(Math.max(MARGEM, a.left), window.innerWidth - Math.min(LARGURA, window.innerWidth - 2 * MARGEM) - MARGEM);
+    const cabeEmbaixo = a.bottom + 6 + h <= window.innerHeight - MARGEM;
+    const top = cabeEmbaixo ? a.bottom + 6 : Math.max(MARGEM, a.top - 6 - h);
+    setLugar({ top, left });
+  };
+
+  // Mede o balão já renderizado (invisível) e só então o mostra no lugar certo.
+  useLayoutEffect(() => { if (aberto && !lugar) posicionar(); });
+
+  // Com o balão aberto, rolar a página ou redimensionar a janela leva o balão junto com o selo.
+  useEffect(() => {
+    if (!aberto) return;
+    window.addEventListener('scroll', posicionar, true);
+    window.addEventListener('resize', posicionar);
+    return () => {
+      window.removeEventListener('scroll', posicionar, true);
+      window.removeEventListener('resize', posicionar);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [aberto]);
+
+  const abrir = () => { setLugar(null); setAberto(true); };
+  const fechar = () => setAberto(false);
+
+  return (
+    <span
+      ref={ref}
+      className="rv-help"
+      tabIndex={0}
+      aria-label={NOME[d.tipo] + '. ' + d.titulo}
+      onMouseEnter={abrir}
+      onMouseLeave={fechar}
+      onFocus={abrir}
+      onBlur={fechar}
+      onClick={(e) => {
+        // Dentro de botões e linhas clicáveis, o toque no selo só abre o balão.
+        e.stopPropagation();
+        e.preventDefault();
+        if (!aberto) abrir();
+      }}
+    >
+      <span className={'rv-tg rv-tg-' + d.tipo}>
+        <Icone tipo={d.tipo} />
+        {NOME[d.tipo]}
+        <svg width="10" height="10" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true" style={{ marginLeft: 4, opacity: 0.85 }}>
+          <circle cx="8" cy="8" r="6.5" />
+          <path d="M8 7.2v4M8 4.8v.01" />
+        </svg>
+      </span>
+      {aberto
+        ? createPortal(
+            <span
+              ref={popRef}
+              className="rv-pop"
+              role="tooltip"
+              style={{ top: lugar?.top ?? 0, left: lugar?.left ?? 0, visibility: lugar ? 'visible' : 'hidden' }}
+            >
+              <b>{d.titulo}</b>
+              {d.entrada ? (<><span className="rv-k">Entrada</span>{d.entrada}</>) : null}
+              {d.saida ? (<><span className="rv-k">Saída</span>{d.saida}</>) : null}
+              {d.texto}
+              {d.formulas?.map((f) => <span key={f} className="rv-f">{f}</span>)}
+              {d.demo ? (<><span className="rv-k">Nesta demonstração</span>{d.demo}</>) : null}
+              {d.real ? (<><span className="rv-k">Na versão real</span>{d.real}</>) : null}
+              {d.nota ? <span className="rv-note">{d.nota}</span> : null}
+              {d.tipo === 'ia' ? <span className="rv-note">{NOTA_IA}</span> : null}
+            </span>,
+            document.body,
+          )
+        : null}
+    </span>
+  );
+}

@@ -2,6 +2,7 @@
 /* Gerado a partir do protótipo (canvas "Maple", ChatIA.dc.html) e ajustado à mão.
    O template e a lógica seguem o protótipo à risca para manter a paridade visual. */
 import { Fragment } from 'react';
+import { Selo } from '../app/Selo';
 import { DCLogic } from '../app/dc';
 
 const css = "body{margin:0}\n@keyframes chatDot{0%,80%,100%{opacity:.25}40%{opacity:1}}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}";
@@ -30,7 +31,7 @@ class ChatIA extends DCLogic {
     const S = {
       anp: { t: '[1] ANP · produção mensal até out/26' },
       sop: { t: '[2] Operadora · relatórios SOP' },
-      idx: { t: '[3] Maple · índice de prioridade' },
+      idx: { t: '[3] Revantis · índice de prioridade' },
       lib: { t: '[4] Biblioteca de casos (220 trocas de bomba)' },
       scada: { t: '[5] SCADA · prévia, leitura a cada 15 min' },
       prem: { t: '[6] Premissas v4 · barril a US$ 70' }
@@ -66,7 +67,7 @@ class ChatIA extends DCLogic {
     }
     if (has('vizinh', 'reservat', 'campo caiu', 'area')) {
       const x = w || W[5];
-      return { text: 'Nos poços parecidos com o ' + x.n + ' no ' + x.f + ', a maioria segue dentro da própria curva nos últimos 12 meses. Isso indica problema no próprio poço, e não no reservatório [1].\n\nQuando os vizinhos caem juntos, o Maple avisa para investigar a área antes de mexer no poço.', src: [S.anp] };
+      return { text: 'Nos poços parecidos com o ' + x.n + ' no ' + x.f + ', a maioria segue dentro da própria curva nos últimos 12 meses. Isso indica problema no próprio poço, e não no reservatório [1].\n\nQuando os vizinhos caem juntos, a Revantis avisa para investigar a área antes de mexer no poço.', src: [S.anp] };
     }
     if (has('histor', 'aconteceu', 'evento', 'caiu', 'por que', 'porque', 'motivo', 'causa')) {
       const x = w || W[5];
@@ -82,7 +83,7 @@ class ChatIA extends DCLogic {
     if (well) {
       return { text: well.n + ' · ' + well.f + ' · ' + well.m + '\n\n• ' + well.rank + 'º na fila (índice ' + well.prio + ')\n• Status ANP: ' + well.anp.toLowerCase() + ' [1]\n• ' + well.r + ' [1]\n• Ganho estimado: ' + well.g + ' bbl/dia, confiança ' + well.c.toLowerCase() + ' [3]\n• Causa provável: ' + well.cause + ' [2]', src: [S.anp, S.sop, S.idx] };
     }
-    return { text: 'Não encontrei isso nos dados do Maple. Posso responder sobre a fila de prioridade, um poço específico (ex.: A-077), as intervenções e o retorno delas, o histórico do B-036 e os sinais de SCADA.', src: [] };
+    return { text: 'Não encontrei isso nos dados da Revantis. Posso responder sobre a fila de prioridade, um poço específico (ex.: A-077), as intervenções e o retorno delas, o histórico do B-036 e os sinais de SCADA.', src: [] };
   }
   ask(q) {
     const text = String(q || '').trim();
@@ -180,7 +181,7 @@ ChatIA.prototype.template = function (v) {
                 <div style={{ flex: "1", minWidth: "0" }}>
                   {" "}
                   <div style={{ fontWeight: "600", fontSize: "14px" }}>
-                    {"Assistente Revantis"}
+                    {"Assistente Revantis"}<Selo id="simAssistente" />
                   </div>
                   {" "}
                   <div style={{ fontSize: "11px", color: "#6E6E73", whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>

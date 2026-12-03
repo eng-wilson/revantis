@@ -1,0 +1,59 @@
+/* Tokens do handoff (seção "Design tokens"). As telas portadas ainda usam os
+   valores literais do protótipo; os tokens ficam aqui para os componentes novos. */
+:root {
+  --color-accent: #c9202d;
+  --shadow-accent: 0 2px 8px rgba(201, 32, 45, 0.28);
+  --color-text: #1d1d1f;
+  --color-text-strong: #202020;
+  --color-text-2: #3c3c43;
+  --color-text-muted: #6e6e73;
+  --color-text-subtle: #8e8e93;
+  --color-text-disabled: #aeaeb2;
+
+  --bg-app: #edeff1;
+  --bg-window: #ffffff;
+  --bg-titlebar: #f6f6f8;
+  --bg-sidebar: #f7f7f7;
+  --bg-subtle: #f7f7f9;
+  --bg-inspector: #fbfbfb;
+  --bg-map: #eef0f3;
+  --bg-scene: #f5f6f8;
+  --bg-segment: #ededf0;
+
+  --border: #e3e3e8;
+  --border-soft: #edeff1;
+  --border-control: #d9d9de;
+  --border-window: rgba(0, 0, 0, 0.14);
+
+  --color-success: #217a43;
+  --bg-success: #e9f4ec;
+  --color-danger: #b42318;
+  --bg-danger: rgba(180, 35, 24, 0.1);
+  --color-warning: #a15c08;
+  --bg-warning: rgba(161, 92, 8, 0.12);
+  --color-info: #2563a9;
+  --bg-info: #eaf1f9;
+  --color-ai: #6255b8;
+  --bg-ai: rgba(98, 85, 184, 0.12);
+  --color-neutral: #48484d;
+  --bg-neutral: #efeff2;
+
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: 12px;
+  --radius-2xl: 14px;
+  --radius-pill: 999px;
+
+  --shadow-window: 0 24px 60px rgba(0, 0, 0, 0.18);
+  --shadow-panel: 0 10px 30px rgba(0, 0, 0, 0.1);
+  --shadow-control: 0 1px 3px rgba(0, 0, 0, 0.16);
+  --shadow-segment: 0 1px 2px rgba(0, 0, 0, 0.12), 0 0 0 0.5px rgba(0, 0, 0, 0.06);
+  --shadow-popover: 0 6px 20px rgba(0, 0, 0, 0.18);
+  --shadow-menu: 0 12px 32px rgba(0, 0, 0, 0.16);
+  --shadow-sheet: 0 24px 60px rgba(0, 0, 0, 0.25);
+  --scrim: rgba(0, 0, 0, 0.28);
+
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter', 'Helvetica Neue', sans-serif;
+}

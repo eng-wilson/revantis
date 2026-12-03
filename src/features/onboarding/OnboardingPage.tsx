@@ -22,7 +22,9 @@ body{margin:0;font-family:${FONT};-webkit-font-smoothing:antialiased;background:
 @keyframes obIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
 @keyframes obBar{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 @keyframes obSpin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.ob-fade{animation:none}}
+@keyframes obMsg{0%{opacity:0;transform:translateY(4px)}12%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-4px)}}
+@keyframes obVai{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}
+@media (prefers-reduced-motion:reduce){.ob-fade{animation:none}.ob-msg{animation:none!important}.ob-vai{animation:none!important}}
 `;
 
 export function Marca({ size = 24 }: { size?: number }) {
@@ -71,6 +73,39 @@ const NIVEIS = [
   { n: 2, tag: 'importar arquivos', t: 'Importar dados da empresa', d: 'Arraste BMP, testes de produção, planilhas de custo e ordens de serviço que vocês já produzem.', ganho: 'triagem com testes e custos reais', on: false },
   { n: 3, tag: 'somente leitura', t: 'Conectar sistemas industriais', d: 'SCADA, historiador ou software de produção via OPC UA ou API. Nunca enviamos comandos.', ganho: 'sinais em tempo real e diagnóstico', on: false },
 ];
+
+const MSG_MS = 1800;
+/** Enquanto o resumo da operadora não chega: mensagens que se revezam dizendo o que está sendo consultado. */
+function CarregandoResumo({ op }: { op: string }) {
+  const msgs = [
+    'Consultando a ANP sobre a ' + op + '…',
+    'Lendo a produção mensal de cada campo…',
+    'Contando os poços com produção no último mês…',
+    'Somando os poços produtores do ano…',
+    'Buscando as intervenções registradas…',
+    'Conferindo o último mês publicado…',
+  ];
+  const [k, setK] = useState(0);
+  useEffect(() => {
+    const t = setInterval(() => setK((x) => x + 1), MSG_MS);
+    return () => clearInterval(t);
+  }, []);
+  const msg = msgs[k % msgs.length];
+  return (
+    <div role="status" aria-live="polite" style={{ minHeight: '150px', borderRadius: '12px', background: MINERAL, border: '1px solid ' + CLAY, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px', padding: '20px' }}>
+      <span aria-hidden="true" style={{ width: '22px', height: '22px', borderRadius: '50%', border: '2.5px solid ' + CLAY, borderTopColor: RED, animation: 'obSpin .8s linear infinite' }}></span>
+      <span key={k} className="ob-msg" style={{ fontSize: '13.5px', fontWeight: 600, color: CARBON, textAlign: 'center', animation: 'obMsg ' + MSG_MS + 'ms ease-in-out both' }}>
+        {msg}
+      </span>
+      <span aria-hidden="true" style={{ position: 'relative', width: '160px', height: '3px', borderRadius: '2px', background: CLAY, overflow: 'hidden' }}>
+        <span className="ob-vai" style={{ position: 'absolute', top: 0, bottom: 0, width: '40%', borderRadius: '2px', background: RED, animation: 'obVai 1.2s ease-in-out infinite' }}></span>
+      </span>
+      <span style={{ fontSize: '12px', color: STEEL, textAlign: 'center' }}>
+        {'A primeira consulta leva alguns segundos; depois fica guardada.'}
+      </span>
+    </div>
+  );
+}
 
 const rotulo = { fontSize: '11px', fontWeight: 600, letterSpacing: '0.6px', textTransform: 'uppercase' as const, color: STEEL };
 
@@ -173,6 +208,7 @@ export default function OnboardingPage() {
                 </span>
               </span>
             </div>
+            {!r && !resumo.isError ? <CarregandoResumo key={op} op={op} /> : (
             <div key={op} className="ob-fade" style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '1px', background: CLAY, borderRadius: '12px', overflow: 'hidden' }}>
               {[
                 [r ? r.campos + (r.camposMais ? '+' : '') : '…', 'campos produzindo em ' + mesR],
@@ -190,11 +226,13 @@ export default function OnboardingPage() {
                 </div>
               ))}
             </div>
+            )}
             {resumo.isError && !r ? (
               <span style={{ fontSize: '12.5px', color: RED }}>
                 {'Não foi possível consultar a ANP agora. Tente de novo em instantes.'}
               </span>
             ) : null}
+            {r ? (
             <p style={{ margin: 0, fontSize: '12.5px', color: STEEL, lineHeight: 1.55 }}>
               {'Último mês publicado: '}
               <b style={{ color: CARBON }}>
@@ -206,6 +244,7 @@ export default function OnboardingPage() {
               </i>
               {', não o estado do poço hoje.'}
             </p>
+            ) : null}
           </section>
         </div>
 

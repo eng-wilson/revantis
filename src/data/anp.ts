@@ -4,7 +4,7 @@
  */
 import { useQueries, useQuery, type QueryClient } from '@tanstack/react-query';
 import { useSyncExternalStore } from 'react';
-import { api } from '../api';
+import { ApiError, api } from '../api';
 import type { Intervencao, Producao } from '../api';
 
 // ---------- operadora escolhida (guardada no navegador) ----------
@@ -57,7 +57,12 @@ export const nf = (n: number, casas = 1) => n.toLocaleString('pt-BR', { minimumF
 
 // ---------- busca e resumo de operadoras ----------
 
-export const OPERADORAS_SUGERIDAS = ['3R POTIGUAR', 'ORIGEM', 'PETROBRAS', '3R BAHIA', 'SEACREST'];
+// Nomes exatos de operador_atual: os filtros do backend são por busca parcial, e o de poços por operadora é exato.
+export const OPERADORAS_SUGERIDAS = ['3R POTIGUAR', 'ORIGEM', 'PETROBRAS', '3R BAHIA', 'CARMO'];
+
+/** Compara nomes da ANP sem diferenciar maiúsculas nem acentos ("3R Potiguar" = "3R POTIGUAR"). */
+const normal = (s?: string | null) => (s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toUpperCase().trim();
+export const mesmoNome = (a?: string | null, b?: string | null) => normal(a) === normal(b);
 
 /** Operadoras cujo nome contém o texto (a partir de uma amostra de poços). */
 export function useBuscaOperadoras(texto: string) {
@@ -78,8 +83,9 @@ export interface ResumoOperadora {
   nome: string;
   bacia: string;
   estado: string;
+  /** Poços produtores no ano atual (um por poço). */
   pocos: number;
-  intervencoes: number;
+  /** Poços da operadora com óleo ou água no último mês publicado. */
   produzindo: number;
   campos: number;
   camposMais: boolean;
@@ -96,28 +102,66 @@ const resumoQuery = (nome: string, completo = true) => ({
     staleTime: 30 * 60_000,
     gcTime: 30 * 60_000,
     queryFn: async ({ signal }: { signal: AbortSignal }): Promise<ResumoOperadora> => {
-      const [sit, int, ult] = await Promise.all([
-        api.situacaoPocos.listar({ operadora: nome, limit: 1 }, { signal }),
-        completo ? api.intervencoes.listar({ operadora: nome, limit: 1 }, { signal }) : Promise.resolve({ total: 0, items: [] as Intervencao[] }),
+      const [sit, ult] = await Promise.all([
+        api.operadoras.pocos(nome, { limit: 500 }, { signal }),
         completo ? api.producao.listar({ operadora: nome, limit: 1 }, { signal }) : Promise.resolve({ total: 0, items: [] as Producao[] }),
       ]);
       const ultimoMes = mes(ult.items[0]?.periodo);
-      let produzindo = 0, campos = 0, camposMais = false;
+      let produzindo = 0, campos = 0, mesMais = false;
       if (completo && ultimoMes) {
+        // Último mês publicado: todas as páginas (o backend limita 500 por página) e só as linhas da operadora exata.
         const p = await api.producao.listar({ operadora: nome, periodo_inicio: ultimoMes + '-01', limit: 500 }, { signal });
-        produzindo = p.total;
-        campos = new Set(p.items.map((x) => x.campo)).size;
-        camposMais = p.total > p.items.length;
+        const resto = Math.min(19, Math.max(0, Math.ceil(p.total / 500) - 1));
+        const pags = await Promise.all(Array.from({ length: resto }, (_, i) => api.producao.listar({ operadora: nome, periodo_inicio: ultimoMes + '-01', limit: 500, offset: (i + 1) * 500 }, { signal })));
+        const linhas = [p, ...pags].flatMap((x) => x.items).filter((x) => mes(x.periodo) === ultimoMes);
+        const daOp = linhas.filter((x) => mesmoNome(x.operador, nome));
+        produzindo = new Set(daOp.filter((x) => (x.oleo_bbl_dia || 0) + (x.agua_bbl_dia || 0) > 0).map((x) => x.nome_poco_anp)).size;
+        campos = new Set(daOp.map((x) => x.campo)).size;
+        mesMais = p.total > [p, ...pags].reduce((a, x) => a + x.items.length, 0);
       }
-      const s0 = sit.items[0];
+      // Bacia e estado mais comuns entre os poços da operadora (a lista vem em ordem alfabética).
+      const moda = (v: (string | null | undefined)[]) => {
+        const n = new Map<string, number>();
+        for (const x of v) if (x) n.set(x, (n.get(x) || 0) + 1);
+        return [...n.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+      };
+      const bacia = moda(sit.items.map((x) => x.bacia)), estado = moda(sit.items.map((x) => x.estado));
       return {
-        nome, bacia: s0?.bacia ? titulo(s0.bacia) : '', estado: s0?.estado ? titulo(s0.estado) : '',
-        pocos: sit.total, intervencoes: int.total, produzindo, campos, camposMais, ultimoMes,
+        nome, bacia: bacia ? titulo(bacia) : '', estado: estado ? titulo(estado) : '',
+        pocos: sit.total, produzindo, campos, camposMais: mesMais, ultimoMes,
       };
     },
 });
 
-const titulo = (s: string) => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m) => m.toUpperCase()).replace(/\b(Do|Da|De|Dos|Das|E)\b/g, (m) => m.toLowerCase());
+/**
+ * Intervenções registradas na ANP em poços cuja operadora atual é esta.
+ * O filtro do backend é por busca parcial e também casa o operador da época: percorre
+ * todas as páginas e conta só as da operadora exata.
+ */
+export function useIntervencoesOperadora(nome: string) {
+  return useQuery(intervencoesOperadoraQuery(nome));
+}
+
+const MAX_PAGINAS = 100;
+const intervencoesOperadoraQuery = (nome: string) => ({
+  queryKey: ['anp', 'resumo', nome, 'intervencoes'],
+  staleTime: 30 * 60_000,
+  gcTime: 30 * 60_000,
+  queryFn: async ({ signal }: { signal: AbortSignal }): Promise<{ total: number; parcial: boolean }> => {
+    const conta = (its: Intervencao[]) => its.filter((x) => mesmoNome(x.operador_atual, nome)).length;
+    const p = await api.intervencoes.listar({ operadora: nome, limit: 500 }, { signal });
+    const nPag = Math.min(MAX_PAGINAS, Math.ceil(p.total / 500));
+    let total = conta(p.items);
+    // 6 páginas por vez para não sobrecarregar o backend
+    for (let i = 1; i < nPag; i += 6) {
+      const lote = await Promise.all(Array.from({ length: Math.min(6, nPag - i) }, (_, j) => api.intervencoes.listar({ operadora: nome, limit: 500, offset: (i + j) * 500 }, { signal })));
+      for (const x of lote) total += conta(x.items);
+    }
+    return { total, parcial: p.total > nPag * 500 };
+  },
+});
+
+export const titulo = (s: string) => s.toLowerCase().replace(/(^|\s|-)(\p{L})/gu, (m) => m.toUpperCase()).replace(/\b(Do|Da|De|Dos|Das|E)\b/g, (m) => m.toLowerCase());
 
 // ---------- cronograma de sondas ----------
 
@@ -139,7 +183,7 @@ const cronogramaQuery = (operadora: string, nDias = 14, nLinhas = 5) => ({
     gcTime: 30 * 60_000,
     queryFn: async ({ signal }: { signal: AbortSignal }): Promise<Cronograma> => {
       const p = await api.intervencoes.listar({ operadora, limit: 200 }, { signal });
-      const its = p.items.filter((x) => x.data_inicio && x.sonda && x.sonda !== 'POÇO SEM SONDA');
+      const its = p.items.filter((x) => mesmoNome(x.operador_atual, operadora) && x.data_inicio && x.sonda && x.sonda !== 'POÇO SEM SONDA');
       if (!its.length) return { dias: [], linhas: [], ate: '', total: 0 };
       // A lista vem pelos inícios mais recentes; a janela termina logo após o último início, onde há dados.
       const fimJanela = Math.max(...its.map((x) => Date.parse(x.data_inicio!))) + 2 * DIA;
@@ -214,7 +258,8 @@ export interface CasoANP {
 
 /** Só os campos usados no cálculo: deixa o cache pequeno para guardar no navegador e na cópia embutida. */
 export type IntervLeve = Pick<Intervencao, 'id' | 'nome_poco_anp' | 'campo' | 'objetivo' | 'sonda' | 'data_inicio' | 'data_termino' | 'dias_em_intervencao'>;
-export type ProdLeve = Pick<Producao, 'nome_poco_anp' | 'periodo' | 'oleo_bbl_dia' | 'agua_bbl_dia'>;
+/** Um mês do poço; `esperado` é a curva de Arps do backend ajustada só com os meses antes da intervenção. */
+export type ProdLeve = Pick<Producao, 'nome_poco_anp' | 'periodo' | 'oleo_bbl_dia' | 'agua_bbl_dia'> & { horas?: number | null; esperado?: number | null };
 
 const media = (v: number[]) => (v.length ? v.reduce((a, b) => a + b, 0) / v.length : 0);
 
@@ -238,7 +283,11 @@ function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMe
   const histM = Array.from({ length: 9 }, (_, k) => ponto(somaMeses(mIni, -(k + 4)))).filter((p) => p.oleo > 0);
   const antes = media(antesM.map((p) => p.oleo));
   const depois = media(depoisM.map((p) => p.oleo));
-  const referencia = Math.max(media(histM.map((p) => p.oleo)), antes);
+  // Referência: curva do backend ajustada antes da sonda (/pocos/{nome}/serie?ref=), nos meses depois do serviço.
+  // Sem curva (histórico curto), usa a média dos meses anteriores, como antes.
+  const esp = new Map(prod.filter((x) => x.esperado != null).map((x) => [mes(x.periodo), x.esperado!]));
+  const espDepois = depoisM.map((p) => esp.get(p.ym)).filter((v): v is number => v != null);
+  const referencia = espDepois.length ? media(espDepois) : Math.max(media(histM.map((p) => p.oleo)), antes);
   // Poço praticamente parado antes e depois: não diz nada sobre o serviço.
   if (Math.max(referencia, depois) < 1) return null;
   const corte = (ps: PontoMes[]) => {
@@ -263,7 +312,8 @@ function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMe
     dataIni: it.data_inicio!, dataFim: it.data_termino || it.data_inicio!, dias, mesIni: mIni, mesFim: mFim, serie,
     antes, depois, referencia, pctCurva, ganho: depois - antes, corteAntes: corte(antesM), corteDepois: corte(depoisM),
     custo, receita, custoPct, mesesObs,
-    res: referencia > 0 ? depois >= PREMISSAS.meta * referencia : depois > antes,
+    // compara o mesmo número que a tela mostra (arredondado)
+    res: referencia > 0 ? pctCurva >= PREMISSAS.meta * 100 : depois > antes,
     pagou: custoPct >= 100 ? true : mesesObs >= 12 ? false : null,
     rep, ateAgora: mesesObs < 12,
   };
@@ -271,7 +321,7 @@ function avaliar(it: IntervLeve, prod: ProdLeve[], todas: IntervLeve[], ultimoMe
 
 /** Restaurações recentes da operadora, cada uma com a produção do poço antes e depois. */
 // Os dados da ANP mudam no máximo uma vez por dia: guardamos por 30 min para a demo não esperar de novo.
-const GUARDA = { staleTime: 30 * 60_000, gcTime: 30 * 60_000 };
+export const GUARDA = { staleTime: 30 * 60_000, gcTime: 30 * 60_000 };
 const N_CASOS = 18;
 
 const baseCasosQuery = (operadora: string) => ({
@@ -282,18 +332,27 @@ const baseCasosQuery = (operadora: string) => ({
       api.producao.listar({ operadora, limit: 1 }, { signal }),
     ]);
     const todas: IntervLeve[] = int.items
-      .filter((x) => x.objetivo === 'Restauração')
+      .filter((x) => x.objetivo === 'Restauração' && mesmoNome(x.operador_atual, operadora))
       .map(({ id, nome_poco_anp, campo, objetivo, sonda, data_inicio, data_termino, dias_em_intervencao }) => ({ id, nome_poco_anp, campo, objetivo, sonda, data_inicio, data_termino, dias_em_intervencao }));
     return { todas, ultimoMes: mes(ult.items[0]?.periodo) };
   },
   ...GUARDA,
 });
 
-const producaoPocoQuery = (poco: string) => ({
-  queryKey: ['anp', 'producao-poco', poco],
+export const producaoPocoQuery = (poco: string, ref: string) => ({
+  queryKey: ['anp', 'producao-poco', poco, ref],
   queryFn: async ({ signal }: { signal: AbortSignal }): Promise<{ items: ProdLeve[] }> => {
-    const p = await api.producao.listar({ poco, limit: 120 }, { signal });
-    return { items: p.items.map(({ nome_poco_anp, periodo, oleo_bbl_dia, agua_bbl_dia }) => ({ nome_poco_anp, periodo, oleo_bbl_dia, agua_bbl_dia })) };
+    // a série começa 13 meses antes da intervenção: cobre o gráfico e o histórico da referência
+    let sr;
+    try {
+      sr = await api.pocos.serie(poco, { ref, de: somaMeses(ref, -13), horizonte: 0 }, { signal });
+    } catch (e) {
+      if (e instanceof ApiError && e.status === 404) return { items: [] };
+      throw e;
+    }
+    return {
+      items: sr.meses.map((x) => ({ nome_poco_anp: poco, periodo: x.mes + '-01', oleo_bbl_dia: x.oleo_bbl_dia ?? 0, agua_bbl_dia: x.agua_bbl_dia ?? 0, horas: x.horas_mes, esperado: x.esperado_bbl_dia })),
+    };
   },
   ...GUARDA,
 });
@@ -316,9 +375,10 @@ function selecionarCandidatos(todas: IntervLeve[], ultimoMes: string, n: number)
 export async function preCarregarANP(qc: QueryClient, operadora: string) {
   qc.prefetchQuery(cronogramaQuery(operadora));
   qc.prefetchQuery(resumoQuery(operadora, true));
+  qc.prefetchQuery(intervencoesOperadoraQuery(operadora));
   try {
     const base = await qc.fetchQuery(baseCasosQuery(operadora));
-    for (const c of selecionarCandidatos(base.todas, base.ultimoMes, N_CASOS)) qc.prefetchQuery(producaoPocoQuery(c.nome_poco_anp!));
+    for (const c of selecionarCandidatos(base.todas, base.ultimoMes, N_CASOS)) qc.prefetchQuery(producaoPocoQuery(c.nome_poco_anp!, mes(c.data_inicio)));
   } catch {
     // a tela de Resultados tenta de novo e mostra o erro
   }
@@ -330,8 +390,9 @@ export async function carregarTudoANP(qc: QueryClient, operadora: string) {
   await Promise.all([
     qc.fetchQuery(cronogramaQuery(operadora)),
     qc.fetchQuery(resumoQuery(operadora, true)),
+    qc.fetchQuery(intervencoesOperadoraQuery(operadora)),
     ...OPERADORAS_SUGERIDAS.slice(0, 3).map((o) => qc.fetchQuery(resumoQuery(o, false))),
-    ...selecionarCandidatos(base.todas, base.ultimoMes, N_CASOS).map((c) => qc.fetchQuery(producaoPocoQuery(c.nome_poco_anp!))),
+    ...selecionarCandidatos(base.todas, base.ultimoMes, N_CASOS).map((c) => qc.fetchQuery(producaoPocoQuery(c.nome_poco_anp!, mes(c.data_inicio)))),
   ]);
 }
 
@@ -340,7 +401,7 @@ export function useCasosANP(operadora: string, nCandidatos = N_CASOS) {
   const base = useQuery(baseCasosQuery(operadora));
   const ultimoMes = base.data?.ultimoMes || '';
   const candidatos = base.data ? selecionarCandidatos(base.data.todas, ultimoMes, nCandidatos) : [];
-  const prods = useQueries({ queries: candidatos.map((c) => producaoPocoQuery(c.nome_poco_anp!)) });
+  const prods = useQueries({ queries: candidatos.map((c) => producaoPocoQuery(c.nome_poco_anp!, mes(c.data_inicio))) });
   const prontos = prods.filter((q) => q.data).length;
   const casos: CasoANP[] = [];
   candidatos.forEach((c, i) => {

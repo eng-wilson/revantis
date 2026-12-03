@@ -50,13 +50,23 @@ const SELOS = {
   },
 
   // Cálculo
+  calcFila: {
+    tipo: 'calc', titulo: 'Como montamos a fila',
+    texto: 'Entram os poços produtores da operadora cuja curva de Arps do backend tem ajuste bom, fraco ou sem declínio (deixamos de fora histórico curto e poços sem produção), que a curva espera ao menos 3 bbl/dia no último mês publicado e que produzem menos de 80% disso. A fila mostra os 12 com maior ganho potencial, do maior para o menor.',
+    formulas: ['entra se óleo no último mês < 80% da curva', 'ordem = ganho potencial'],
+  },
+  calcGanho: {
+    tipo: 'calc', titulo: 'Como calculamos o ganho potencial',
+    texto: 'O backend ajusta uma curva de declínio de Arps (exponencial, hiperbólica ou plana) à produção mensal do poço na ANP. O ganho é quanto a curva espera no último mês publicado menos o que o poço produziu. A faixa depende da qualidade do ajuste: ±15% se boa, ±25% se sem declínio, ±35% se fraca.',
+    formulas: ['ganho = curva no último mês − óleo no último mês', 'faixa = ganho × (1 ± incerteza do ajuste)'],
+  },
   calcMotivo: {
     tipo: 'calc', titulo: 'Como calculamos o motivo',
     texto: (
       <>
         Comparamos a última produção mensal da ANP com a curva de Arps do próprio poço. Se a ANP marca o poço como
         fechado, o motivo é <i>produção interrompida</i>; se produz abaixo da curva, <i>produção abaixo da curva</i>.
-        Depois olhamos os poços semelhantes do mesmo campo: se metade ou mais também está abaixo da própria curva, o
+        Depois olhamos 6 poços do mesmo campo com produção parecida: se metade ou mais também caiu 15% ou mais em 6 meses, o
         motivo vira <i>queda também nos vizinhos</i>, sinal de problema no reservatório e não no poço.
       </>
     ),
@@ -64,8 +74,8 @@ const SELOS = {
   },
   calcCurva: {
     tipo: 'calc', titulo: 'Como calculamos a curva',
-    texto: 'Linha cheia: produção mensal de óleo declarada à ANP. Linha tracejada: curva de declínio de Arps, ajustada ao histórico do poço antes do problema. A distância entre as duas é a produção que está faltando.',
-    formulas: ['q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)'],
+    texto: 'Linha cheia: produção mensal de óleo declarada à ANP nos últimos 12 meses. Linha tracejada: curva de declínio de Arps calculada pelo backend para o poço (exponencial, hiperbólica ou plana). A distância entre as duas é a produção que está faltando.',
+    formulas: ['exponencial: q(t) = qᵢ · e^(−Dᵢ·t)', 'hiperbólica: q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)'],
   },
   calcProxPasso: {
     tipo: 'calc', titulo: 'Como escolhemos o próximo passo',
@@ -73,8 +83,8 @@ const SELOS = {
   },
   calcArps: {
     tipo: 'calc', titulo: 'Como calculamos a curva de Arps',
-    texto: 'É o declínio que o poço teria sem o problema, ajustado ao histórico de produção da ANP antes da queda, com declínio de 19,5% ao ano. A faixa cinza é a metade central dos poços vizinhos no mesmo mês. A diferença mostrada no gráfico é a produção real menos a curva.',
-    formulas: ['q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)', 'diferença = real − curva'],
+    texto: 'É o declínio esperado do poço, ajustado pelo backend à produção mensal da ANP: exponencial, hiperbólica ou plana, conforme o que melhor descreve o histórico. A legenda do gráfico mostra o modelo, o declínio anual e os meses do ajuste. A diferença no topo é a produção real menos a curva no último mês.',
+    formulas: ['exponencial: q(t) = qᵢ · e^(−Dᵢ·t)', 'hiperbólica: q(t) = qᵢ ÷ (1 + b·Dᵢ·t)^(1/b)', 'diferença = real ÷ curva − 1'],
   },
   calcResultado: {
     tipo: 'calc', titulo: 'Como calculamos o resultado',
@@ -83,8 +93,8 @@ const SELOS = {
   },
   calcSucesso: {
     tipo: 'calc', titulo: 'Como calculamos a taxa de sucesso',
-    texto: 'Tudo sai da produção mensal da ANP. Uma restauração conta como resolvida se a média de óleo nos 3 meses depois da sonda chega a pelo menos 90% da curva de antes do problema (média dos meses com produção entre 4 e 12 meses antes). Ganho é a média depois menos a média dos 3 meses antes. Volta à sonda é outra restauração no mesmo poço em até 12 meses. Só entram serviços com pelo menos 2 meses de produção depois.',
-    formulas: ['resolveu = óleo depois ≥ 90% da curva', 'ganho = óleo depois − óleo antes', 'taxa = resolvidas ÷ avaliadas'],
+    texto: 'Tudo sai da produção mensal da ANP. Uma restauração conta como resolvida se a média de óleo nos 3 meses depois da sonda chega a pelo menos 90% da curva "se nada fosse feito": a curva de Arps que o backend ajusta só com os meses antes da sonda (/pocos/{nome}/serie?ref=), nos mesmos meses. Sem curva (histórico curto), vale a média dos meses com produção entre 4 e 12 meses antes. Ganho é a média depois menos a média dos 3 meses antes. Volta à sonda é outra restauração no mesmo poço em até 12 meses. Só entram serviços com pelo menos 2 meses de produção depois.',
+    formulas: ['resolveu = óleo depois ≥ 90% da curva de antes da sonda', 'ganho = óleo depois − óleo antes', 'taxa = resolvidas ÷ avaliadas'],
   },
   calcCusto: {
     tipo: 'calc', titulo: 'Como calculamos o custo recuperado',

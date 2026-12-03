@@ -323,7 +323,7 @@ class WellPage extends DCLogic {
       rig, hook: seg(P(30, 48, 30), P(30, 48, 4)), crT: crown.T, crL: crown.L, crR: crown.R
     };
     // Sensores: marcador no equipamento + caixa de destaque + balão escuro (como no mapa)
-    const SN = [
+    const SN: any[] = [
       { k: 'func', short: 'Horas', label: 'Funcionamento', src: 'ANP', at: [30, 48.5, 5], hb: [28.4, 46.9, 0, 31.6, 50, 4.2], bad: true,
         v: { hoje: [Math.round(ag.horas) + ' h no mês', agMes + ' · ' + Math.round(ag.horas / 7.3) + '% do tempo', Math.round(ag.horas) + ' h'], durante: ['0 h', 'poço parado para a sonda', '0 h'], depois: ['~700 h/mês', 'sem paradas', '~700 h'] } },
       { k: 'cpm', short: 'CPM', label: 'Ciclos por minuto', src: 'SCADA', at: [42.5, 48.5, 17.5], hb: [28, 46.5, 1.2, 55, 50, 16.5], bad: false,
@@ -337,11 +337,47 @@ class WellPage extends DCLogic {
       { k: 'fill', short: 'Enchimento', label: 'Enchimento da bomba', src: 'SCADA', at: [34, 50, -25], hb: [28.6, 50, -26.6, 31.4, 50.4, -23.4], bad: true,
         v: { hoje: ['42%', 'normal: acima de 80%', '42%'], durante: ['—', 'coluna fora do poço', '—'], depois: [fillP + '%', 'normal: acima de 80%', fillP + '%'] } }
     ];
+    // Outros métodos: mesma cena completa do bombeio mecânico, com as leituras do equipamento de cada método.
+    // px = posição do marcador na cena (px de 1600×1000); hk = máscara de destaque da renderização base
+    // (null: destaca o equipamento de superfície); modelo = render com textura do componente.
+    if (!isBM) {
+      const daBM = (k, extra) => ({ ...SN.find((s) => s.k === k), ...extra });
+      const SUP = { pcp: { nome: 'Cabeçote de acionamento do BCP', candidatos: ['bcp-acionamento-detalhe', 'bcp-acionamento'] }, surg: { nome: 'Linha e válvulas de superfície', candidatos: ['tubulacoes-valvulas-valvula-detalhe', 'tubulacoes-valvulas-externo'] } }[pw.metodo] || null;
+      const PCAB = { pcp: [473, 454], bcs: [473, 454], surg: [470, 470] }[pw.metodo] || [473, 454];
+      const func = daBM('func', { px: PCAB, hk: null, modelo: SUP });
+      const oil = daBM('oil', { hk: 'oil', modelo: MODELO_DA_LEITURA.oil });
+      const POR = {
+        pcp: [func,
+          { k: 'rpm', short: 'Rotação', label: 'Rotação da haste', src: 'SCADA', px: [455, 228], hk: null, modelo: SUP, bad: false,
+            v: { hoje: ['180 rpm', 'set/26 · antes de fechar', '180 rpm'], durante: ['0 rpm', 'cabeçote desligado', '0 rpm'], depois: ['180 rpm', 'mesma rotação de antes', '180 rpm'] } },
+          { k: 'torque', short: 'Torque', label: 'Torque na haste', src: 'SCADA', px: [459, 344], hk: null, modelo: SUP, bad: true,
+            v: { hoje: ['1.150 N·m · +30%', 'atrito alto ou bomba gasta', '1.150 N·m'], durante: ['0 N·m', 'hastes paradas', '0 N·m'], depois: ['820 N·m', 'dentro do normal', '820 N·m'] } },
+          { k: 'motor', short: 'Motor', label: 'Corrente do motor', src: 'SCADA', px: [636, 317], hk: null, modelo: SUP, bad: true,
+            v: { hoje: ['24,6 A · oscila ±18%', 'esforço irregular', '24,6 A'], durante: ['0 A', 'desligado', '0 A'], depois: ['19,8 A · ±4%', 'estável', '19,8 A'] } },
+          oil, daBM('fluid', { hk: 'fluid', modelo: { nome: 'Poço em corte com BCP', candidatos: ['bcp-corte-detalhe', 'bcp-corte'] } })],
+        bcs: [func,
+          { k: 'hz', short: 'Frequência', label: 'Frequência do variador', src: 'SCADA', px: [591, 470], hk: null, modelo: null, bad: false,
+            v: { hoje: ['52 Hz', 'set/26 · antes de fechar', '52 Hz'], durante: ['0 Hz', 'variador desligado', '0 Hz'], depois: ['55 Hz', 'ajustada à vazão do poço', '55 Hz'] } },
+          { k: 'motor', short: 'Motor de fundo', label: 'Corrente do motor de fundo', src: 'SCADA', px: [500, 836], hk: 'fill', modelo: null, bad: true,
+            v: { hoje: ['38 A · +15%', 'carga acima do normal', '38 A'], durante: ['0 A', 'conjunto fora do poço', '0 A'], depois: ['31 A · estável', 'carga normal', '31 A'] } },
+          oil, daBM('fluid', { hk: 'fluid', modelo: null })],
+        surg: [func,
+          { k: 'pcab', short: 'Pressão', label: 'Pressão na cabeça do poço', src: 'SCADA', px: [462, 228], hk: null, modelo: SUP, bad: true,
+            v: { hoje: ['12 kgf/cm² · −35%', 'a pressão do poço está caindo', '12 kgf/cm²'], durante: ['—', 'poço fechado para a sonda', '—'], depois: ['18 kgf/cm²', 'pressão recuperada', '18 kgf/cm²'] } },
+          { k: 'choke', short: 'Choke', label: 'Abertura do choke', src: 'SCADA', px: [510, 335], hk: null, modelo: SUP, bad: false,
+            v: { hoje: ['32/64"', 'abertura de produção', '32/64"'], durante: ['fechado', 'poço fechado', 'fechado'], depois: ['24/64"', 'ajustada depois da intervenção', '24/64"'] } },
+          oil],
+      };
+      SN.splice(0, SN.length, ...(POR[pw.metodo] || [func, oil]));
+    }
+    const nSin = SN.length, nAnp = SN.filter((s) => s.src !== 'SCADA').length;
     if (isDur) SN.push({ k: 'rig', short: 'Sonda', label: 'Sonda no poço', src: 'Operadora', at: [30, 48, 35], hb: [26, 45, 0, 34, 50.5, 32.5], bad: false,
       v: { durante: [simDays + ' dias', 'custo de ' + fmt(simCost), simDays + ' dias'] } });
     const SCol = (s, locked) => locked ? '#979B9E' : isDep ? '#217A43' : isDur ? (s.k === 'rig' ? '#A15C08' : '#686B6E') : (s.bad ? '#C9202D' : '#686B6E');
-    const defK = isDur ? 'rig' : isDep ? 'oil' : (scada ? 'fill' : 'oil');
+    const defK = isDur ? 'rig' : isDep || !scada ? 'oil' : ['fill', 'fluid', 'pcab'].find((k) => SN.some((s) => s.k === k)) || 'oil';
     const actK = SN.some((s) => s.k === st.sens) ? st.sens : defK;
+    const actS = SN.find((s) => s.k === actK);
+    const compSel = isBM ? MODELO_DA_LEITURA[actK] : actS && 'modelo' in actS ? actS.modelo : MODELO_DA_LEITURA[actK === 'rig' ? 'rig' : ''];
     let tip = {}, hl = { T: '', L: '', R: '' }, hlC = '#686B6E';
     const smarks = SN.map((s) => {
       const locked = !scada && s.src === 'SCADA';
@@ -350,9 +386,10 @@ class WellPage extends DCLogic {
       // posições na renderização 3D (metros) → pixels da imagem 1600×1000
       const AT2 = { func: [-3, -8.9, 2.3], cpm: [-3, -4.7, 7.6], motor: [-3.05, 1.05, 2.0], oil: [-1.45, -8.9, 0.8], fluid: [-2.35, -8.9, isHoje ? -2.3 : isDur ? -1.4 : -4.4], fill: [-2.35, -8.9, -4.7], rig: [-2.85, -8.8, 10.4] };
       const a2 = AT2[s.k] || [0, 0, 0];
-      const mx = 40.312 * a2[0] + 40.312 * a2[1] + 953.1854, my = 20.7622 * a2[0] - 20.7622 * a2[1] - 48.8669 * a2[2] + 444.0427;
+      const [mx, my] = s.px || [40.312 * a2[0] + 40.312 * a2[1] + 953.1854, 20.7622 * a2[0] - 20.7622 * a2[1] - 48.8669 * a2[2] + 444.0427];
       if (on) {
-        hl = box(...s.hb); hlC = c;
+        if (s.hb) hl = box(...s.hb);
+        hlC = c;
         tip = { left: '6px', top: '8px', tf: 'none',
           label: s.label, chip: locked ? 'SCADA' : (isDep && s.k !== 'rig' ? 'Simulado' : s.src),
           val: locked ? 'Sem leitura hoje' : vv[0], sub: locked ? 'Disponível ao integrar o SCADA da operadora' : vv[1] };
@@ -369,22 +406,22 @@ class WellPage extends DCLogic {
     let head, txt;
     if (isHoje) {
       head = scada ? 'Diagnóstico com sensores.' : 'Diagnóstico só com ANP.';
-      txt = real ? (scada ? 'Prévia: com o SCADA da operadora, a ficha mostraria nível do fluido e enchimento da bomba para confirmar a causa da ' + (pw.anp === 'Fechado' ? 'parada.' : 'queda.') : 'Pela ANP: ' + f1d(ag.oleo) + ' bbl/dia e ' + Math.round(ag.horas) + ' h produzindo em ' + agMes + '. A causa continua hipótese até a operadora integrar os dados de campo.') : scada ? 'Em set/26 havia fluido sobrando, 380 m acima da bomba, e a bomba enchia só 42%: ela não dava conta do que o poço oferecia. Isso aponta para bomba gasta e reforça a troca da bomba.'
+      txt = real ? (scada ? 'Prévia: com o SCADA da operadora, a ficha mostraria ' + ({ pcp: 'nível do fluido, rotação e torque na haste', bcs: 'nível do fluido, frequência e corrente do motor de fundo', surg: 'pressão na cabeça e abertura do choke' }[pw.metodo] || 'nível do fluido e enchimento da bomba') + ' para confirmar a causa da ' + (pw.anp === 'Fechado' ? 'parada.' : 'queda.') : 'Pela ANP: ' + f1d(ag.oleo) + ' bbl/dia e ' + Math.round(ag.horas) + ' h produzindo em ' + agMes + '. A causa continua hipótese até a operadora integrar os dados de campo.') : scada ? 'Em set/26 havia fluido sobrando, 380 m acima da bomba, e a bomba enchia só 42%: ela não dava conta do que o poço oferecia. Isso aponta para bomba gasta e reforça a troca da bomba.'
         : 'Dá para ver o efeito: 1,1 bbl/dia e só 168 h produzindo em set/26, e o poço fechado em out/26. A causa continua hipótese até a operadora integrar os dados de campo.';
     } else if (isDur) {
       head = so.name + ': ' + simDays + ' dias de sonda.';
       txt = 'Produção zero nesse período e custo de ' + fmt(simCost) + '.' + (scada ? ' Com SCADA, a retomada é acompanhada em tempo real.' : '');
     } else {
       head = 'Com ' + so.name + ', se der certo:';
-      txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.' : '');
+      txt = 'o poço volta a ' + f1d(so.g) + ' bbl/dia de óleo. A chance é de ' + pctTxt + (so.n ? ' em ' + so.n + ' casos parecidos' : ' (sua estimativa)') + ', então o esperado é ' + f1d(so.g * so.p) + ' bbl/dia.' + (scada ? ({ pcp: ' Os sensores mostrariam rotação e torque estáveis e o fluido perto da bomba.', bcs: ' Os sensores mostrariam a corrente do motor estável e o fluido perto da bomba.', surg: ' Os sensores mostrariam a pressão na cabeça de volta ao normal.' }[pw.metodo] || ' Os sensores mostrariam a bomba enchendo e o fluido perto dela.') : '');
     }
     const scn = {
-      hk: isBM ? 'hk-' + phase + '-' + actK : 'hk-none', ph: phase, marks: isBM ? smarks : [], tip,
+      hk: isBM ? 'hk-' + phase + '-' + actK : actS && actS.hk ? 'hk-' + phase + '-' + actS.hk : 'hk-none', ph: phase, marks: smarks, tip,
+      destEq: !isBM && !!actS && actS.hk === null,
       // Componente da leitura selecionada, com textura (estilo detalhe da biblioteca 3D).
-      comp: isBM && MODELO_DA_LEITURA[actK] && escolherModelo(MODELO_DA_LEITURA[actK].candidatos) ? MODELO_DA_LEITURA[actK]
-        : pw.metodo === 'pcp' && escolherModelo(['bcp-rotor-detalhe', 'bcp-corte-detalhe']) ? { nome: 'Bomba de cavidades progressivas', candidatos: ['bcp-rotor-detalhe', 'bcp-corte-detalhe'] } : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
+      comp: compSel && escolherModelo(compSel.candidatos) ? compSel : null, hlT: hl.T, hlL: hl.L, hlR: hl.R, hlC, head, txt,
       when: isHoje ? 'última leitura: ' + agMes : isDur ? proxM + ' · ' + simDays + ' dias' : 'de ' + proxM + ' em diante · simulado',
-      cover: scada ? '6 de 6 sinais · prévia com SCADA' : '2 de 6 sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
+      cover: scada ? nSin + ' de ' + nSin + ' sinais · prévia com SCADA' : nAnp + ' de ' + nSin + ' sinais · só ANP', coverC: scada ? '#1E6B30' : '#8A4B00',
       aria: 'Esquema do poço. ' + head + ' ' + txt,
       fluidY: fluidY.toFixed(1), fluidH: (291 - fluidY).toFixed(1), fluidOp: scada ? 0.85 : 0.3, fluidQ: scada ? '' : '?', fluidTy: (fluidY + 4).toFixed(1),
       rodOp: isDur ? 0 : 1, pumpC: isDur ? '#C9202D' : isDep ? '#248A3D' : (scada ? '#C93400' : '#686B6E'),
@@ -1136,7 +1173,7 @@ WellPage.prototype.template = function (v) {
                             {" "}
                             <div style={{ position: "absolute", left: "calc((100% - 348px) / 2 + 166px)", top: "49%", width: v.simW, aspectRatio: "1.6", transform: v.simTf }}>
                               {" "}
-                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
+                              <CenaMetodo metodo={v.pMetodoK} fase={v.scn.ph} destacar={v.scn.destEq} alt={v.scn.aria + " Ilustração: " + v.pMetodo} />
                               {" "}
                               <div className={v.scn.hk} aria-hidden="true" style={{ position: "absolute", inset: "0", pointerEvents: "none" }}>
                                 <div className="hlv"></div>

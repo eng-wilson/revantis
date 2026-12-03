@@ -268,20 +268,27 @@ const caminhoTopo = (x: CanvasRenderingContext2D, d = 0) => {
   x.closePath();
 };
 
-async function compor(metodo: MetodoCena, fase: FaseCena): Promise<string> {
+type Cena = { cena: string; mascara: string | null };
+
+const url = async (c: HTMLCanvasElement, tipo: string) => {
+  const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, tipo, 0.9));
+  return blob ? URL.createObjectURL(blob) : c.toDataURL(tipo);
+};
+
+async function compor(metodo: MetodoCena, fase: FaseCena): Promise<Cena> {
   const [base, hoje, icone] = await Promise.all([carregar(BASE[fase]), carregar(BASE.hoje), metodo === 'bm' ? null : carregar(ICONE[metodo].src)]);
   const [c, x] = tela(W, H);
   x.drawImage(base, 0, 0);
-  if (metodo !== 'bm' && icone) trocarEquipamento(x, metodo, icone);
+  const eq = metodo !== 'bm' && icone ? trocarEquipamento(x, metodo, icone) : null;
   desenharDuto(x);
   if (fase === 'durante') sondaPorCima(x, base, hoje);
   desenharTanque(x);
-  const blob = await new Promise<Blob | null>((ok) => c.toBlob(ok, 'image/webp', 0.9));
-  return blob ? URL.createObjectURL(blob) : c.toDataURL();
+  // máscara do equipamento de superfície, para destacar em vermelho quando a leitura é dele
+  return { cena: await url(c, 'image/webp'), mascara: eq ? await url(eq, 'image/png') : null };
 }
 
 /** Tira o cavalo de pau, repinta o topo do bloco e assenta o equipamento do método sobre o revestimento. */
-function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCena, 'bm'>, icone: HTMLImageElement) {
+function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCena, 'bm'>, icone: HTMLImageElement): HTMLCanvasElement {
   const { L, B, R } = TOPO;
   // tira tudo o que está sobre o bloco, menos o revestimento e o recorte do canto
   x.save();
@@ -320,6 +327,9 @@ function trocarEquipamento(x: CanvasRenderingContext2D, metodo: Exclude<MetodoCe
   x.drawImage(sc, 0, 0);
   x.restore();
   x.drawImage(eq, ox, oy, 512 * s, 512 * s);
+  const [mc, mx] = tela(W, H);
+  mx.drawImage(eq, ox, oy, 512 * s, 512 * s);
+  return mc;
 }
 
 /** Durante: a sonda (o que muda da cena de hoje) volta por cima. */
@@ -344,7 +354,7 @@ function sondaPorCima(x: CanvasRenderingContext2D, base: HTMLImageElement, hoje:
   }
 }
 
-const cache = new Map<string, Promise<string>>();
+const cache = new Map<string, Promise<Cena>>();
 function cenaDoMetodo(metodo: MetodoCena, fase: FaseCena) {
   const k = metodo + '|' + fase;
   if (!cache.has(k)) cache.set(k, compor(metodo, fase));
@@ -356,18 +366,25 @@ function prepararCenas(metodo: MetodoCena) {
   for (const f of ['hoje', 'durante', 'depois'] as const) cenaDoMetodo(metodo, f).catch(() => {});
 }
 
-export default function CenaMetodo({ metodo, fase, alt }: { metodo: MetodoCena; fase: FaseCena; alt: string }) {
+export default function CenaMetodo({ metodo, fase, alt, destacar }: { metodo: MetodoCena; fase: FaseCena; alt: string; destacar?: boolean }) {
   const [src, setSrc] = useState<string | null>(null);
+  const [mascara, setMascara] = useState<string | null>(null);
   useEffect(() => {
     let vivo = true;
-    cenaDoMetodo(metodo, fase).then((u) => { if (vivo) setSrc(u); }, () => {});
+    cenaDoMetodo(metodo, fase).then((u) => { if (vivo) { setSrc(u.cena); setMascara(u.mascara); } }, () => {});
     prepararCenas(metodo);
     return () => { vivo = false; };
   }, [metodo, fase]);
   // até a composição ficar pronta, mantém a última cena; no bombeio mecânico, a renderização original
   const img = src || (metodo === 'bm' ? BASE[fase] : null);
+  const m = 'url(' + mascara + ')';
   return img ? (
-    <img src={img} alt={alt} draggable="false" style={{ width: '100%', height: 'auto', pointerEvents: 'none', display: 'block' }} />
+    <div style={{ position: 'relative' }}>
+      <img src={img} alt={alt} draggable="false" style={{ width: '100%', height: 'auto', pointerEvents: 'none', display: 'block' }} />
+      {mascara ? (
+        <div aria-hidden="true" style={{ position: 'absolute', inset: 0, pointerEvents: 'none', background: '#C9202D', mixBlendMode: 'multiply', opacity: destacar ? 0.85 : 0, transition: 'opacity .2s', WebkitMaskImage: m, maskImage: m, WebkitMaskSize: '100% 100%', maskSize: '100% 100%' }} />
+      ) : null}
+    </div>
   ) : (
     <div aria-hidden="true" style={{ width: '100%', aspectRatio: '1.6' }} />
   );

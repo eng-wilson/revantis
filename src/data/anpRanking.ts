@@ -11,6 +11,8 @@ import type { CurvaArps, Intervencao, PocoComCurva, SeriePoco, SituacaoPoco } fr
 import { GUARDA, mes, mesCurto, mesmoNome, nf, somaMeses, titulo } from './anp';
 
 export const N_FILA = 12;
+/** Por campo, a fila guarda os 10 primeiros: a aba do campo mostra estes em detalhe no mapa. */
+export const N_POR_CAMPO = 10;
 const JANELA = 6; // "há 6 meses" nos motivos e nos vizinhos
 /** Curvas que servem para priorizar. O backend pede para não usar o desvio de histórico curto. */
 const CURVA_VALIDA = new Set(['boa', 'ajuste_fraco', 'sem_declinio']);
@@ -45,8 +47,8 @@ export const confiancaDe = (q?: string | null): 'Alta' | 'Média' | 'Baixa' => (
 
 // ---------- base: todos os poços produtores com a curva do backend ----------
 
-/** p = poço, c = campo, a = óleo 6 meses antes, n = óleo no último mês (bbl/dia). */
-export interface PocoMes { p: string; c: string; a: number; n: number }
+/** p = poço, c = campo, a = óleo 6 meses antes, n = óleo no último mês (bbl/dia), x/y = longitude/latitude da base (ANP). */
+export interface PocoMes { p: string; c: string; a: number; n: number; x: number | null; y: number | null }
 
 /** Poço da fila, com o que a linha precisa (12 meses, curva e situação). */
 export interface PocoFila extends PocoMes {
@@ -55,6 +57,10 @@ export interface PocoFila extends PocoMes {
   ue: (number | null)[]; // curva nos 12 meses
   curva: CurvaArps;
   sit: string; met: string; ui: string; dui: string;
+  /** Posição na fila de toda a operadora (1 = maior ganho). */
+  g: number;
+  /** Está entre os N_FILA primeiros da operadora. */
+  top: boolean;
 }
 
 export interface BaseRanking { ultimoMes: string; mesAntes: string; pocos: PocoMes[]; fila: PocoFila[]; comQueda: number }
@@ -77,7 +83,8 @@ export const baseRankingQuery = (operadora: string) => ({
       if (!x.nome_poco_anp) continue;
       const porMes = new Map((x.ultimos_12_meses || []).map((y) => [y.mes, y]));
       const oleo = (ym: string) => porMes.get(ym)?.oleo_bbl_dia ?? 0;
-      const m: PocoMes = { p: x.nome_poco_anp, c: titulo(x.campo || ''), a: r2(oleo(mesAntes)), n: r2(oleo(ultimoMes)) };
+      const coord = (v?: number | null) => (v == null ? null : Math.round(v * 1e5) / 1e5);
+      const m: PocoMes = { p: x.nome_poco_anp, c: titulo(x.campo || ''), a: r2(oleo(mesAntes)), n: r2(oleo(ultimoMes)), x: coord(x.longitude_da_base), y: coord(x.latitude_da_base) };
       if (m.a >= 0.5 || m.n >= 0.5) pocos.push(m);
       const c = x.curva;
       if (!c || !CURVA_VALIDA.has(c.qualidade || '')) continue;
@@ -88,10 +95,20 @@ export const baseRankingQuery = (operadora: string) => ({
         u: meses12.map((ym) => r2(oleo(ym))),
         ue: meses12.map((ym) => { const v = porMes.get(ym)?.esperado_bbl_dia ?? esperadoEm(c, ym); return v == null ? null : r2(v); }),
         sit: x.situacao_do_poco || '', met: x.metodo_de_elevacao || '', ui: x.ultima_intervencao || '', dui: x.data_ultima_intervencao || '',
+        g: 0, top: false,
       });
     }
     cands.sort((u, v) => v.e - v.n - (u.e - u.n));
-    return { ultimoMes, mesAntes, pocos, fila: cands.slice(0, N_FILA), comQueda: cands.length };
+    // Fila: os N_FILA primeiros da operadora e, de cada campo, os N_POR_CAMPO primeiros.
+    const noCampo = new Map<string, number>();
+    const fila = cands.filter((c, i) => {
+      const k = noCampo.get(c.c) || 0;
+      noCampo.set(c.c, k + 1);
+      c.g = i + 1;
+      c.top = i < N_FILA;
+      return c.top || k < N_POR_CAMPO;
+    });
+    return { ultimoMes, mesAntes, pocos, fila, comQueda: cands.length };
   },
 });
 
@@ -188,6 +205,12 @@ export interface LinhaFila {
   internal: string;
   antes: number;
   agora: number;
+  /** Posição na fila de toda a operadora. */
+  pos: number;
+  /** Entre os N_FILA primeiros da operadora. */
+  top: boolean;
+  lon: number | null;
+  lat: number | null;
 }
 
 const pontosSpark = (v: (number | null)[], max: number) =>
@@ -238,6 +261,10 @@ export function montarLinha(c: PocoFila, ultimoMes: string): LinhaFila {
     internal: ui ? 'Última intervenção: ' + ui : 'Sem intervenção registrada na ANP',
     antes: c.a,
     agora: c.n,
+    pos: c.g,
+    top: c.top,
+    lon: c.x,
+    lat: c.y,
   };
 }
 
@@ -262,7 +289,7 @@ export function useRankingANP(operadora: string) {
   const b = base.data;
   // Deixa a ficha de cada poço da fila pronta antes do clique em "Investigar".
   const qc = useQueryClient();
-  useEffect(() => { if (b) for (const c of b.fila) qc.prefetchQuery(seriePocoQuery(c.p)); }, [b, qc]);
+  useEffect(() => { if (b) for (const c of b.fila) if (c.top) qc.prefetchQuery(seriePocoQuery(c.p)); }, [b, qc]);
   const linhas: LinhaFila[] = b ? b.fila.map((c) => montarLinha(c, b.ultimoMes)) : [];
   linhas.sort((u, v) => v.ganho - u.ganho);
   return {
@@ -282,7 +309,7 @@ export type RankingANP = ReturnType<typeof useRankingANP>;
 /** Para a cópia embutida e o pré-carregamento: base da fila e a série de cada poço da fila. */
 export async function carregarRankingANP(qc: QueryClient, operadora: string, esperar = true) {
   const b = await qc.fetchQuery(baseRankingQuery(operadora));
-  const ps = b.fila.map((c) => qc.fetchQuery(seriePocoQuery(c.p)));
+  const ps = b.fila.filter((c) => c.top).map((c) => qc.fetchQuery(seriePocoQuery(c.p)));
   if (esperar) await Promise.all(ps);
   else ps.forEach((p) => p.catch(() => {}));
 }

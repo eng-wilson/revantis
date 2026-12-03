@@ -11,7 +11,7 @@ import copia from './anp-copia.json';
 interface Item { k: QueryKey; d: unknown; t: number }
 interface Copia { v: number; geradoEm: string | null; itens: Item[] }
 
-const VERSAO = 4; // 4: Resultados com a curva antes da sonda (serie?ref=) e contagens exatas no resumo
+const VERSAO = 5; // 5: ranking com coordenadas dos poços e os 10 primeiros de cada campo
 const CHAVE = 'rv-anp-cache';
 const GUARDAR = new Set(['cronograma', 'intervencoes-base', 'producao-poco', 'resumo', 'ranking-curvas', 'serie-poco']);
 

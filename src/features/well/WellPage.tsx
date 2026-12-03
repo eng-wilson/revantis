@@ -1749,7 +1749,7 @@ function Aviso({ children, cor = '#686B6E' }) {
 function FichaReal({ nome, rk }) {
   const f = useFichaANP(nome);
   const linha = rk.linhas.find((l) => l.name === nome);
-  const pos = linha ? rk.linhas.indexOf(linha) + 1 : null;
+  const pos = linha ? linha.pos : null;
   const serie = f.serie.data;
   const chaveCurvas = JSON.stringify(f.curvasAntes);
   // eslint-disable-next-line react-hooks/exhaustive-deps

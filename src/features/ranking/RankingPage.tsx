@@ -11,6 +11,7 @@ import { DCLogic, s_ } from '../../app/dc';
 import { mesCurto, nf, useOperadora } from '../../data/anp';
 import { origemANP } from '../../data/anpCache';
 import { areaEntre, totalComQueda, useRankingANP, vizinhosDe } from '../../data/anpRanking';
+import { afastar, montarMapa } from './mapaCampos';
 
 const css = "body{margin:0;font-family:-apple-system,BlinkMacSystemFont,\"SF Pro Text\",\"Inter\",\"Helvetica Neue\",sans-serif;-webkit-font-smoothing:antialiased}\na{color:#2C2C2E;text-decoration:none}a:hover{color:#000000}\nbutton{font-family:inherit}\n.well{transition:transform .12s ease}\n.dot{transition:box-shadow .12s ease}\n.hl-ic{position:absolute;inset:0;background:#C9202D;mix-blend-mode:multiply;opacity:.85;pointer-events:none;-webkit-mask-size:100% 100%;mask-size:100% 100%;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat}\n.ic-bm{-webkit-mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp);mask-image:url(/blob/3555844eb10c766ee2b45fb9b00a9ee9.webp)}\n.ic-pcp{-webkit-mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp);mask-image:url(/blob/73230c77fa5a8212906bf278752c2cce.webp)}\n.ic-bcs{-webkit-mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp);mask-image:url(/blob/079cbec577bba53f37b6360ce3319a24.webp)}\n.ic-surg{-webkit-mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp);mask-image:url(/blob/575165c95d5416bc4682ff9c9f175acf.webp)}\n*{scrollbar-width:thin;scrollbar-color:rgba(60,60,67,0.22) transparent}*::-webkit-scrollbar{width:8px;height:8px}*::-webkit-scrollbar-track,*::-webkit-scrollbar-corner{background:transparent}*::-webkit-scrollbar-thumb{background:rgba(60,60,67,0.2);border-radius:999px;border:2px solid transparent;background-clip:content-box}*::-webkit-scrollbar-thumb:hover{background:rgba(60,60,67,0.38);background-clip:content-box}\nh1{font-size:24px!important;font-weight:600!important;letter-spacing:-0.2px!important}h1::after{content:\"\";display:block;width:28px;height:3px;border-radius:2px;background:#C9202D;margin-top:8px}[style*=\"color:#1E8E3E\" i],[style*=\"color: #1E8E3E\" i],[style*=\"color: rgb(30, 142, 62)\"],[style*=\"color:#1E6B30\" i],[style*=\"color: #1E6B30\" i],[style*=\"color: rgb(30, 107, 48)\"],[style*=\"color:#248A3D\" i],[style*=\"color: #248A3D\" i],[style*=\"color: rgb(36, 138, 61)\"]{color:#217A43!important}[style*=\"color:#A1261B\" i],[style*=\"color: #A1261B\" i],[style*=\"color: rgb(161, 38, 27)\"],[style*=\"color:#B3261E\" i],[style*=\"color: #B3261E\" i],[style*=\"color: rgb(179, 38, 30)\"],[style*=\"color:#D70015\" i],[style*=\"color: #D70015\" i],[style*=\"color: rgb(215, 0, 21)\"],[style*=\"color:#C4261D\" i],[style*=\"color: #C4261D\" i],[style*=\"color: rgb(196, 38, 29)\"]{color:#C9202D!important}[style*=\"color:#8A4B00\" i],[style*=\"color: #8A4B00\" i],[style*=\"color: rgb(138, 75, 0)\"],[style*=\"color:#B25E00\" i],[style*=\"color: #B25E00\" i],[style*=\"color: rgb(178, 94, 0)\"]{color:#A15C08!important}[style*=\"color:#0A64D6\" i],[style*=\"color: #0A64D6\" i],[style*=\"color: rgb(10, 100, 214)\"],[style*=\"color:#0A4FA8\" i],[style*=\"color: #0A4FA8\" i],[style*=\"color: rgb(10, 79, 168)\"]{color:#202020!important}[style*=\"color:#5856D6\" i],[style*=\"color: #5856D6\" i],[style*=\"color: rgb(88, 86, 214)\"],[style*=\"color:#3634A3\" i],[style*=\"color: #3634A3\" i],[style*=\"color: rgb(54, 52, 163)\"]{color:#6255B8!important}";
 
@@ -23,65 +24,13 @@ class RankingPage extends DCLogic {
     const below = rest > 6 ? Math.max(1, Math.ceil((rest - 6) / 48)) : 0;
     if (!this.state || below !== this.state.below) this.setState({ below });
   }
-  geo(plateOf) {
-    const chave = JSON.stringify(plateOf);
+  geo(chave, campos, fb, opc) {
     if (this._geo && this._geoKey === chave) return this._geo;
     this._geoKey = chave;
-    const fields = [
-      { name: 'Campo Norte', n: 18, poly: [[40,150],[110,60],[260,30],[470,40],[540,110],[520,230],[440,280],[260,285],[110,260]] },
-      { name: 'Campo Sul', n: 16, poly: [[70,370],[150,320],[330,305],[520,320],[570,400],[530,500],[380,540],[200,530],[90,470]] },
-      { name: 'Campo Leste', n: 16, poly: [[610,120],[720,70],[880,90],[970,180],[950,340],[880,450],[740,490],[640,420],[600,260]] }
-    ];
-    // Posições ilustrativas: cada placa é um campo real; os poços ocupam vagas fixas na placa.
-    const SLOTS = { n: [[160,120],[360,90],[440,210],[220,230],[290,150],[470,120]], s: [[180,390],[420,470],[480,355],[300,450],[230,470],[400,380]], l: [[730,200],[820,300],[700,380],[860,180],[780,420]] };
-    const usados = { n: 0, s: 0, l: 0 };
-    const pos = {};
-    Object.keys(plateOf).forEach((name) => { const k = plateOf[name]; const sl = SLOTS[k][usados[k]++]; if (sl) pos[name] = sl; });
-    const plateName = { n: 'Campo Norte', s: 'Campo Sul', l: 'Campo Leste' };
-    const stations = [{ label: 'EC-01', x: 330, y: 170 }, { label: 'EC-02', x: 300, y: 430 }, { label: 'EC-03', x: 800, y: 300 }];
-    let seed = 20261201;
-    const rnd = () => { seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const inside = (x, y, poly) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
-    const deep = (x, y, p) => inside(x, y, p) && inside(x + 16, y, p) && inside(x - 16, y, p) && inside(x, y + 16, p) && inside(x, y - 16, p);
-    const d2 = (a, b) => (a[0] - b[0]) * (a[0] - b[0]) + (a[1] - b[1]) * (a[1] - b[1]);
-    const blocked = Object.values(pos).concat(stations.map((s) => [s.x, s.y]));
-    const bg = [];
-    fields.forEach((f) => {
-      const xs = f.poly.map((p) => p[0]), ys = f.poly.map((p) => p[1]);
-      const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
-      let n = 0, tries = 0;
-      while (n < f.n && tries < 4000) {
-        tries++;
-        const p = [x0 + rnd() * (x1 - x0), y0 + rnd() * (y1 - y0)];
-        if (!deep(p[0], p[1], f.poly)) continue;
-        if (blocked.some((b) => d2(p, b) < 50 * 50)) continue;
-        if (bg.some((o) => d2(p, [o.x, o.y]) < 36 * 36)) continue;
-        const wet = f.name === 'Campo Sul' && d2(p, [400, 490]) < 95 * 95;
-        const r = rnd();
-        let st, curve;
-        if (wet) { st = 'atencao'; curve = 'abaixo'; }
-        else { st = r < 0.6 ? 'estavel' : r < 0.85 ? 'atencao' : 'semdados'; const r2 = rnd(); curve = st === 'atencao' ? (r2 < 0.3 ? 'abaixo' : 'dentro') : (r2 < 0.1 ? 'acima' : 'dentro'); }
-        bg.push({ x: p[0], y: p[1], field: f.name, st, curve });
-        n++;
-      }
-    });
-    const sims = {};
-    Object.keys(pos).forEach((name) => {
-      const p = pos[name];
-      const fld = plateName[plateOf[name]];
-      sims[name] = bg.map((b, i) => ({ i, b, d: d2(p, [b.x, b.y]) })).filter((o) => o.b.field === fld && o.b.st !== 'semdados').sort((a, b) => a.d - b.d).slice(0, 6).map((o) => o.i);
-    });
-    let seed2 = 4417;
-    const rnd2 = () => { seed2 = (seed2 + 0x6D2B79F5) | 0; let t = Math.imul(seed2 ^ (seed2 >>> 15), 1 | seed2); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
-    const next = { 'Campo Norte': ['A', 102], 'Campo Sul': ['B', 104], 'Campo Leste': ['C', 101] };
-    bg.forEach((b) => {
-      const c = next[b.field];
-      c[1] += 3 + Math.floor(rnd2() * 18);
-      b.name = c[0] + '-' + c[1];
-      const r = rnd2();
-      b.dev = Math.round(b.curve === 'abaixo' ? -(14 + r * 16) : b.curve === 'acima' ? (6 + r * 12) : (-10 + r * 14));
-    });
-    this._geo = { pos, stations, bg, sims };
+    // Todos os poços da operadora com produção recente, mais os da fila (parados há mais tempo também entram).
+    const pocos = fb ? fb.pocos.slice() : [];
+    if (fb) { const tem = new Set(pocos.map((x) => x.p)); fb.fila.forEach((c) => { if (!tem.has(c.p)) pocos.push(c); }); }
+    this._geo = montarMapa(campos, pocos, opc);
     return this._geo;
   }
   renderVals() {
@@ -93,13 +42,14 @@ class RankingPage extends DCLogic {
     const base = rk.linhas.map((l) => ({ ...l }));
     const ultimoMes = rk.base ? rk.base.ultimoMes : '';
     const maxGanho = Math.max(0.1, ...base.map((r) => r.ganho));
-    // Três campos com mais poços na fila viram as três placas do mapa.
+    // Abas e placas: os campos com poço entre os primeiros da operadora (mais poços na fila primeiro).
     const contaCampo = {};
-    base.forEach((r) => { contaCampo[r.field] = (contaCampo[r.field] || 0) + 1; });
-    const CAMPOS = Object.keys(contaCampo).sort((a, b) => contaCampo[b] - contaCampo[a]).slice(0, 3);
-    const PLACA = ['n', 's', 'l'];
-    const plateOf = {};
-    base.forEach((r) => { const k = CAMPOS.indexOf(r.field); if (k >= 0) plateOf[r.name] = PLACA[k]; });
+    base.forEach((r) => { if (r.top) contaCampo[r.field] = (contaCampo[r.field] || 0) + 1; });
+    const CAMPOS = Object.keys(contaCampo).sort((a, b) => contaCampo[b] - contaCampo[a]);
+    const campo = st.campo || 'todos';
+    // "Todos": os primeiros da operadora, com a posição geral. Aba de um campo: os 10 primeiros dele, numerados no campo.
+    const noCampo = {}, rankCampo = {};
+    base.forEach((r) => { noCampo[r.field] = (noCampo[r.field] || 0) + 1; rankCampo[r.name] = noCampo[r.field]; });
     // Cor do status ANP: a mesma no ponto da lista, no número da fila e no alfinete do mapa
     const anpDot = (a) => a === 'Produzindo' ? '#248A3D' : a === 'Em intervenção' ? '#202020' : a === 'Fechado' ? '#686B6E' : '#C93400';
     const status = st.status || 'todos';
@@ -111,13 +61,12 @@ class RankingPage extends DCLogic {
       const anp = r.anp;
       const stage = overrides[r.name] || stageOf[r.name] || 'Novo';
       const stopped = r.parado ?? anp === 'Fechado';
-      return { ...r, idx: i, rank: i + 1, anp, stopped, anpDot: anpDot(anp), stage, stIcon: stIcons[stage], stColor: stColors[stage], dotFill: anpDot(anp), dotNum: '#FFFFFF' };
+      return { ...r, idx: i, rank: campo === 'todos' ? r.pos : rankCampo[r.name], anp, stopped, anpDot: anpDot(anp), stage, stIcon: stIcons[stage], stColor: stColors[stage], dotFill: anpDot(anp), dotNum: '#FFFFFF' };
     });
-    const campo = st.campo || 'todos';
     // Busca por nome: ignora acento, caixa e hífen ("b036", "B-036" e "036" acham o POÇO-B-036).
     const norm = (t) => String(t).normalize('NFD').replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
     const q = norm(st.q || '').replace(/^poco/, '');
-    const visible = all.filter((r) => (status === 'todos' || r.anp === status) && (campo === 'todos' || r.field === campo) && (!q || norm(r.name).includes(q)));
+    const visible = all.filter((r) => (status === 'todos' || r.anp === status) && (campo === 'todos' ? r.top : r.field === campo) && (!q || norm(r.name).includes(q)));
     const selIdx = visible.some((r) => r.idx === sel) ? sel : (visible.length ? visible[0].idx : sel);
     const hoverWell = st.hoverWell;
     const enterWell = (i) => () => this.setState({ hoverWell: i });
@@ -137,14 +86,59 @@ class RankingPage extends DCLogic {
     });
     const s = all[selIdx];
 
-    const g = this.geo(plateOf);
+    const camposMapa = campo === 'todos' ? CAMPOS : [campo];
+    // Em "Todos", o campo com mais poços da fila ganha a placa grande; os demais ficam em grade ao lado.
+    const nDet = {};
+    all.forEach((r) => { if (r.top) nDet[r.field] = (nDet[r.field] || 0) + 1; });
+    const g = this.geo(camposMapa.join('|') + '|' + (rk.base ? rk.base.ultimoMes + rk.base.pocos.length : ''), camposMapa, rk.base,
+      campo === 'todos' ? { destaque: true, inclinar: Math.tan(25 * Math.PI / 180), peso: (c) => 1 + 1.3 * (nDet[c] || 0) } : { raio: 34, esticar: 2.2 });
     // Projeção meio isométrica: gira o plano 25° e achata a altura (0,58)
     const ISO_C = Math.cos(25 * Math.PI / 180), ISO_S = Math.sin(25 * Math.PI / 180), ISO_K = 0.58;
-    const P0 = (x, y) => { const dx = x - 500, dy = y - 280; return [dx * ISO_C - dy * ISO_S + 482, (dx * ISO_S + dy * ISO_C) * ISO_K + 261]; };
+    const PR = (x, y) => { const dx = x - 500, dy = y - 280; return [dx * ISO_C - dy * ISO_S, (dx * ISO_S + dy * ISO_C) * ISO_K]; };
+    // Enquadramento: amplia as placas até ocuparem o mapa, para os campos ficarem na escala dos ícones dos poços.
+    // Reserva em cima para os ícones em pé e embaixo para as faixas da borda e o nome do campo.
+    const fit = (() => {
+      let x0 = Infinity, x1 = -Infinity, y0 = Infinity, y1 = -Infinity;
+      g.placas.forEach((pl) => pl.polys.forEach((poly) => poly.forEach(([x, y]) => {
+        const q = PR(x, y);
+        if (q[0] < x0) x0 = q[0]; if (q[0] > x1) x1 = q[0]; if (q[1] < y0) y0 = q[1]; if (q[1] > y1) y1 = q[1];
+      })));
+      if (!isFinite(x0)) return { k: 1, cx: 0, cy: 0 };
+      const k = Math.min(3, 940 / Math.max(1, x1 - x0), 310 / Math.max(1, y1 - y0));
+      return { k, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2 };
+    })();
+    const P0 = (x, y) => { const q = PR(x, y); return [490 + (q[0] - fit.cx) * fit.k, 226 + (q[1] - fit.cy) * fit.k]; };
     // Arrastar e zoom: a câmera desloca (panX, panY) e amplia (zoom) em torno do centro (490, 237)
     // OY desce o mapa para os poços do topo não ficarem sob a legenda.
     const OY = 24, zoom = st.zoom || 1, panX = st.panX || 0, panY = st.panY || 0;
     const P = (x, y) => { const q = P0(x, y); return [(q[0] - 490) * zoom + 490 + panX, (q[1] - 237) * zoom + 237 + panY + OY]; };
+    // Só os poços da lista ganham ícone. Os que ficariam um sobre o outro se afastam o mínimo, medido já na
+    // projeção: o ícone tem tamanho fixo na tela, não no plano do campo.
+    const detPos = (() => {
+      const nomes = visible.map((r) => r.name).filter((n) => g.pos[n]);
+      const tela = {};
+      nomes.forEach((n) => { tela[n] = P0(g.pos[n][0], g.pos[n][1]); });
+      // volta da tela para o plano (inverso de P0)
+      const inv = (sx, sy) => { const u = (sx - 490) / fit.k + fit.cx, v = ((sy - 226) / fit.k + fit.cy) / ISO_K; return [u * ISO_C + v * ISO_S + 500, -u * ISO_S + v * ISO_C + 280]; };
+      // Afastado para fora da placa: recua em direção à posição real (que fica dentro) até voltar para o campo.
+      const dentro = (x, y, polys) => polys.some((pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; });
+      // Afasta e devolve para dentro da placa algumas vezes: quem recua para o campo pode voltar a encostar em outro.
+      let out = {};
+      for (let rodada = 0; rodada < 6; rodada++) {
+        const t2 = afastar(tela, nomes, campo === 'todos' ? 60 : 78, 80);
+        out = {};
+        nomes.forEach((n) => {
+          const a = g.pos[n], b = inv(t2[n][0], t2[n][1]);
+          const pl = g.placas.find((x) => x.campo === g.campoDe[n]);
+          if (!pl || dentro(b[0], b[1], pl.polys)) { out[n] = b; return; }
+          let lo = 0, hi = 1; // fração do caminho da posição real até a afastada
+          for (let k = 0; k < 12; k++) { const m = (lo + hi) / 2; if (dentro(a[0] + (b[0] - a[0]) * m, a[1] + (b[1] - a[1]) * m, pl.polys)) lo = m; else hi = m; }
+          out[n] = [a[0] + (b[0] - a[0]) * lo, a[1] + (b[1] - a[1]) * lo];
+        });
+        nomes.forEach((n) => { tela[n] = P0(out[n][0], out[n][1]); });
+      }
+      return out;
+    })();
     const clampPan = (zz, x, y) => { const k = Math.max(0, zz - 1), mx = 490 * k + 120, my = 237 * k + 80; return [Math.max(-mx, Math.min(mx, x)), Math.max(-my, Math.min(my, y))]; };
     const zoomAt = (factor, mx, my) => {
       const s0 = this.state || {};
@@ -181,7 +175,7 @@ class RankingPage extends DCLogic {
       const s0 = this.state || {};
       const zz = s0.zoom || 1;
       if (zz <= 1) return {};
-      const p = this.geo(plateOf).pos[name];
+      const p = detPos[name] || g.pos[name];
       if (!p) return {};
       const q = P0(p[0], p[1]);
       const c = clampPan(zz, -(q[0] - 490) * zz, -(q[1] - 237) * zz);
@@ -189,23 +183,19 @@ class RankingPage extends DCLogic {
     };
     const pct = (x, y) => { const q = P(x, y); return { left: (q[0] / 9.8).toFixed(2) + '%', top: (q[1] / 4.74).toFixed(2) + '%' }; };
     const zOf = (x, y) => 10 + Math.round(P0(x, y)[1] / 474 * 40);
-    const FIELDS = {
-      n: [[40,150],[110,60],[260,30],[470,40],[540,110],[520,230],[440,280],[260,285],[110,260]],
-      s: [[70,370],[150,320],[330,305],[520,320],[570,400],[530,500],[380,540],[200,530],[90,470]],
-      l: [[610,120],[720,70],[880,90],[970,180],[950,340],[880,450],[740,490],[640,420],[600,260]]
-    };
-    const ptsOf = (poly, lift) => poly.map(([x, y]) => { const q = P(x, y); return q[0].toFixed(1) + ',' + (q[1] + lift * zoom).toFixed(1); }).join(' ');
+    const ptsOf = (poly) => poly.map(([x, y]) => { const q = P(x, y); return q[0].toFixed(1) + ',' + q[1].toFixed(1); }).join(' ');
     // Campos como placas com estratos (mesma linguagem da cena do poço): cópias deslocadas para baixo formam as faixas da borda
     const ptsSh = (poly) => poly.map(([x, y]) => { const q = P(x, y); return (q[0] + 10 * zoom).toFixed(1) + ',' + (q[1] + 40 * zoom).toFixed(1); }).join(' ');
-    const iso = {};
+    const iso = { tops: [], sh: [], dots: '' };
     // Extrusão de verdade: só as arestas voltadas para baixo (visíveis) ganham faces laterais, em faixas de estrato
     const inPolyS = (x, y, pts) => { let c = false; for (let i = 0, j = pts.length - 1; i < pts.length; j = i++) { const xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1]; if (((yi > y) !== (yj > y)) && (x < (xj - xi) * (y - yi) / (yj - yi) + xi)) c = !c; } return c; };
     const BANDS = [[0, 6], [6, 12], [12, 18], [18, 25], [25, 30]];
     BANDS.forEach((b, k) => { iso['b' + k] = ''; });
-    ['n', 's', 'l'].forEach((f) => {
-      iso[f + 'Top'] = ptsOf(FIELDS[f], 0);
-      iso[f + 'L0'] = ptsSh(FIELDS[f]);
-      const pts = FIELDS[f].map(([x, y]) => P(x, y));
+    // Contorno de cada campo: o entorno real dos poços (coordenadas da ANP).
+    g.placas.forEach((pl) => pl.polys.forEach((poly) => {
+      iso.tops.push(ptsOf(poly));
+      iso.sh.push(ptsSh(poly));
+      const pts = poly.map(([x, y]) => P(x, y));
       for (let i = 0; i < pts.length; i++) {
         const a = pts[i], b = pts[(i + 1) % pts.length];
         if (inPolyS((a[0] + b[0]) / 2, (a[1] + b[1]) / 2 + 1.5, pts)) continue;
@@ -214,14 +204,28 @@ class RankingPage extends DCLogic {
           iso['b' + k] += 'M' + a[0].toFixed(1) + ' ' + (a[1] + z0).toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + (b[1] + z0).toFixed(1) + 'L' + b[0].toFixed(1) + ' ' + (b[1] + z1).toFixed(1) + 'L' + a[0].toFixed(1) + ' ' + (a[1] + z1).toFixed(1) + 'Z';
         });
       }
-    });
-    const fieldLabels = [{ x: 250, y: -15 }, { x: 60, y: 320 }, { x: 820, y: 40 }].map((f, k) => ({ ...pct(f.x, f.y), label: (CAMPOS[k] || '').toUpperCase() })).filter((f) => f.label);
+    }));
+    const fieldLabels = g.placas.map((pl) => ({ ...pct(pl.rotulo[0], pl.rotulo[1]), label: pl.campo.toUpperCase() }));
     const selVisible = visible.some((r) => r.idx === selIdx);
-    const nbReal = rk.base ? vizinhosDe(rk.base, s.name) : [];
-    const simIdx = (selVisible ? (g.sims[s.name] || []) : []).slice(0, nbReal.length);
-    // Os vizinhos destacados no mapa recebem nome e variação reais (mesmo campo, produção parecida 6 meses antes).
-    const bgv = g.bg.slice();
-    simIdx.forEach((i, k) => { bgv[i] = { ...g.bg[i], name: nbReal[k].name, dev: nbReal[k].dev, curve: nbReal[k].curve }; });
+    // Vizinhos reais (mesmo campo, produção parecida 6 meses antes), na posição real.
+    const nbReal = rk.base && selVisible ? vizinhosDe(rk.base, s.name).filter((x) => g.pos[x.name]) : [];
+    const bgv = nbReal.map((x) => ({ x: g.pos[x.name][0], y: g.pos[x.name][1], name: x.name, dev: x.dev, curve: x.curve }));
+    const simIdx = bgv.map((_, i) => i);
+    // Demais poços do campo: só um ponto no chão (sem ícone), para a tela não encher.
+    {
+      const fora = {};
+      visible.forEach((r) => { fora[r.name] = true; });
+      bgv.forEach((b) => { fora[b.name] = true; });
+      const vistos = {}, rx = 3 * zoom, ry = 1.8 * zoom;
+      for (const nome in g.pos) {
+        if (fora[nome]) continue;
+        const q = P(g.pos[nome][0], g.pos[nome][1]);
+        const k = Math.round(q[0] / 4) + ',' + Math.round(q[1] / 3);
+        if (vistos[k]) continue;
+        vistos[k] = true;
+        iso.dots += 'M' + (q[0] - rx).toFixed(1) + ' ' + q[1].toFixed(1) + 'a' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 1 0 ' + (2 * rx).toFixed(1) + ' 0a' + rx.toFixed(1) + ' ' + ry.toFixed(1) + ' 0 1 0 ' + (-2 * rx).toFixed(1) + ' 0';
+      }
+    }
     const simSet = {};
     simIdx.forEach((i) => { simSet[i] = true; });
     const hoverNb = (st.hoverNb != null && simSet[st.hoverNb]) ? st.hoverNb : null;
@@ -245,7 +249,7 @@ class RankingPage extends DCLogic {
     const tone = reservoir
       ? { fg: '#8A4B00', bg: '#FFF1DC', fill: 'rgba(194,65,12,0.05)', stroke: 'rgba(194,65,12,0.45)' }
       : { fg: '#C9202D', bg: '#FDECEA', fill: 'rgba(229,50,42,0.04)', stroke: 'rgba(229,50,42,0.4)' };
-    const selP = g.pos[s.name] || [500, 280];
+    const selP = detPos[s.name] || g.pos[s.name] || [500, 280];
     let maxD = 0;
     const selQ = P(selP[0], selP[1]);
     const simLines = simIdx.map((i) => {
@@ -258,8 +262,9 @@ class RankingPage extends DCLogic {
       const len = Math.sqrt(dx * dx + dy * dy);
       return { ...pct(selP[0], selP[1]), w: (len / 9.8).toFixed(2) + '%', deg: (Math.atan2(dy, dx) * 180 / Math.PI).toFixed(1), color: i === hoverNb ? 'rgba(29,29,31,0.55)' : 'rgba(72,72,77,0.25)' };
     });
-    const R = maxD + 22;
-    const bubble = { ...pct(selP[0], selP[1]), w: (2 * R * zoom / 9.8).toFixed(2) + '%', h: (2 * R * ISO_K * zoom / 4.74).toFixed(2) + '%', fill: tone.fill, stroke: tone.stroke };
+    // A área tracejada dos vizinhos fica limitada: vizinhos distantes ainda ganham a linha, mas a área não cobre o mapa.
+    const R = Math.min(maxD + 22, 130 / fit.k);
+    const bubble = { ...pct(selP[0], selP[1]), w: (2 * R * zoom * fit.k / 9.8).toFixed(2) + '%', h: (2 * R * ISO_K * zoom * fit.k / 4.74).toFixed(2) + '%', fill: tone.fill, stroke: tone.stroke };
 
     const devOf = {};
     all.forEach((r) => { devOf[r.name] = r.dev; });
@@ -285,10 +290,11 @@ class RankingPage extends DCLogic {
     const LIFT = {};
     all.forEach((r) => { LIFT[r.name] = r.lift; });
     const ICON = { bm: { a: [0.2074, 0.785], b: [0.3, 0.1], label: 'Bombeio mecânico' }, pcp: { a: [0.3512, 0.6703], b: [0.36, 0.08], label: 'Cavidades progressivas (PCP)' }, bcs: { a: [0.286, 0.5639], b: [0.24, 0.22], label: 'Bomba centrífuga submersa (BCS)' }, surg: { a: [0.4519, 0.6827], b: [0.45, 0.1], label: 'Surgente (árvore de natal)' } };
-    const mapWells = visible.filter((r) => g.pos[r.name]).map((r) => {
-      const p = g.pos[r.name];
+    const mapWells = visible.filter((r) => detPos[r.name]).map((r) => {
+      const p = detPos[r.name];
       const lk = LIFT[r.name] || 'bm', ic = ICON[lk];
-      const isz = Math.round((lk === 'bm' ? 102 : 80) * zoom);
+      // Na visão geral os ícones ficam um pouco menores, na proporção das placas dos campos pequenos.
+      const isz = Math.round((lk === 'bm' ? 102 : 80) * zoom * (campo === 'todos' ? 0.78 : 0.86));
       const liftFields = { method: r.metodoTxt || ic.label, sz: isz, ax: (-ic.a[0] * 100).toFixed(1) + '%', ay: (-ic.a[1] * 100).toFixed(1) + '%',
         dBM: lk === 'bm' ? 'block' : 'none', dPCP: lk === 'pcp' ? 'block' : 'none', dBCS: lk === 'bcs' ? 'block' : 'none', dSURG: lk === 'surg' ? 'block' : 'none',
         bx: (ic.b[0] * 100) + '%', by: (ic.b[1] * 100) + '%', rw: Math.round(isz * 0.5), rh: Math.round(isz * 0.2), ringBg: r.dotFill + '33',
@@ -318,7 +324,8 @@ class RankingPage extends DCLogic {
         leave: leaveWell
       };
     });
-    const stations = g.stations.map((e) => ({ ...pct(e.x, e.y), z: zOf(e.x, e.y), w: Math.round(18 * zoom), h: Math.round(20 * zoom) }));
+    // Sem estações coletoras no mapa: a ANP não publica a posição delas.
+    const stations = [];
 
     let verdict, verdictSub;
     const selDev = devOf[s.name];
@@ -349,7 +356,7 @@ class RankingPage extends DCLogic {
     const confScore = s.conf === 'Alta' ? 95 : s.conf === 'Média' ? 70 : 40;
     const prioIdx = Math.round(0.4 * gainScore + 0.2 * curveScore + 0.2 * nbScore + 0.2 * confScore);
     // Nível pela posição na fila de ganho: 4 primeiros alta, 4 seguintes média.
-    const prioLvl = s.rank <= 4 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#C9202D'] : s.rank <= 8 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EDEFF1', '#3A3D40'];
+    const prioLvl = s.pos <= 4 ? ['Alta prioridade', 'rgba(180,35,24,0.10)', '#C9202D'] : s.pos <= 8 ? ['Média prioridade', 'rgba(161,92,8,0.12)', '#A15C08'] : ['Baixa prioridade', '#EDEFF1', '#3A3D40'];
     const since = (s.reason.match(/desde ([a-z]{3}\/\d{2})/) || [])[1];
     const sumA = s.stopped
       ? ('Está parado desde ' + (since || 'a última medição') + ', ' + fmtDev(devOf[s.name]) + ' em relação à própria curva de Arps, enquanto poços semelhantes variaram ' + fmtDev(med) + ' no mesmo período.')
@@ -375,7 +382,7 @@ class RankingPage extends DCLogic {
       selX: ((Math.max(-100, Math.min(20, devOf[s.name])) + 100) / 1.2).toFixed(1) + '%',
       medX: ((Math.max(-100, Math.min(25, med)) + 100) / 1.25).toFixed(1) + '%',
       gainPct: Math.round(s.ganho / maxGanho * 100) + '%',
-      gainRankTxt: (s.rank === 1 ? 'Maior ganho potencial' : (s.rank + 'º maior ganho potencial')) + ' entre os ' + (rk.base ? totalComQueda(rk.base) : base.length) + ' poços com queda',
+      gainRankTxt: (s.pos === 1 ? 'Maior ganho potencial' : (s.pos + 'º maior ganho potencial')) + ' entre os ' + (rk.base ? totalComQueda(rk.base) : base.length) + ' poços com queda',
       prov: [
         { src: 'ANP', t: 'Produção de ' + mesCurto(ultimoMes), when: '', dot: '#248A3D' },
         { src: 'ANP', t: 'Intervenções', when: '', dot: '#248A3D' },
@@ -401,8 +408,8 @@ class RankingPage extends DCLogic {
       zoomOut: () => zoomAt(1 / 1.4, 490, 237),
       zoomReset: () => this.setState({ zoom: 1, panX: 0, panY: 0 }),
       stop: (e) => e.stopPropagation(),
-      sumWells: all.filter((r) => campo === 'todos' || r.field === campo).length,
-      sumGain: nf(all.filter((r) => campo === 'todos' || r.field === campo).reduce((t, r) => t + r.ganho, 0)),
+      sumWells: all.filter((r) => (campo === 'todos' ? r.top : r.field === campo)).length,
+      sumGain: nf(all.filter((r) => (campo === 'todos' ? r.top : r.field === campo)).reduce((t, r) => t + r.ganho, 0)),
       origem: origemANP({ temDado: base.length > 0, atualizadoEm: rk.atualizadoEm, atualizando: rk.atualizando, falhou: rk.falhou }),
       sumScope: campo === 'todos' ? 'em todos os campos' : ('no ' + campo),
       fieldTabs: ['todos', ...CAMPOS].map((f) => ({
@@ -447,11 +454,11 @@ class RankingPage extends DCLogic {
       selGain: s.gain, selLow: s.low, selHigh: s.high, selConf: s.conf.toLowerCase(),
       selReasons: s.reasons.map((t) => ({ t })),
       selMethod: (ICON[LIFT[s.name] || 'bm'] || ICON.bm).label,
-      motivoTitle: reservoir ? 'Queda também nos vizinhos' : (s.stopped ? 'Produção interrompida' : 'Produção abaixo da curva'),
-      motivoSub: reservoir ? ('Vizinhos caíram junto (mediana ' + fmtDev(med) + ')') : ((s.stopped ? ('Parado desde ' + (since || 'a última medição')) : (Math.abs(selDev) + '% abaixo da curva')) + ' · vizinhos estáveis'),
+      motivoTitle: reservoir ? 'Problema provável no reservatório' : (s.stopped ? 'Poço parado' : 'Problema provável no próprio poço'),
+      motivoSub: reservoir ? ('Os ' + simIdx.length + ' poços parecidos do campo também caíram: óleo ' + fmtDev(med) + ' (mediana) de ' + mesCurto(rk.base.mesAntes) + ' a ' + mesCurto(ultimoMes) + '.') : ((s.stopped ? ('Sem produção desde ' + (since || 'a última medição')) : ('Óleo ' + Math.abs(selDev) + '% abaixo do esperado')) + '; os poços parecidos do campo seguem estáveis.'),
       motivoPts: [s.stopped ? ('Parada confirmada pela ANP' + (since ? ' desde ' + since : '')) : s.reasons[0], s.stopped ? 'O comportamento recente rompe a curva histórica' : s.reasons[1], reservoir ? 'Os semelhantes caíram junto: sinal de reservatório' : ('Semelhantes variaram ' + fmtDev(med) + ' no mesmo período')].map((t) => ({ t })),
       curveTag: s.stopped ? 'Ruptura da curva' : 'Abaixo da curva',
-      simN: (g.sims[s.name] || []).length,
+      simN: simIdx.length,
       cmpSelW: Math.max(3, Math.min(100, Math.abs(selDev))) + '%',
       cmpMedW: Math.max(3, Math.min(100, Math.abs(med))) + '%',
       cmpInsight: reservoir ? 'Os semelhantes caíram junto: o problema provável está no reservatório.' : 'Só ele caiu tanto: o problema provável está no próprio poço.',
@@ -611,28 +618,18 @@ RankingPage.prototype.template = function (v) {
                     {" "}
                     <svg viewBox="0 0 980 474" style={{ position: "absolute", top: "0", left: "0", width: "100%", height: "100%", overflow: "visible" }} aria-hidden="true">
                       {" "}
-                      <polygon points={v.iso.nL0} fill="rgba(30,40,60,0.07)"></polygon>
-                      {" "}
-                      <polygon points={v.iso.sL0} fill="rgba(30,40,60,0.07)"></polygon>
-                      {" "}
-                      <polygon points={v.iso.lL0} fill="rgba(30,40,60,0.07)"></polygon>
-                      {" "}
+                      {(v.iso.sh || []).map((pts: any, $index: number) => (
+                        <polygon key={'sh' + $index} points={pts} fill="rgba(30,40,60,0.07)"></polygon>
+                      ))}
                       <path d={v.iso.b0} fill="#E8EAEE"></path>
-                      {" "}
                       <path d={v.iso.b1} fill="#DCDFE4"></path>
-                      {" "}
                       <path d={v.iso.b2} fill="#D1D5DB"></path>
-                      {" "}
                       <path d={v.iso.b3} fill="#E3D8BE"></path>
-                      {" "}
                       <path d={v.iso.b4} fill="#C8CDD4"></path>
-                      {" "}
-                      <polygon points={v.iso.nTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
-                      {" "}
-                      <polygon points={v.iso.sTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
-                      {" "}
-                      <polygon points={v.iso.lTop} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
-                      {" "}
+                      {(v.iso.tops || []).map((pts: any, $index: number) => (
+                        <polygon key={'top' + $index} points={pts} fill="#FFFFFF" stroke="#C7C9CB" strokeWidth="1" strokeLinejoin="round"></polygon>
+                      ))}
+                      <path d={v.iso.dots} fill="#C2C6CC" opacity="0.9"></path>
                     </svg>
                     {" "}
                     {(v.fieldLabels || []).map((f: any, $index: number) => (
@@ -989,10 +986,10 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                     </div>
                     {" "}
-                    <div aria-label="Motivo principal" style={{ display: "flex", flexDirection: "column", gap: "4px", paddingLeft: "12px", borderLeft: `3px solid ${s_(v.prioFg)}` }}>
+                    <div aria-label="Por que perdeu produção" style={{ display: "flex", flexDirection: "column", gap: "4px", paddingLeft: "12px", borderLeft: `3px solid ${s_(v.prioFg)}` }}>
                       {" "}
                       <span style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.4px", textTransform: "uppercase" }}>
-                        {"Motivo principal"}<Selo id="calcMotivo" />
+                        {"Por que perdeu produção"}<Selo id="calcMotivo" />
                       </span>
                       {" "}
                       <span style={{ fontSize: "16px", fontWeight: "700", letterSpacing: "-0.2px", color: "#202020" }}>
@@ -1005,10 +1002,10 @@ RankingPage.prototype.template = function (v) {
                       {" "}
                     </div>
                     {" "}
-                    <div aria-label="Evidências" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
+                    <div aria-label="Dados que sustentam isso" style={{ display: "flex", flexDirection: "column", gap: "14px" }}>
                       {" "}
                       <span style={{ fontSize: "11px", fontWeight: "600", color: "#686B6E", letterSpacing: "0.4px", textTransform: "uppercase" }}>
-                        {"Evidências"}
+                        {"Dados que sustentam isso"}
                       </span>
                       {" "}
                       <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
